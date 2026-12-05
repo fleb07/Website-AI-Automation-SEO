@@ -1,0 +1,473 @@
+---
+/**
+ * Site header (dealt: nav-cards). Desktop: links + a "Servizi" disclosure with
+ * three service cards. Mobile: a full-screen <dialog> menu (native focus trap,
+ * Esc to close, inert background).
+ */
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { mainNav, cta } from '@/data/navigation';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => {
+  if (href.includes('#')) return false;
+  return href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+};
+---
+
+<header class="site-header" data-header>
+  <div class="wrap site-header__inner">
+    <a class="site-header__brand" href="/" aria-label="Orqestra, vai alla home">
+      <Logo class="site-header__logo" title="Orqestra" />
+    </a>
+
+    <nav class="site-nav" aria-label="Principale">
+      <ul class="site-nav__list" role="list">
+        {mainNav.map((item) =>
+          item.children ? (
+            <li class="site-nav__item site-nav__item--menu" data-menu>
+              <button
+                class="site-nav__link site-nav__trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="nav-servizi"
+                data-menu-trigger
+                aria-current={isCurrent(item.href) ? 'true' : undefined}
+              >
+                {item.label}
+                <Icon name="chevron-down" size={16} />
+              </button>
+              <div class="nav-panel" id="nav-servizi" data-menu-panel hidden>
+                <ul class="nav-panel__cards" role="list">
+                  {item.children.map((child, i) => (
+                    <li>
+                      <a
+                        class="nav-card"
+                        href={child.href}
+                        aria-current={isCurrent(child.href) ? 'page' : undefined}
+                      >
+                        <span class="nav-card__index mono">0{i + 1}</span>
+                        <span class="nav-card__title">{child.label}</span>
+                        <span class="nav-card__text">{child.description}</span>
+                        <Icon name="arrow-right" size={18} class="nav-card__arrow" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a class="link-draw nav-panel__all" href={item.href}>
+                  Panoramica dei servizi <Icon name="arrow-right" size={16} />
+                </a>
+              </div>
+            </li>
+          ) : (
+            <li class="site-nav__item">
+              <a
+                class="site-nav__link"
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ),
+        )}
+      </ul>
+    </nav>
+
+    <a class="btn btn--primary site-header__cta" href={cta.nav.href} data-track="cta_nav">
+      {cta.nav.label}
+    </a>
+
+    <button
+      class="site-header__burger"
+      type="button"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls="menu-mobile"
+      data-mobile-open
+    >
+      <Icon name="menu" size={24} />
+      <span class="visually-hidden">Apri il menu</span>
+    </button>
+  </div>
+
+  <dialog class="mobile-menu" id="menu-mobile" aria-label="Menu" data-mobile-menu>
+    <div class="mobile-menu__top wrap">
+      <a class="site-header__brand" href="/" aria-label="Orqestra, vai alla home">
+        <Logo class="site-header__logo" title="Orqestra" />
+      </a>
+      <button class="site-header__burger mobile-menu__close" type="button" data-mobile-close>
+        <Icon name="x" size={24} />
+        <span class="visually-hidden">Chiudi il menu</span>
+      </button>
+    </div>
+    <nav class="mobile-menu__nav wrap" aria-label="Menu mobile">
+      <ul role="list" class="mobile-menu__list">
+        {mainNav.map((item) => (
+          <li>
+            <a
+              class="mobile-menu__link"
+              href={item.href}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+            >
+              {item.children ? 'Servizi' : item.label}
+            </a>
+            {item.children && (
+              <ul role="list" class="mobile-menu__sub">
+                {item.children.map((c) => (
+                  <li>
+                    <a href={c.href} aria-current={isCurrent(c.href) ? 'page' : undefined}>
+                      {c.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+      <a class="btn btn--primary mobile-menu__cta" href={cta.nav.href} data-track="cta_nav_mobile">
+        {cta.nav.label}
+      </a>
+    </nav>
+  </dialog>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--header-h);
+    background: color-mix(in oklab, var(--p-bg) 88%, transparent);
+    border-bottom: 1px solid transparent;
+    transition:
+      border-color var(--dur-2) var(--ease-out),
+      background-color var(--dur-2) var(--ease-out);
+  }
+  .site-header[data-scrolled] {
+    border-bottom-color: var(--p-line);
+    background: color-mix(in oklab, var(--p-bg) 96%, transparent);
+  }
+  .site-header__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  .site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--p-ink);
+    border-radius: var(--r-sm);
+  }
+  :global(.site-header__logo) {
+    width: 132px;
+  }
+  .site-nav {
+    margin-left: auto;
+  }
+  .site-nav__list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+  }
+  .site-nav__item {
+    position: relative;
+  }
+  .site-nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: transparent;
+    color: var(--p-muted);
+    font-size: 0.96875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      color var(--dur-1) var(--ease-out),
+      background-color var(--dur-1) var(--ease-out);
+  }
+  .site-nav__link:hover,
+  .site-nav__link[aria-expanded='true'] {
+    color: var(--p-ink);
+    background: var(--p-surface);
+  }
+  .site-nav__link[aria-current] {
+    color: var(--p-ink);
+  }
+  .site-nav__link :global(.icon) {
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .site-nav__trigger[aria-expanded='true'] :global(.icon) {
+    transform: rotate(180deg);
+  }
+  .site-header__cta {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 0.9375rem;
+  }
+
+  /* Services panel (nav-cards) */
+  .nav-panel {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 50%;
+    width: min(760px, calc(100vw - 48px));
+    transform: translateX(-38%);
+    padding: var(--space-4);
+    border: 1px solid var(--p-line);
+    border-radius: var(--r-lg);
+    background: var(--p-bg-2);
+    box-shadow: var(--shadow-2);
+    display: grid;
+    gap: var(--space-3);
+  }
+  .nav-panel[hidden] {
+    display: none;
+  }
+  .nav-panel__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+    margin: 0;
+  }
+  .nav-card {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    height: 100%;
+    padding: 16px 16px 44px;
+    border: 1px solid var(--p-line);
+    border-radius: var(--r-md);
+    background: var(--p-surface);
+    color: var(--p-ink);
+    text-decoration: none;
+    transition:
+      transform var(--dur-2) var(--ease-out),
+      border-color var(--dur-2) var(--ease-out);
+  }
+  .nav-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--p-line-strong);
+  }
+  .nav-card__index {
+    color: var(--p-faint);
+  }
+  .nav-card__title {
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .nav-card__text {
+    color: var(--p-muted);
+    font-size: var(--fs-small);
+    line-height: 1.45;
+  }
+  :global(.nav-card__arrow) {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    color: var(--p-accent);
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .nav-card:hover :global(.nav-card__arrow) {
+    transform: translateX(4px);
+  }
+  .nav-panel__all {
+    justify-self: start;
+    margin-left: 4px;
+    font-size: var(--fs-small);
+  }
+
+  /* Burger */
+  .site-header__burger {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-left: auto;
+    border: 1px solid var(--p-line);
+    border-radius: var(--r-md);
+    background: transparent;
+    color: var(--p-ink);
+  }
+
+  @media (max-width: 1023px) {
+    .site-nav,
+    .site-header__cta {
+      display: none;
+    }
+    .site-header__burger {
+      display: inline-flex;
+    }
+    :global(.site-header__logo) {
+      width: 120px;
+    }
+  }
+
+  /* Mobile menu: full screen dialog */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--p-bg);
+    color: var(--p-ink);
+    overflow-y: auto;
+  }
+  .mobile-menu::backdrop {
+    background: var(--p-bg);
+  }
+  .mobile-menu[open] {
+    display: flex;
+    flex-direction: column;
+    animation: menu-in var(--dur-3) var(--ease-out);
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+  .mobile-menu__top {
+    display: flex;
+    align-items: center;
+    height: var(--header-h);
+    flex: none;
+  }
+  .mobile-menu__nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+    padding-block: var(--space-6) var(--space-8);
+    flex: 1;
+  }
+  .mobile-menu__list {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+  }
+  .mobile-menu__link {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    color: var(--p-ink);
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+  .mobile-menu__link[aria-current] {
+    color: var(--p-accent-2);
+  }
+  .mobile-menu__sub {
+    display: grid;
+    gap: 2px;
+    margin: 0 0 var(--space-3);
+    padding-left: var(--space-4);
+    border-left: 1px solid var(--p-line);
+  }
+  .mobile-menu__sub a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--p-muted);
+    text-decoration: none;
+    font-size: 1.0625rem;
+  }
+  .mobile-menu__sub a[aria-current] {
+    color: var(--p-ink);
+  }
+  .mobile-menu__cta {
+    width: 100%;
+    margin-top: auto;
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+
+  // Border once the page scrolls
+  if (header) {
+    const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  // Desktop "Servizi" disclosure
+  document.querySelectorAll<HTMLElement>('[data-menu]').forEach((item) => {
+    const trigger = item.querySelector<HTMLButtonElement>('[data-menu-trigger]');
+    const panel = item.querySelector<HTMLElement>('[data-menu-panel]');
+    if (!trigger || !panel) return;
+    let timer: number | undefined;
+    const set = (open: boolean) => {
+      trigger.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    };
+    trigger.addEventListener('click', () => set(trigger.getAttribute('aria-expanded') !== 'true'));
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
+        set(false);
+        trigger.focus();
+      }
+    });
+    item.addEventListener('focusout', (e) => {
+      if (!item.contains(e.relatedTarget as Node | null)) set(false);
+    });
+    document.addEventListener('click', (e) => {
+      if (!item.contains(e.target as Node)) set(false);
+    });
+    // Hover intent for fine pointers only
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      item.addEventListener('pointerenter', () => {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => set(true), 80);
+      });
+      item.addEventListener('pointerleave', () => {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => set(false), 160);
+      });
+    }
+  });
+
+  // Mobile dialog menu
+  const dialog = document.querySelector<HTMLDialogElement>('[data-mobile-menu]');
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-mobile-open]');
+  const closeBtn = document.querySelector<HTMLButtonElement>('[data-mobile-close]');
+  if (dialog && openBtn && closeBtn) {
+    openBtn.addEventListener('click', () => {
+      dialog.showModal();
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.documentElement.style.overflow = 'hidden';
+    });
+    closeBtn.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.documentElement.style.overflow = '';
+      openBtn.focus();
+    });
+    // Close when following an in-page anchor (e.g. /#metodo)
+    dialog.querySelectorAll('a').forEach((a) =>
+      a.addEventListener('click', () => {
+        if (dialog.open) dialog.close();
+      }),
+    );
+    // Close if the viewport grows to desktop
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+      if (e.matches && dialog.open) dialog.close();
+    });
+  }
+</script>

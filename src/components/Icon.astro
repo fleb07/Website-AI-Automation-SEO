@@ -1,0 +1,32 @@
+---
+/**
+ * Inline Lucide icon. Decorative by default (aria-hidden); pass `label` when the
+ * icon is the only content of a control.
+ */
+import { icons, type IconName } from '@/lib/icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  label?: string;
+  class?: string;
+  strokeWidth?: number;
+}
+
+const { name, size = 20, label, class: className, strokeWidth = 1.75 } = Astro.props;
+const raw = icons[name]
+  .replace(/<!--.*?-->/s, '')
+  .replace(/\s(width|height)="24"/g, '')
+  .replace(/class="[^"]*"/, '')
+  .replace('stroke-width="2"', `stroke-width="${strokeWidth}"`)
+  .trim();
+const attrs = [
+  `width="${size}"`,
+  `height="${size}"`,
+  `class="icon icon-${name}${className ? ' ' + className : ''}"`,
+  label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"',
+].join(' ');
+const svg = raw.replace('<svg', `<svg ${attrs}`);
+---
+
+<Fragment set:html={svg} />

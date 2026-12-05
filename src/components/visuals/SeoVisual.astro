@@ -1,0 +1,153 @@
+---
+/** Pillar visual: a local search and the business profile people find. No ranks, no ratings. */
+import Icon from '@/components/Icon.astro';
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div class:list={['sv', className]} aria-hidden="true">
+  <div class="sv__search">
+    <Icon name="search" size={15} />
+    <span class="sv__query">
+      riparazione lavatrice perugia<span class="sv__caret"></span>
+    </span>
+  </div>
+  <div class="sv__card">
+    <svg class="sv__map" viewBox="0 0 320 96" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="96" fill="#161a23"></rect>
+      <g stroke="#262b37" stroke-width="6" fill="none" stroke-linecap="round">
+        <path d="M-10 70 C 60 60, 120 80, 190 50 S 300 20, 340 30"></path>
+        <path d="M70 -10 C 80 30, 60 60, 90 110"></path>
+        <path d="M230 -10 C 220 40, 250 70, 240 110"></path>
+      </g>
+      <g stroke="#1e222c" stroke-width="3" fill="none">
+        <path d="M-10 30 L 340 44"></path>
+        <path d="M150 -10 L 170 110"></path>
+      </g>
+      <g class="sv__pin" transform="translate(176 40)">
+        <circle r="16" fill="#9692FF" opacity="0.16"></circle>
+        <circle r="6" fill="#9692FF"></circle>
+      </g>
+    </svg>
+    <div class="sv__info">
+      <p class="sv__name">La tua impresa</p>
+      <p class="sv__meta">Assistenza elettrodomestici · Bastia Umbra</p>
+      <p class="sv__open">Aperto adesso</p>
+      <div class="sv__actions">
+        <span>
+          <Icon name="phone" size={13} /> Chiama
+        </span>
+        <span>
+          <Icon name="compass" size={13} /> Indicazioni
+        </span>
+        <span>
+          <Icon name="globe" size={13} /> Sito web
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .sv {
+    width: 100%;
+    max-width: 380px;
+    margin-inline: auto;
+    display: grid;
+    gap: 10px;
+    padding: 8px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .sv__search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--p-bg);
+    color: var(--muted);
+  }
+  .sv__query {
+    color: var(--p-ink);
+  }
+  .sv__caret {
+    display: inline-block;
+    width: 1px;
+    height: 13px;
+    margin-left: 2px;
+    vertical-align: -2px;
+    background: var(--p-accent);
+    animation: sv-caret 1.1s steps(1) infinite;
+  }
+  .sv__card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--p-bg);
+    overflow: hidden;
+    box-shadow: var(--shadow-1);
+  }
+  .sv__map {
+    width: 100%;
+    height: 86px;
+  }
+  .sv__pin {
+    animation: sv-pin 3.2s var(--ease-out) infinite;
+    transform-box: fill-box;
+  }
+  .sv__info {
+    padding: 12px 14px 14px;
+    display: grid;
+    gap: 3px;
+  }
+  .sv__name {
+    color: var(--p-ink);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .sv__meta {
+    color: var(--p-muted);
+  }
+  .sv__open {
+    color: var(--p-success);
+  }
+  .sv__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .sv__actions span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border: 1px solid var(--p-line-strong);
+    border-radius: 999px;
+    color: var(--p-accent-2);
+  }
+  @keyframes sv-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes sv-pin {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.75;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sv__caret,
+    .sv__pin {
+      animation: none;
+    }
+  }
+</style>

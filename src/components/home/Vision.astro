@@ -1,0 +1,113 @@
+---
+/**
+ * Vision: the statement the page stands on, lit word by word by the dealt
+ * word-highlight moment (without script it reads in full ink). Labs is named
+ * as a direction, never as a service for sale.
+ */
+import Logo from '@/components/Logo.astro';
+import { vision } from '@/data/content';
+import { labs } from '@/data/services';
+
+const [before, after] = vision.statement.split(vision.strong);
+---
+
+<section class="section vision" aria-labelledby="visione-title" data-moment="word-highlight">
+  <div class="wrap vision__grid">
+    <h2 id="visione-title" class="vision__title">
+      <Logo variant="mark" class="vision__mark" decorative />
+      <span>{vision.title}</span>
+    </h2>
+
+    <p class="mo-wh__text vision__statement">
+      {before}
+      <strong>{vision.strong}</strong>
+      {after}
+    </p>
+
+    <div class="vision__foot">
+      <p class="vision__body">{vision.body}</p>
+      <aside class="vision__labs" aria-labelledby="labs-title">
+        <p class="vision__labs-head">
+          <span id="labs-title" class="vision__labs-name">
+            {labs.name}
+          </span>
+          <span class="tag">{labs.status}</span>
+        </p>
+        <p class="vision__labs-text">{labs.text}</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vision__grid {
+    display: grid;
+    gap: clamp(28px, 3.6vw, 48px);
+  }
+  .vision__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--muted);
+    font-size: var(--fs-lead);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .vision__title :global(.vision__mark) {
+    width: 32px;
+    color: var(--ink);
+  }
+  .vision__statement {
+    max-width: 22ch;
+    font-size: clamp(2rem, 1.1rem + 3vw, 3.625rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    font-weight: 500;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .vision__statement strong {
+    font-weight: inherit;
+  }
+  .vision__foot {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    padding-top: clamp(24px, 3vw, 40px);
+    border-top: 1px solid var(--line);
+  }
+  .vision__body {
+    grid-column: 1 / span 6;
+    color: var(--muted);
+    max-width: 40rem;
+  }
+  .vision__labs {
+    grid-column: 8 / span 5;
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--r-lg);
+  }
+  .vision__labs-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .vision__labs-name {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .vision__labs-text {
+    color: var(--muted);
+    font-size: var(--fs-small);
+  }
+  @media (max-width: 1023px) {
+    .vision__body,
+    .vision__labs {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

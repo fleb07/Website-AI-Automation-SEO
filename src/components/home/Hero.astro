@@ -1,0 +1,328 @@
+---
+/**
+ * Hero (dealt: product stage). Head row with the pinned claim, then the 3D
+ * convergence stage across the wrap. The SVG still is the poster: visible
+ * before WebGL starts, without WebGL and under reduced motion.
+ */
+import Icon from '@/components/Icon.astro';
+import { cta } from '@/data/navigation';
+
+// Still: lanes converging to one node, then the direction line (2D projection of the stage)
+const W = 1280;
+const H = 440;
+const cx = 790;
+const cy = 226;
+const lanes = Array.from({ length: 15 }, (_, i) => {
+  const a = i * 2.39996323;
+  const r = 0.3 + 0.7 * Math.sqrt((i + 0.5) / 15);
+  const y0 = cy + Math.sin(a) * r * 190;
+  const x0 = 30 + (Math.cos(a) * 0.5 + 0.5) * 150;
+  return {
+    x0,
+    y0,
+    d: `M ${x0.toFixed(1)} ${y0.toFixed(1)} C ${(x0 + 330).toFixed(1)} ${y0.toFixed(1)}, ${cx - 300} ${(cy + (y0 - cy) * 0.18).toFixed(1)}, ${cx} ${cy}`,
+  };
+});
+---
+
+<section class="hero" aria-labelledby="hero-title" data-enter>
+  <div class="wrap hero__wrap">
+    <div class="hero__head">
+      <h1 id="hero-title" class="hero__title enter enter-1">
+        <span>Orchestriamo la tecnologia.</span>
+        <span>Trasformiamo il tuo business.</span>
+      </h1>
+      <p class="hero__lead enter enter-2">
+        Siti web professionali, strategie SEO e automazioni intelligenti per aiutare la tua impresa a
+        crescere, acquisire nuove opportunità e semplificare il lavoro quotidiano.
+      </p>
+      <div class="hero__actions enter enter-3">
+        <div class="btn-row">
+          <a class="btn btn--primary" href={cta.primary.href} data-track="cta_hero">
+            {cta.primary.label}
+            <Icon name="arrow-right" class="icon-arrow" />
+          </a>
+          <a class="btn btn--secondary" href={cta.secondary.href} data-track="cta_hero_secondary">
+            {cta.secondary.label}
+          </a>
+        </div>
+        <p class="hero__micro">{cta.microcopy}</p>
+      </div>
+    </div>
+
+    <div class="hero__stage enter enter-4" data-stage>
+      <svg
+        class="hero__still"
+        viewBox={`0 0 ${W} ${H}`}
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <linearGradient id="hero-fade" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2={cx} y2="0">
+            <stop offset="0" stop-color="#C9CEDA" stop-opacity="0.08"></stop>
+            <stop offset="0.7" stop-color="#C9CEDA" stop-opacity="0.32"></stop>
+            <stop offset="1" stop-color="#9692FF" stop-opacity="0.8"></stop>
+          </linearGradient>
+          <linearGradient id="hero-dir" gradientUnits="userSpaceOnUse" x1={cx} y1="0" x2={W} y2="0">
+            <stop offset="0" stop-color="#9692FF" stop-opacity="1"></stop>
+            <stop offset="1" stop-color="#9692FF" stop-opacity="0"></stop>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#hero-fade)" stroke-width="1">
+          {lanes.map((l) => (
+            <path d={l.d} />
+          ))}
+        </g>
+        <g fill="#C9CEDA">
+          {lanes.map((l, i) => (
+            <circle cx={l.x0} cy={l.y0} r={2 + (i % 3)} opacity="0.85" />
+          ))}
+        </g>
+        <path d={`M ${cx} ${cy} L ${W} ${cy}`} stroke="url(#hero-dir)" stroke-width="1.5" fill="none"></path>
+        <circle cx={cx} cy={cy} r="7" fill="#9692FF"></circle>
+      </svg>
+      <canvas class="hero__canvas" data-stage-canvas aria-hidden="true"></canvas>
+      <button class="hero__pause" type="button" data-stage-toggle hidden aria-pressed="false">
+        <span class="hero__pause-icon hero__pause-icon--pause">
+          <Icon name="pause" size={16} />
+        </span>
+        <span class="hero__pause-icon hero__pause-icon--play">
+          <Icon name="play" size={16} />
+        </span>
+        <span class="visually-hidden" data-stage-label>
+          Metti in pausa l’animazione
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    min-height: calc(100svh - var(--header-h));
+    padding-block: clamp(32px, 5.5vh, 64px) clamp(20px, 3vh, 32px);
+    overflow: hidden;
+  }
+  .hero__wrap {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(24px, 4vh, 44px);
+  }
+  .hero__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    row-gap: clamp(20px, 3vh, 32px);
+    align-items: end;
+  }
+  .hero__title {
+    grid-column: 1 / -1;
+    font-size: clamp(2.5rem, 0.9rem + 4.9vw, 5.125rem);
+    line-height: 1.02;
+    letter-spacing: -0.048em;
+  }
+  .hero__title span {
+    display: block;
+  }
+  .hero__title span + span {
+    color: var(--muted);
+  }
+  .hero__lead {
+    grid-column: 1 / span 5;
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 36rem;
+  }
+  .hero__actions {
+    grid-column: 7 / span 6;
+    display: grid;
+    gap: var(--space-3);
+    justify-items: end;
+    text-align: right;
+  }
+  .hero__actions .btn-row {
+    justify-content: flex-end;
+  }
+  .hero__micro {
+    color: var(--faint);
+    font-size: var(--fs-small);
+    max-width: 30rem;
+  }
+  .hero__stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 220px;
+    margin-inline: calc(var(--gutter) * -0.5);
+  }
+  .hero__still,
+  .hero__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero__still,
+  .hero__canvas {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  }
+  .hero__canvas {
+    opacity: 0;
+    transition: opacity 1.2s var(--ease-out);
+  }
+  .hero__stage[data-live] .hero__canvas {
+    opacity: 1;
+  }
+  .hero__still {
+    transition: opacity 1.2s var(--ease-out);
+  }
+  .hero__stage[data-live] .hero__still {
+    opacity: 0;
+  }
+  .hero__pause {
+    position: absolute;
+    right: calc(var(--gutter) * 0.5);
+    bottom: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--bg) 70%, transparent);
+    color: var(--muted);
+    transition:
+      color var(--dur-1) var(--ease-out),
+      border-color var(--dur-1) var(--ease-out);
+  }
+  .hero__pause:hover {
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+  .hero__pause[hidden] {
+    display: none;
+  }
+  .hero__pause-icon {
+    display: inline-flex;
+  }
+  .hero__pause[aria-pressed='false'] .hero__pause-icon--play,
+  .hero__pause[aria-pressed='true'] .hero__pause-icon--pause {
+    display: none;
+  }
+
+  /* Entrance: once, on load, from an already-visible start */
+  @media (prefers-reduced-motion: no-preference) {
+    .enter {
+      animation: enter 900ms var(--ease-out) both;
+    }
+    .enter-2 {
+      animation-delay: 90ms;
+    }
+    .enter-3 {
+      animation-delay: 180ms;
+    }
+    .enter-4 {
+      animation-delay: 260ms;
+      animation-duration: 1400ms;
+    }
+    @keyframes enter {
+      from {
+        opacity: 0.01;
+        transform: translateY(14px);
+      }
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .hero__lead,
+    .hero__actions {
+      grid-column: 1 / -1;
+    }
+    .hero__actions {
+      justify-items: start;
+      text-align: left;
+    }
+    .hero__actions .btn-row {
+      justify-content: flex-start;
+    }
+  }
+  @media (max-width: 599px) {
+    .hero {
+      padding-top: 28px;
+    }
+    .hero__title {
+      letter-spacing: -0.045em;
+    }
+    .hero__actions .btn-row {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+    }
+    .hero__actions {
+      justify-items: stretch;
+    }
+    .hero__stage {
+      min-height: 168px;
+      margin-inline: calc(var(--gutter) * -1);
+    }
+    .hero__pause {
+      right: var(--gutter);
+    }
+  }
+</style>
+
+<script>
+  import { startStage, type StageHandle } from './hero-stage';
+
+  const stage = document.querySelector<HTMLElement>('[data-stage]');
+  const canvas = stage?.querySelector<HTMLCanvasElement>('[data-stage-canvas]');
+  const toggle = stage?.querySelector<HTMLButtonElement>('[data-stage-toggle]');
+  const label = stage?.querySelector<HTMLElement>('[data-stage-label]');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (stage && canvas && toggle && label && !reduced.matches) {
+    let handle: StageHandle | null = null;
+    let userPaused = false;
+    let visible = true;
+
+    const sync = () => {
+      if (!handle) return;
+      if (!userPaused && visible && !document.hidden) handle.play();
+      else handle.pause();
+    };
+
+    const boot = () => {
+      try {
+        handle = startStage(canvas);
+      } catch {
+        handle = null;
+      }
+      if (!handle) return; // the SVG still stays
+      stage.setAttribute('data-live', '');
+      toggle.hidden = false;
+      sync();
+    };
+
+    toggle.addEventListener('click', () => {
+      userPaused = !userPaused;
+      toggle.setAttribute('aria-pressed', String(userPaused));
+      label.textContent = userPaused ? 'Riprendi l’animazione' : 'Metti in pausa l’animazione';
+      sync();
+    });
+    new IntersectionObserver((entries) => {
+      visible = entries.some((e) => e.isIntersecting);
+      sync();
+    }).observe(stage);
+    document.addEventListener('visibilitychange', sync);
+
+    // Start after the first paint so the headline (LCP) is never delayed
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
+    if (document.readyState === 'complete') idle(boot);
+    else window.addEventListener('load', () => idle(boot), { once: true });
+  }
+</script>

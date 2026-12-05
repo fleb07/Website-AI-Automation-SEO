@@ -1,0 +1,14 @@
+{
+  "name": "Orqestra",
+  "short_name": "Orqestra",
+  "description": "Siti web, SEO e automazioni intelligenti per piccole e medie imprese.",
+  "lang": "it",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0B0D12",
+  "theme_color": "#0B0D12",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

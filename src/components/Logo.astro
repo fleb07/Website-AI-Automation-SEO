@@ -1,0 +1,62 @@
+---
+/**
+ * Orqestra logo: dotted mark + outlined Geist wordmark (no font dependency).
+ * Ink follows currentColor; the core dot follows --accent.
+ */
+import { markGeometry } from '@/brand/mark.mjs';
+import wordmark from '@/brand/wordmark.json';
+
+interface Props {
+  class?: string;
+  /** 'full' = mark + wordmark, 'mark' = symbol only. */
+  variant?: 'full' | 'mark';
+  title?: string;
+  /** Hide from assistive tech when the text next to it already names it. */
+  decorative?: boolean;
+}
+
+const { class: className, variant = 'full', title, decorative = false } = Astro.props;
+const g = markGeometry('full');
+const S = 1000;
+const capMid = -wordmark.capHeight / 2;
+const symY = capMid - S / 2;
+const gap = 250;
+const width = Math.ceil(S + gap + wordmark.width);
+const top = Math.floor(symY);
+const height = Math.ceil(Math.max(symY + S, 230) - top);
+const dots = g.dots.map((d) => `<circle cx="${d.cx}" cy="${d.cy}" r="${d.r}"/>`).join('');
+const label = title ?? 'Orqestra';
+const a11y = decorative
+  ? { 'aria-hidden': 'true' as const, focusable: 'false' }
+  : { role: 'img' as const, 'aria-label': label };
+---
+
+{variant === 'full' ? (
+  <svg
+    class:list={['logo', className]}
+    viewBox={`0 ${top} ${width} ${height}`}
+    {...a11y}
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <svg x="0" y={symY} width={S} height={S} viewBox={g.viewBox}>
+      <g fill="currentColor" set:html={dots} />
+      <circle class="logo__core" cx={g.core.cx} cy={g.core.cy} r={g.core.r} />
+    </svg>
+    <path transform={`translate(${S + gap} 0)`} fill="currentColor" d={wordmark.path} />
+  </svg>
+) : (
+  <svg class:list={['logo', 'logo--mark', className]} viewBox={g.viewBox} {...a11y}>
+    <g fill="currentColor" set:html={dots} />
+    <circle class="logo__core" cx={g.core.cx} cy={g.core.cy} r={g.core.r} />
+  </svg>
+)}
+
+<style>
+  .logo {
+    display: block;
+    height: auto;
+  }
+  .logo__core {
+    fill: var(--accent);
+  }
+</style>

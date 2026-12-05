@@ -1,0 +1,166 @@
+---
+import { system } from '@/data/content';
+---
+
+<section class="section system" aria-labelledby="sistema-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <h2 id="sistema-title">{system.title}</h2>
+      <div class="section-head__aside">
+        <p class="muted">{system.intro}</p>
+      </div>
+    </div>
+
+    <div class="flow-wrap">
+      <span class="flow__track" aria-hidden="true">
+        <span class="flow__pulse"></span>
+      </span>
+      <ol class="flow" role="list" aria-label="Le cinque fasi del sistema">
+        {system.steps.map((s, i) => (
+          <li class:list={['flow__step', i === system.steps.length - 1 && 'flow__step--last']}>
+            <span class="flow__node" aria-hidden="true" />
+            <h3 class="flow__name">{s.name}</h3>
+            <p class="flow__text">{s.text}</p>
+            <p class="flow__via mono">{s.via}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <p class="system__note">{system.note}</p>
+  </div>
+</section>
+
+<style>
+  .flow-wrap {
+    position: relative;
+    margin: 0 0 clamp(40px, 5vw, 64px);
+  }
+  .flow {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--gap);
+    margin: 0;
+    padding-top: 36px;
+  }
+  .flow__track {
+    position: absolute;
+    left: 7px;
+    right: 0;
+    top: 7px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--line-strong), var(--line-strong) 80%, var(--accent));
+    overflow: hidden;
+  }
+  .flow__pulse {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 120px;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent));
+    animation: flow-pulse 3.6s var(--ease-in-out) infinite;
+  }
+  @keyframes flow-pulse {
+    from {
+      transform: translateX(-120px);
+    }
+    to {
+      transform: translateX(min(1280px, 100vw));
+    }
+  }
+  .flow__step {
+    position: relative;
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+  .flow__node {
+    position: absolute;
+    top: -36px;
+    left: 0;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+  }
+  .flow__node::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: var(--muted);
+  }
+  .flow__step--last .flow__node {
+    border-color: var(--accent);
+  }
+  .flow__step--last .flow__node::after {
+    background: var(--accent);
+  }
+  .flow__name {
+    font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
+    letter-spacing: -0.025em;
+  }
+  .flow__text {
+    color: var(--muted);
+  }
+  .flow__via {
+    margin-top: var(--space-2);
+    color: var(--faint);
+  }
+  .system__note {
+    max-width: 44rem;
+    padding: clamp(20px, 2.4vw, 28px) clamp(20px, 2.6vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--bg-2);
+    color: var(--ink);
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+  }
+  @media (max-width: 899px) {
+    .flow {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      padding-top: 0;
+      padding-left: 40px;
+    }
+    .flow__track {
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      right: auto;
+      width: 1px;
+      height: auto;
+      background: linear-gradient(180deg, var(--line-strong), var(--line-strong) 80%, var(--accent));
+    }
+    .flow__pulse {
+      width: 3px;
+      height: 90px;
+      left: -1px;
+      top: 0;
+      background: linear-gradient(180deg, transparent, var(--accent));
+      animation-name: flow-pulse-v;
+    }
+    @keyframes flow-pulse-v {
+      from {
+        transform: translateY(-90px);
+      }
+      to {
+        transform: translateY(900px);
+      }
+    }
+    .flow__node {
+      top: 4px;
+      left: -40px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flow__pulse {
+      display: none;
+    }
+  }
+</style>

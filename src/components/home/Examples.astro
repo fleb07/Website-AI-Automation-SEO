@@ -1,0 +1,136 @@
+---
+/**
+ * Illustrative scenarios. Every card carries the "Esempio illustrativo" tag:
+ * these are not clients and not results.
+ */
+import Icon from '@/components/Icon.astro';
+import { examples } from '@/data/content';
+import { serviceById } from '@/data/services';
+---
+
+<section class="section examples" aria-labelledby="esempi-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <h2 id="esempi-title">{examples.title}</h2>
+      <div class="section-head__aside">
+        <p class="muted">{examples.intro}</p>
+      </div>
+    </div>
+
+    <ul class="examples__grid" role="list">
+      {examples.items.map((item) => (
+        <li class="card examples__card">
+          <div class="examples__top">
+            <span class="tag">{examples.label}</span>
+            <h3 class="examples__who">{item.who}</h3>
+          </div>
+          <dl class="examples__dl">
+            <div>
+              <dt>La situazione</dt>
+              <dd>{item.situation}</dd>
+            </div>
+            <div>
+              <dt>Come possiamo aiutare</dt>
+              <dd>{item.solution}</dd>
+            </div>
+          </dl>
+          <ul class="examples__services" role="list" aria-label="Servizi coinvolti">
+            {item.services.map((id) => {
+              const s = serviceById(id);
+              return (
+                <li>
+                  <a href={s.href} class="examples__service">
+                    {s.name}
+                    <Icon name="arrow-up-right" size={14} />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .examples__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+    margin: 0;
+  }
+  .examples__card {
+    gap: var(--space-5);
+    padding: 22px 22px 18px;
+  }
+  .examples__top {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .examples__who {
+    font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+    letter-spacing: -0.02em;
+  }
+  .examples__dl {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+  }
+  .examples__dl dt {
+    margin-bottom: 4px;
+    color: var(--faint);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+  }
+  .examples__dl dd {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--fs-small);
+    line-height: 1.55;
+  }
+  .examples__dl div + div dd {
+    color: var(--ink);
+  }
+  .examples__services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: auto 0 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+  .examples__service {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 36px;
+    padding-inline: 11px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      color var(--dur-2) var(--ease-out),
+      border-color var(--dur-2) var(--ease-out);
+  }
+  .examples__service:hover {
+    color: var(--ink);
+    border-color: var(--accent);
+  }
+  .examples__service :global(svg) {
+    color: var(--accent);
+  }
+  @media (max-width: 1199px) {
+    .examples__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 679px) {
+    .examples__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

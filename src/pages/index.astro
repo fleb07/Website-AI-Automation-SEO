@@ -1,0 +1,39 @@
+---
+/**
+ * Homepage. Section order follows the brief (master prompt, section 8);
+ * copy lives in src/data, layout in the section components.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/home/Hero.astro';
+import Problems from '@/components/home/Problems.astro';
+import Pillars from '@/components/home/Pillars.astro';
+import System from '@/components/home/System.astro';
+import Method from '@/components/home/Method.astro';
+import Examples from '@/components/home/Examples.astro';
+import Portfolio from '@/components/home/Portfolio.astro';
+import Principles from '@/components/home/Principles.astro';
+import Vision from '@/components/home/Vision.astro';
+import Faq from '@/components/Faq.astro';
+import FinalCta from '@/components/FinalCta.astro';
+import { faqs } from '@/data/faq';
+import { faqLd } from '@/lib/seo';
+---
+
+<BaseLayout
+  fullTitle="Orqestra | Siti web, SEO e automazioni AI per PMI"
+  description="Siti web professionali, SEO e automazioni con intelligenza artificiale per piccole e medie imprese. Partner tecnologico a Perugia, Bastia Umbra e in tutta Italia. Prima consulenza gratuita."
+  schema={[faqLd(faqs)]}
+  moments={['iris-opens', 'word-highlight']}
+>
+  <Hero />
+  <Problems />
+  <Pillars />
+  <System />
+  <Method />
+  <Examples />
+  <Portfolio />
+  <Principles />
+  <Vision />
+  <Faq items={faqs} tall />
+  <FinalCta />
+</BaseLayout>

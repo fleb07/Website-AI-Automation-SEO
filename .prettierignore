@@ -1,0 +1,7 @@
+dist
+.astro
+node_modules
+public/assets
+package-lock.json
+.impeccable
+.taste-skill

@@ -1,0 +1,28 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# environment / secrets
+.env
+.env.*
+!.env.example
+
+# local lead store (dev only, personal data)
+.data/
+
+# test and audit output
+test-results/
+playwright-report/
+reports/lighthouse/*.html
+shots/
+.impeccable/review/
+.impeccable/mocks/
+.taste-skill/chrome-*
+.taste-skill/shots/
+
+# logs / os
+npm-debug.log*
+.DS_Store

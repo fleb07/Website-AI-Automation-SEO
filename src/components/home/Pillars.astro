@@ -1,0 +1,181 @@
+---
+import Icon from '@/components/Icon.astro';
+import WebVisual from '@/components/visuals/WebVisual.astro';
+import SeoVisual from '@/components/visuals/SeoVisual.astro';
+import AutomationVisual from '@/components/visuals/AutomationVisual.astro';
+import { services } from '@/data/services';
+
+const [web, seo, automation] = services as [(typeof services)[0], (typeof services)[0], (typeof services)[0]];
+---
+
+<section class="section section--2 pillars" id="servizi" aria-labelledby="pilastri-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <h2 id="pilastri-title">Tre servizi che lavorano insieme.</h2>
+      <div class="section-head__aside">
+        <p class="muted">
+          Puoi sceglierne uno o combinarli. Ognuno risolve un problema preciso della tua impresa e si collega
+          agli altri quando serve.
+        </p>
+      </div>
+    </div>
+
+    <div class="pillars__grid">
+      <a class="card card--link pillar pillar--web" href={web.href}>
+        <div class="pillar__visual">
+          <WebVisual />
+        </div>
+        <div class="pillar__body">
+          <p class="pillar__index mono">{web.index}</p>
+          <h3>
+            Web <span class="pillar__brand">{web.brand}</span>
+          </h3>
+          <p class="pillar__text">{web.pillar}</p>
+          <span class="pillar__more">
+            Scopri i siti web <Icon name="arrow-right" size={16} />
+          </span>
+        </div>
+      </a>
+
+      <a class="card card--link pillar pillar--seo" href={seo.href}>
+        <div class="pillar__visual">
+          <SeoVisual />
+        </div>
+        <div class="pillar__body">
+          <p class="pillar__index mono">{seo.index}</p>
+          <h3>
+            SEO <span class="pillar__brand">{seo.brand}</span>
+          </h3>
+          <p class="pillar__text">{seo.pillar}</p>
+          <span class="pillar__more">
+            Scopri la SEO <Icon name="arrow-right" size={16} />
+          </span>
+        </div>
+      </a>
+
+      <a class="card card--link pillar pillar--automation" href={automation.href}>
+        <div class="pillar__body">
+          <p class="pillar__index mono">{automation.index}</p>
+          <h3>
+            Automation <span class="pillar__brand">{automation.brand}</span>
+          </h3>
+          <p class="pillar__text">{automation.pillar}</p>
+          <span class="pillar__more">
+            Scopri le automazioni <Icon name="arrow-right" size={16} />
+          </span>
+        </div>
+        <div class="pillar__visual">
+          <AutomationVisual />
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pillars__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+  .pillar {
+    overflow: hidden;
+  }
+  .pillar--web {
+    grid-column: 1 / span 7;
+  }
+  .pillar--seo {
+    grid-column: 8 / span 5;
+  }
+  .pillar--automation {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: center;
+  }
+  .pillar--automation .pillar__body {
+    grid-column: 1 / span 5;
+  }
+  .pillar--automation .pillar__visual {
+    grid-column: 6 / span 7;
+    border-bottom: 0;
+    border-left: 1px solid var(--line);
+    height: 100%;
+  }
+  .pillar__visual {
+    display: grid;
+    place-items: center;
+    min-height: 260px;
+    padding: clamp(20px, 3vw, 40px);
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(
+        120% 90% at 50% 0%,
+        color-mix(in oklab, var(--p-surface) 70%, transparent),
+        transparent 70%
+      ),
+      var(--p-bg);
+  }
+  .pillar__body {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding: clamp(22px, 2.6vw, 36px);
+  }
+  .pillar__index {
+    color: var(--faint);
+  }
+  .pillar h3 {
+    font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.375rem);
+    letter-spacing: -0.035em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+  }
+  .pillar__brand {
+    color: var(--faint);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .pillar__text {
+    color: var(--muted);
+    max-width: 34rem;
+  }
+  .pillar__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: var(--space-2);
+    min-height: 32px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .pillar__more :global(svg) {
+    color: var(--accent);
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .pillar:hover .pillar__more :global(svg) {
+    transform: translateX(4px);
+  }
+  @media (max-width: 1023px) {
+    .pillar--web,
+    .pillar--seo {
+      grid-column: 1 / -1;
+    }
+    .pillar--automation {
+      grid-template-columns: 1fr;
+    }
+    .pillar--automation .pillar__body,
+    .pillar--automation .pillar__visual {
+      grid-column: 1;
+    }
+    .pillar--automation .pillar__visual {
+      order: -1;
+      border-left: 0;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+</style>

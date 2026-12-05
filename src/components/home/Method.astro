@@ -1,0 +1,204 @@
+---
+/**
+ * Method: the one light band of the page (rhythm "dark-band", inverted), opened
+ * by the dealt iris-opens moment. Five real steps, so the numbers carry meaning;
+ * each step ends with what you decide, in the accent.
+ */
+import Icon from '@/components/Icon.astro';
+import { method } from '@/data/content';
+---
+
+<section
+  id="metodo"
+  class="section ground-inverse method"
+  aria-labelledby="metodo-title"
+  data-moment="iris-opens"
+  data-moment-opts='{"from": "base"}'
+>
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <h2 id="metodo-title">{method.title}</h2>
+      <div class="section-head__aside">
+        <p class="muted">{method.intro}</p>
+      </div>
+    </div>
+
+    <ol class="method__steps" role="list">
+      {method.steps.map((s) => (
+        <li class="method__step">
+          <div class="method__top">
+            <span class="method__n" aria-hidden="true">
+              {s.n}
+            </span>
+            <span class="method__phase">
+              <span class="visually-hidden">Fase {s.n}: </span>
+              {s.name}
+            </span>
+          </div>
+          <h3 class="method__title">{s.title}</h3>
+          <p class="method__text">{s.text}</p>
+          <p class="method__you">
+            <Icon name="circle-check" size={18} />
+            <span>
+              <span class="visually-hidden">Il tuo passaggio: </span>
+              {s.you}
+            </span>
+          </p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="method__foot">
+      <a class="btn btn--secondary" href="/contatti" data-track="cta_service">
+        Inizia dal primo passo
+        <Icon name="arrow-right" class="icon-arrow" />
+      </a>
+      <p class="muted method__foot-note">Il primo confronto è gratuito e senza impegno.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .method__steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--gap);
+    margin: 0;
+  }
+  .method__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: 22px 20px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-1);
+  }
+  /* The direction between steps: a short accent tick on the shared gap */
+  .method__step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 44px;
+    right: calc(var(--gap) * -1);
+    width: var(--gap);
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.6;
+  }
+  .method__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+  .method__n {
+    font-size: clamp(2.5rem, 1.9rem + 1.6vw, 3.25rem);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .method__phase {
+    color: var(--faint);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+  }
+  .method__title {
+    font-size: clamp(1.125rem, 1rem + 0.35vw, 1.3125rem);
+    letter-spacing: -0.02em;
+  }
+  .method__text {
+    color: var(--muted);
+    font-size: var(--fs-small);
+    line-height: 1.55;
+  }
+  .method__you {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+    color: var(--accent);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .method__you :global(svg) {
+    flex: none;
+    margin-top: 1px;
+  }
+  .method__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-5);
+    margin-top: clamp(32px, 3.5vw, 48px);
+  }
+  .method__foot-note {
+    font-size: var(--fs-small);
+  }
+
+  @media (max-width: 1199px) {
+    .method__steps {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+    .method__step {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        'top title you'
+        'top text you';
+      column-gap: var(--gap);
+      row-gap: 6px;
+      align-items: start;
+    }
+    .method__step::after {
+      display: none;
+    }
+    .method__top {
+      grid-area: top;
+      flex-direction: column;
+      gap: 6px;
+      margin: 0;
+    }
+    .method__title {
+      grid-area: title;
+    }
+    .method__text {
+      grid-area: text;
+    }
+    .method__you {
+      grid-area: you;
+      align-self: center;
+      margin: 0;
+      padding: 0 0 0 var(--gap);
+      border-top: 0;
+      border-left: 1px solid var(--line);
+    }
+  }
+  @media (max-width: 767px) {
+    .method__step {
+      grid-template-columns: 52px minmax(0, 1fr);
+      grid-template-areas:
+        'top title'
+        'top text'
+        'top you';
+    }
+    .method__you {
+      align-self: start;
+      margin-top: var(--space-3);
+      padding: var(--space-3) 0 0;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+    .method__n {
+      font-size: 2.25rem;
+    }
+  }
+</style>

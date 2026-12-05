@@ -1,0 +1,118 @@
+---
+import '@/styles/global.css';
+import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Analytics from '@/components/Analytics.astro';
+import { site } from '@/config/site';
+import { graph, jsonLd, organizationLd, websiteLd } from '@/lib/seo';
+
+interface Props {
+  /** Page title without the brand suffix. Omit on the homepage. */
+  title?: string;
+  /** Full title override (used by the homepage). */
+  fullTitle?: string;
+  description: string;
+  /** Path of the OG image under /public. */
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  /** Extra JSON-LD nodes (merged into one @graph with Organization and WebSite). */
+  schema?: object[];
+  /** taste-skill moments used on this page (loader is added only when present). */
+  moments?: string[];
+  /** Dealt nav variant: the light band etc. can ask for a different header tone later. */
+  bodyClass?: string;
+}
+
+const {
+  title,
+  fullTitle,
+  description,
+  image = '/og/default.png',
+  imageAlt = 'Orqestra: orchestriamo la tecnologia, trasformiamo il tuo business.',
+  noindex = false,
+  schema = [],
+  moments = [],
+  bodyClass,
+} = Astro.props;
+
+const pageTitle = fullTitle ?? (title ? `${title} | ${site.name}` : site.name);
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site).toString();
+const ogImage = new URL(image, Astro.site).toString();
+// A production build without a real domain must not be indexed (docs/DEPLOYMENT.md).
+const siteUnset = !Astro.site || Astro.site.hostname === 'localhost';
+const robots =
+  noindex || (import.meta.env.PROD && siteUnset)
+    ? 'noindex, nofollow'
+    : 'index, follow, max-image-preview:large';
+const ld = graph(organizationLd(Astro.site!), websiteLd(Astro.site!), ...schema);
+---
+
+<!doctype html>
+<html lang="it" data-type="software">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content={site.themeColor} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="application-name" content={site.name} />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {moments.length > 0 && (
+      <>
+        <link rel="modulepreload" href="/assets/moments/moments.js" />
+        <link rel="modulepreload" href="/assets/moments/lib.js" />
+        {moments.map((m) => (
+          <link rel="modulepreload" href={`/assets/moments/${m}/moment.js`} />
+        ))}
+      </>
+    )}
+
+    <script type="application/ld+json" set:html={jsonLd(ld)} />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#contenuto">
+      Vai al contenuto
+    </a>
+    <Header />
+    <main id="contenuto" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <Analytics />
+    {moments.length > 0 && <script type="module" src="/assets/moments/moments.js" is:inline />}
+    <script>
+      import '@/scripts/site';
+    </script>
+  </body>
+</html>

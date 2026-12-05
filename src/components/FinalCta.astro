@@ -1,0 +1,114 @@
+---
+/**
+ * Closing call to action (dealt: close-word). The h2 and the button on the
+ * wrap lines, then the name set across the wrap, decorative only.
+ */
+import Icon from '@/components/Icon.astro';
+import wordmark from '@/brand/wordmark.json';
+import { cta } from '@/data/navigation';
+import { finalCta } from '@/data/content';
+
+interface Props {
+  title?: string;
+  text?: string;
+  button?: string;
+  track?: string;
+}
+
+const {
+  title = finalCta.title,
+  text = finalCta.text,
+  button = cta.nav.label,
+  track = 'cta_final',
+} = Astro.props;
+---
+
+<section class="section close" aria-labelledby="close-title">
+  <div class="wrap close__wrap">
+    <div class="close__head">
+      <div class="close__copy">
+        <h2 id="close-title">{title}</h2>
+        <p class="lead">{text}</p>
+      </div>
+      <div class="close__action">
+        <a class="btn btn--primary btn--lg" href={cta.nav.href} data-track={track}>
+          {button}
+          <Icon name="arrow-right" class="icon-arrow" />
+        </a>
+        <p class="close__micro">{cta.microcopy}</p>
+      </div>
+    </div>
+
+    <svg
+      class="close__word"
+      viewBox={`-12 -${wordmark.capHeight + 20} ${wordmark.width + 24} ${wordmark.capHeight + 250}`}
+      aria-hidden="true"
+      focusable="false"
+      preserveAspectRatio="xMidYMax meet"
+    >
+      <path d={wordmark.path} fill="currentColor"></path>
+    </svg>
+  </div>
+</section>
+
+<style>
+  .close {
+    overflow: hidden;
+    padding-bottom: clamp(20px, 2.5vw, 40px);
+  }
+  .close__wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(40px, 5vw, 72px);
+    min-height: 100%;
+  }
+  .close__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: end;
+  }
+  .close__copy {
+    grid-column: 1 / span 7;
+    display: grid;
+    gap: var(--space-5);
+  }
+  .close__copy h2 {
+    font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4rem);
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+  }
+  .close__action {
+    grid-column: 9 / span 4;
+    display: grid;
+    gap: var(--space-3);
+    justify-items: end;
+    text-align: right;
+  }
+  .close__micro {
+    color: var(--faint);
+    font-size: var(--fs-small);
+    max-width: 22rem;
+  }
+  .close__word {
+    width: 100%;
+    height: auto;
+    color: var(--surface-2);
+  }
+  @media (max-width: 1023px) {
+    .close__copy,
+    .close__action {
+      grid-column: 1 / -1;
+    }
+    .close__action {
+      justify-items: start;
+      text-align: left;
+    }
+  }
+  @media (max-width: 599px) {
+    .close__action .btn {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,224 @@
+---
+/**
+ * Footer (dealt: footer-statement). Shows only contacts, legal data and social
+ * profiles that exist in src/config/site.ts.
+ */
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site, has } from '@/config/site';
+import { footerNav } from '@/data/navigation';
+
+const year = new Date().getFullYear();
+const legal = site.legal;
+const legalLine = has.legalIdentity()
+  ? [
+      legal.companyName,
+      legal.legalForm,
+      legal.registeredOffice && `Sede legale: ${legal.registeredOffice}`,
+      legal.vatNumber && `P.IVA ${legal.vatNumber}`,
+      legal.taxCode && legal.taxCode !== legal.vatNumber && `C.F. ${legal.taxCode}`,
+      legal.rea && `REA ${legal.rea}`,
+      legal.shareCapital && `Capitale sociale ${legal.shareCapital}`,
+      legal.pec && `PEC ${legal.pec}`,
+    ]
+      .filter(Boolean)
+      .join(' · ')
+  : null;
+const wa = site.contacts.whatsapp;
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__statement">
+      <Logo variant="mark" class="site-footer__mark" title="Orqestra" />
+      <p class="site-footer__tagline">{site.tagline}</p>
+      <p class="site-footer__claim">{site.claim}</p>
+    </div>
+
+    <div class="site-footer__grid">
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Sito</h2>
+        <ul role="list">
+          {footerNav.sito.map((l) => (
+            <li>
+              <a href={l.href}>{l.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Servizi</h2>
+        <ul role="list">
+          {footerNav.servizi.map((l) => (
+            <li>
+              <a href={l.href}>{l.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Contatti</h2>
+        <ul role="list">
+          <li>
+            <a href="/contatti" data-track="cta_footer">
+              Richiedi una consulenza
+            </a>
+          </li>
+          {site.contacts.email && (
+            <li>
+              <a href={`mailto:${site.contacts.email}`} data-track="email_click">
+                <Icon name="mail" size={16} /> {site.contacts.email}
+              </a>
+            </li>
+          )}
+          {site.contacts.phone && (
+            <li>
+              <a href={`tel:${site.contacts.phone.replace(/\s+/g, '')}`} data-track="phone_click">
+                <Icon name="phone" size={16} /> {site.contacts.phone}
+              </a>
+            </li>
+          )}
+          {has.whatsapp() && wa && (
+            <li>
+              <a href={`https://wa.me/${wa}`} rel="noopener" target="_blank" data-track="whatsapp_click">
+                <Icon name="message-circle" size={16} /> WhatsApp
+                <span class="visually-hidden"> (si apre in una nuova scheda)</span>
+              </a>
+            </li>
+          )}
+          <li class="site-footer__area">Perugia, Bastia Umbra, Umbria e tutta Italia</li>
+        </ul>
+      </div>
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Informazioni legali</h2>
+        <ul role="list">
+          {footerNav.legale.map((l) => (
+            <li>
+              <a href={l.href}>{l.label}</a>
+            </li>
+          ))}
+        </ul>
+        {has.social() && (
+          <>
+            <h2 class="site-footer__title site-footer__title--spaced">Profili</h2>
+            <ul role="list">
+              {site.social.map((s) => (
+                <li>
+                  <a href={s.url} rel="noopener me" target="_blank">
+                    {s.label}
+                    <span class="visually-hidden"> (si apre in una nuova scheda)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>
+        © {year} {legal.companyName ?? site.name}. Tutti i diritti riservati.
+      </p>
+      {legalLine && <p class="site-footer__legal">{legalLine}</p>}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    padding-block: clamp(72px, 8vw, 112px) 40px;
+    border-top: 1px solid var(--p-line);
+    background: var(--p-bg);
+    color: var(--p-muted);
+  }
+  .site-footer__statement {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-5);
+    row-gap: var(--space-3);
+    align-items: center;
+    padding-bottom: clamp(48px, 6vw, 80px);
+    border-bottom: 1px solid var(--p-line);
+  }
+  :global(.site-footer__mark) {
+    grid-row: span 2;
+    width: clamp(56px, 7vw, 88px);
+    color: var(--p-ink);
+  }
+  .site-footer__tagline {
+    color: var(--p-ink);
+    font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+  .site-footer__claim {
+    font-size: var(--fs-lead);
+  }
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+    padding-block: clamp(40px, 5vw, 64px);
+  }
+  .site-footer__title {
+    margin-bottom: var(--space-4);
+    color: var(--p-ink);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .site-footer__title--spaced {
+    margin-top: var(--space-6);
+  }
+  .site-footer ul {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+  }
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--p-muted);
+    text-decoration: none;
+    transition: color var(--dur-1) var(--ease-out);
+  }
+  .site-footer a:hover {
+    color: var(--p-ink);
+  }
+  .site-footer__area {
+    padding-top: 10px;
+    font-size: var(--fs-small);
+    color: var(--p-faint);
+  }
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--p-line);
+    font-size: var(--fs-xs);
+    color: var(--p-faint);
+  }
+  @media (max-width: 900px) {
+    .site-footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .site-footer__grid {
+      grid-template-columns: 1fr;
+    }
+    .site-footer__statement {
+      grid-template-columns: 1fr;
+    }
+    :global(.site-footer__mark) {
+      grid-row: auto;
+    }
+  }
+</style>

@@ -1,0 +1,13 @@
+---
+/**
+ * Analytics loader. Renders NOTHING while features.analytics is false.
+ * Before enabling: choose a cookieless provider, update the cookie/privacy
+ * policies, add the provider host to the CSP (astro.config.mjs) and record
+ * the decision in docs/decisions/. See docs/ANALYTICS.md.
+ */
+import { analytics, features } from '@/config/site';
+const enabled = features.analytics && analytics.provider && analytics.scriptUrl && analytics.domain;
+---
+
+{enabled && <script is:inline defer data-domain={analytics.domain} src={analytics.scriptUrl} />}
+<meta name="orqestra-analytics" content={enabled ? 'on' : 'off'} />
