@@ -18,7 +18,7 @@ const [before, after] = vision.statement.split(vision.strong);
       <span>{vision.title}</span>
     </h2>
 
-    <p class="mo-wh__text vision__statement">
+    <p role="group" class="mo-wh__text vision__statement">
       {before}
       <strong>{vision.strong}</strong>
       {after}
@@ -73,8 +73,6 @@ const [before, after] = vision.statement.split(vision.strong);
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: var(--gap);
-    padding-top: clamp(24px, 3vw, 40px);
-    border-top: 1px solid var(--line);
   }
   .vision__body {
     grid-column: 1 / span 6;
@@ -85,9 +83,7 @@ const [before, after] = vision.statement.split(vision.strong);
     grid-column: 8 / span 5;
     display: grid;
     gap: var(--space-3);
-    padding: var(--space-5);
-    border: 1px dashed var(--line-strong);
-    border-radius: var(--r-lg);
+    align-content: start;
   }
   .vision__labs-head {
     display: flex;

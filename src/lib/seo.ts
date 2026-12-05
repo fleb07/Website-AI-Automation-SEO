@@ -13,6 +13,18 @@ export interface Crumb {
 
 export const absolute = (path: string, base: URL | string) => new URL(path, base).toString();
 
+/**
+ * The public path of a page. With build.format 'file' a prerendered page sees
+ * its own file name (/servizi/seo.html) in Astro.url: strip it, along with a
+ * trailing slash and /index, so canonical URLs and the active menu item match
+ * the URLs people and the sitemap use (/servizi/seo).
+ */
+export const pagePath = (pathname: string): string =>
+  pathname
+    .replace(/\.html$/, '')
+    .replace(/\/index$/, '/')
+    .replace(/(.)\/$/, '$1') || '/';
+
 export function organizationLd(base: URL | string) {
   const sameAs = site.social.map((s) => s.url);
   return {

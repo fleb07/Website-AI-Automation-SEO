@@ -6,7 +6,7 @@ import Footer from '@/components/Footer.astro';
 import WhatsAppButton from '@/components/WhatsAppButton.astro';
 import Analytics from '@/components/Analytics.astro';
 import { site } from '@/config/site';
-import { graph, jsonLd, organizationLd, websiteLd } from '@/lib/seo';
+import { graph, jsonLd, organizationLd, pagePath, websiteLd } from '@/lib/seo';
 
 interface Props {
   /** Page title without the brand suffix. Omit on the homepage. */
@@ -39,7 +39,7 @@ const {
 } = Astro.props;
 
 const pageTitle = fullTitle ?? (title ? `${title} | ${site.name}` : site.name);
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site).toString();
+const canonical = new URL(pagePath(Astro.url.pathname), Astro.site).toString();
 const ogImage = new URL(image, Astro.site).toString();
 // A production build without a real domain must not be indexed (docs/DEPLOYMENT.md).
 const siteUnset = !Astro.site || Astro.site.hostname === 'localhost';
@@ -54,6 +54,11 @@ const ld = graph(organizationLd(Astro.site!), websiteLd(Astro.site!), ...schema)
 <html lang="it" data-type="software">
   <head>
     <meta charset="utf-8" />
+    <!-- Marks the page for the one entrance on load; without script nothing waits -->
+    <script is:inline>
+      document.documentElement.classList.add('m-enter');
+      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />

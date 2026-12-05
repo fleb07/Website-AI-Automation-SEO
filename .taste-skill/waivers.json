@@ -1,0 +1,17 @@
+[
+  {
+    "check": "copy-headline",
+    "target": "h1#hero-title",
+    "reason": "The hero claim 'Orchestriamo la tecnologia. Trasformiamo il tuo business.' is pinned verbatim by the client's brief; the line under it names what is sold (siti web, SEO, automazioni)."
+  },
+  {
+    "check": "copy-fact",
+    "target": "h1#hero-title",
+    "reason": "The brief forbids invented numbers, prices and results; the first screen names the offer and the free first consultation, and no verified fact exists yet to show."
+  },
+  {
+    "check": "copy-headings",
+    "target": "h2#problemi-title",
+    "reason": "Section headings are the client's own copy from the brief (homepage sections 2-13), kept word for word as requested."
+  }
+]

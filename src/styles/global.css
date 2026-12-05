@@ -293,11 +293,14 @@ b {
   border-radius: 4px;
 }
 
-:focus:not(:focus-visible) {
-  outline: none;
-}
-
 /* ---------- Layout ---------- */
+
+/* The header is fixed over the first screen: the first section starts at the
+   top of the page (y 0) and keeps its content clear of the header with a
+   transparent border, inside its own background. */
+main > :first-child {
+  border-top: var(--header-h) solid transparent;
+}
 .wrap {
   width: min(100% - 2 * var(--gutter), var(--wrap));
   margin-inline: auto;
@@ -317,13 +320,25 @@ b {
   background: var(--bg);
 }
 
-/* Desktop: each section owns its screen (one or two), content top-aligned. */
-@media (min-width: 1024px) and (min-height: 700px) {
+/*
+ * One section per screen. Desktop: exactly one or two screens (--h), content
+ * top-aligned under --padt. Tablet and phone: at least one screen, growing
+ * with the content (--hm sets a phone's count where it differs).
+ * Short landscape screens are left alone: a forced screen there is all air.
+ */
+@media (min-height: 560px) {
   .section {
     min-height: calc(var(--h, 1) * 100svh);
   }
+}
+@media (min-width: 1024px) and (min-height: 700px) {
   .section--2 {
     --h: 2;
+  }
+}
+@media (max-width: 639px) and (min-height: 560px) {
+  .section {
+    min-height: calc(var(--hm, var(--h, 1)) * 100lvh);
   }
 }
 
@@ -338,7 +353,7 @@ b {
   max-width: none;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--gap);
-  align-items: end;
+  align-items: start;
 }
 
 .section-head--split > h2 {
@@ -346,7 +361,7 @@ b {
 }
 
 .section-head--split > .section-head__aside {
-  grid-column: 9 / span 4;
+  grid-column: 8 / span 5;
   display: grid;
   gap: var(--space-4);
 }

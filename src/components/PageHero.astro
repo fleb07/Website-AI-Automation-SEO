@@ -54,7 +54,7 @@ const hasActions = Astro.slots.has('default');
     position: relative;
     display: flex;
     align-items: center;
-    min-height: calc(100svh - var(--header-h));
+    min-height: 100svh;
     padding-block: clamp(40px, 6vh, 80px);
   }
   .page-hero--compact {
@@ -103,7 +103,7 @@ const hasActions = Astro.slots.has('default');
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .enter {
+    :global(html.m-enter) .enter {
       animation: enter 900ms var(--ease-out) both;
     }
     .enter-2 {

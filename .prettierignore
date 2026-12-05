@@ -5,3 +5,8 @@ public/assets
 package-lock.json
 .impeccable
 .taste-skill
+reports
+playwright-report
+test-results
+shots
+src/brand/wordmark.json

@@ -26,7 +26,7 @@ const [before, after] = statement.split(strong);
 
 <BaseLayout
   title="Servizi: siti web, SEO e automazioni AI per PMI"
-  description="Realizzazione di siti web, SEO e visibilità locale, automazioni e intelligenza artificiale per piccole e medie imprese. Puoi scegliere un servizio o combinarli. Prima consulenza gratuita."
+  description="Siti web, SEO e visibilità locale, automazioni e AI per piccole e medie imprese. Scegli un servizio o combinali. Prima consulenza gratuita."
   schema={[breadcrumbLd(crumbs, Astro.site!), ...services.map((s) => serviceLd(s, Astro.site!))]}
   moments={['word-highlight']}
 >
@@ -96,7 +96,7 @@ const [before, after] = statement.split(strong);
       <h2 id="insieme-title" class="svc-together__title">
         Un sistema, un passo alla volta
       </h2>
-      <p class="mo-wh__text svc-together__text">
+      <p role="group" class="mo-wh__text svc-together__text">
         {before}
         <strong>{strong}</strong>
         {after}

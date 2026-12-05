@@ -6,9 +6,14 @@ import AutomationVisual from '@/components/visuals/AutomationVisual.astro';
 import { services } from '@/data/services';
 
 const [web, seo, automation] = services as [(typeof services)[0], (typeof services)[0], (typeof services)[0]];
+const pillars = [
+  { service: web, Visual: WebVisual, more: 'Scopri i siti web' },
+  { service: seo, Visual: SeoVisual, more: 'Scopri la SEO' },
+  { service: automation, Visual: AutomationVisual, more: 'Scopri le automazioni' },
+];
 ---
 
-<section class="section section--2 pillars" id="servizi" aria-labelledby="pilastri-title">
+<section class="section pillars" id="servizi" aria-labelledby="pilastri-title">
   <div class="wrap">
     <div class="section-head section-head--split">
       <h2 id="pilastri-title">Tre servizi che lavorano insieme.</h2>
@@ -20,94 +25,55 @@ const [web, seo, automation] = services as [(typeof services)[0], (typeof servic
       </div>
     </div>
 
-    <div class="pillars__grid">
-      <a class="card card--link pillar pillar--web" href={web.href}>
-        <div class="pillar__visual">
-          <WebVisual />
-        </div>
-        <div class="pillar__body">
-          <p class="pillar__index mono">{web.index}</p>
-          <h3>
-            Web <span class="pillar__brand">{web.brand}</span>
-          </h3>
-          <p class="pillar__text">{web.pillar}</p>
-          <span class="pillar__more">
-            Scopri i siti web <Icon name="arrow-right" size={16} />
-          </span>
-        </div>
-      </a>
-
-      <a class="card card--link pillar pillar--seo" href={seo.href}>
-        <div class="pillar__visual">
-          <SeoVisual />
-        </div>
-        <div class="pillar__body">
-          <p class="pillar__index mono">{seo.index}</p>
-          <h3>
-            SEO <span class="pillar__brand">{seo.brand}</span>
-          </h3>
-          <p class="pillar__text">{seo.pillar}</p>
-          <span class="pillar__more">
-            Scopri la SEO <Icon name="arrow-right" size={16} />
-          </span>
-        </div>
-      </a>
-
-      <a class="card card--link pillar pillar--automation" href={automation.href}>
-        <div class="pillar__body">
-          <p class="pillar__index mono">{automation.index}</p>
-          <h3>
-            Automation <span class="pillar__brand">{automation.brand}</span>
-          </h3>
-          <p class="pillar__text">{automation.pillar}</p>
-          <span class="pillar__more">
-            Scopri le automazioni <Icon name="arrow-right" size={16} />
-          </span>
-        </div>
-        <div class="pillar__visual">
-          <AutomationVisual />
-        </div>
-      </a>
-    </div>
+    <ul class="pillars__grid" role="list">
+      {pillars.map(({ service, Visual, more }) => (
+        <li class="pillars__item">
+          <a class="card card--link pillar" href={service.href}>
+            <div class="pillar__visual">
+              <Visual />
+            </div>
+            <div class="pillar__body">
+              <p class="pillar__label">
+                <span class="mono">{service.index}</span>
+                <span>{service.brand}</span>
+              </p>
+              <h3>{service.name}</h3>
+              <p class="pillar__text">{service.pillar}</p>
+              <span class="pillar__more">
+                {more} <Icon name="arrow-right" size={16} />
+              </span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
 <style>
+  .pillars .section-head {
+    margin-bottom: clamp(28px, 2.8vw, 40px);
+  }
   .pillars__grid {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--gap);
+    margin: 0;
+  }
+  .pillars__item {
+    display: grid;
   }
   .pillar {
-    overflow: hidden;
-  }
-  .pillar--web {
-    grid-column: 1 / span 7;
-  }
-  .pillar--seo {
-    grid-column: 8 / span 5;
-  }
-  .pillar--automation {
-    grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: var(--gap);
-    align-items: center;
-  }
-  .pillar--automation .pillar__body {
-    grid-column: 1 / span 5;
-  }
-  .pillar--automation .pillar__visual {
-    grid-column: 6 / span 7;
-    border-bottom: 0;
-    border-left: 1px solid var(--line);
-    height: 100%;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
   }
   .pillar__visual {
     display: grid;
     place-items: center;
-    min-height: 260px;
-    padding: clamp(20px, 3vw, 40px);
+    height: clamp(212px, 18.6vw, 268px);
+    padding: clamp(16px, 1.6vw, 24px);
+    overflow: hidden;
     border-bottom: 1px solid var(--line);
     background:
       radial-gradient(
@@ -117,32 +83,27 @@ const [web, seo, automation] = services as [(typeof services)[0], (typeof servic
       ),
       var(--p-bg);
   }
+  .pillar__visual > :global(*) {
+    width: 100%;
+  }
   .pillar__body {
     display: grid;
     gap: var(--space-3);
     align-content: start;
-    padding: clamp(22px, 2.6vw, 36px);
+    padding: clamp(22px, 2.2vw, 32px);
   }
-  .pillar__index {
-    color: var(--faint);
-  }
-  .pillar h3 {
-    font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.375rem);
-    letter-spacing: -0.035em;
+  .pillar__label {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 14px;
-  }
-  .pillar__brand {
-    color: var(--faint);
+    gap: 10px;
+    color: var(--muted);
     font-size: var(--fs-small);
     font-weight: 500;
-    letter-spacing: 0;
+  }
+  .pillar__label .mono {
+    color: var(--faint);
   }
   .pillar__text {
     color: var(--muted);
-    max-width: 34rem;
   }
   .pillar__more {
     display: inline-flex;
@@ -161,21 +122,12 @@ const [web, seo, automation] = services as [(typeof services)[0], (typeof servic
     transform: translateX(4px);
   }
   @media (max-width: 1023px) {
-    .pillar--web,
-    .pillar--seo {
-      grid-column: 1 / -1;
-    }
-    .pillar--automation {
+    .pillars__grid {
       grid-template-columns: 1fr;
     }
-    .pillar--automation .pillar__body,
-    .pillar--automation .pillar__visual {
-      grid-column: 1;
-    }
-    .pillar--automation .pillar__visual {
-      order: -1;
-      border-left: 0;
-      border-bottom: 1px solid var(--line);
+    .pillar__visual {
+      height: auto;
+      min-height: 260px;
     }
   }
 </style>

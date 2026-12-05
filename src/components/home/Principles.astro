@@ -45,14 +45,13 @@ import { principles } from '@/data/content';
   }
   .principles__title {
     position: relative;
-    font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
-    padding-left: 18px;
+    font-size: var(--fs-h3);
   }
   .principles__title::before {
     content: '';
-    position: absolute;
-    left: 0;
-    top: 0.5em;
+    display: inline-block;
+    margin-right: 10px;
+    vertical-align: 0.2em;
     width: 7px;
     height: 7px;
     border-radius: 50%;
@@ -63,7 +62,6 @@ import { principles } from '@/data/content';
     background: var(--accent);
   }
   .principles__text {
-    padding-left: 18px;
     color: var(--muted);
     max-width: 30rem;
   }
@@ -76,6 +74,7 @@ import { principles } from '@/data/content';
     .principles__grid {
       grid-template-columns: 1fr;
     }
+
     .principles__item:nth-child(-n + 3) {
       border-top-color: var(--line);
     }

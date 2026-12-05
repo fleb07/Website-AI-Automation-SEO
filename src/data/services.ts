@@ -44,7 +44,7 @@ export const services: Service[] = [
     seo: {
       title: 'Realizzazione siti web professionali per aziende e PMI',
       description:
-        'Siti vetrina, restyling e landing page per piccole e medie imprese: veloci, curati, ottimizzati per smartphone e pensati per ricevere richieste. Perugia, Umbria e tutta Italia.',
+        'Siti vetrina, restyling e landing page per PMI: veloci, curati, pensati per lo smartphone e per ricevere richieste. Perugia, Umbria e tutta Italia.',
     },
     h1: 'Siti web professionali per la tua impresa',
     lead: 'Progettiamo e realizziamo siti veloci, chiari e curati, pensati per far capire subito cosa fai e per ricevere richieste di contatto. Dopo la pubblicazione ce ne occupiamo noi, secondo il piano concordato.',
@@ -127,7 +127,7 @@ export const services: Service[] = [
     seo: {
       title: 'SEO e visibilità locale per aziende: Perugia, Umbria e Italia',
       description:
-        'SEO tecnica, on-page e locale, Google Business Profile e contenuti per farti trovare da chi cerca i tuoi servizi. Metodo trasparente, report chiari, nessuna promessa di primo posto.',
+        'SEO tecnica, on-page e locale, Google Business Profile e contenuti per farti trovare da chi cerca i tuoi servizi. Report chiari, nessuna promessa di primo posto.',
     },
     h1: 'SEO e visibilità locale per la tua impresa',
     lead: 'Aiutiamo chi cerca ciò che offri a trovare la tua impresa: su Google, su Google Maps e nelle ricerche della tua zona. Con analisi chiare, interventi concreti e report che capisci.',
@@ -206,7 +206,7 @@ export const services: Service[] = [
     seo: {
       title: 'Automazioni e intelligenza artificiale per PMI',
       description:
-        'Automazione dei processi aziendali e intelligenza artificiale per piccole e medie imprese: richieste, appuntamenti, comunicazioni e attività ripetitive. Progettate dopo un’analisi, con supervisione umana.',
+        'Automazioni e intelligenza artificiale per PMI: richieste, appuntamenti, comunicazioni e attività ripetitive. Progettate dopo un’analisi, con supervisione umana.',
     },
     h1: 'Automazioni e intelligenza artificiale per le PMI',
     lead: 'Partiamo da come lavori oggi. Individuiamo le attività ripetitive che ti tolgono tempo e progettiamo automazioni su misura, con l’intelligenza artificiale dove serve davvero e una persona a controllare i passaggi importanti.',

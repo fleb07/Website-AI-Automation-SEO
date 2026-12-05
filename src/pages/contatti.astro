@@ -16,14 +16,8 @@ const crumbs: Crumb[] = [
   { name: 'Contatti', path: '/contatti' },
 ];
 const faqs = faqsFor('contatti');
-const next = [
-  { title: 'Leggiamo la tua richiesta', text: 'La legge una persona, non un sistema automatico.' },
-  { title: 'Ti ricontattiamo', text: 'Per fissare un primo confronto gratuito, anche a distanza.' },
-  {
-    title: 'Ricevi una proposta scritta',
-    text: 'Solo se ha senso proseguire: perimetro, tempi e costi chiari.',
-  },
-];
+const next = nextSteps;
+import { nextSteps } from '@/data/content';
 ---
 
 <BaseLayout
@@ -179,7 +173,7 @@ const next = [
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .enter {
+    :global(html.m-enter) .enter {
       animation: enter 900ms var(--ease-out) both;
     }
     .enter-2 {

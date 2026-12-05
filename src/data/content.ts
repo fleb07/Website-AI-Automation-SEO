@@ -110,6 +110,7 @@ export const examples = {
   items: [
     {
       who: 'Un’impresa di riparazioni',
+      icon: 'wrench',
       situation: 'Lavora bene, ma i clienti arrivano quasi solo col passaparola: online compare poco.',
       solution:
         'Un sito con zone servite e servizi chiari, la scheda Google dell’attività curata e la richiesta di intervento da smartphone in pochi passaggi.',
@@ -117,6 +118,7 @@ export const examples = {
     },
     {
       who: 'Un’attività che vuole richieste dal sito',
+      icon: 'store',
       situation: 'Il sito esiste, ma è una vetrina ferma: quasi nessuno compila il modulo.',
       solution:
         'Pagine dei servizi più chiare, inviti all’azione visibili, un modulo breve e il contatto WhatsApp sempre a portata di mano.',
@@ -124,6 +126,7 @@ export const examples = {
     },
     {
       who: 'Un’azienda con richieste sparse',
+      icon: 'inbox',
       situation: 'Le richieste commerciali arrivano da email, telefono e sito e finiscono in posti diversi.',
       solution:
         'Ogni richiesta raccolta in un unico elenco, ordinata per tipo e urgenza, con conferma automatica al cliente e avviso a chi deve rispondere.',
@@ -131,6 +134,7 @@ export const examples = {
     },
     {
       who: 'Un professionista con l’agenda piena',
+      icon: 'calendar-clock',
       situation: 'Passa ore al telefono per fissare, spostare e ricordare appuntamenti.',
       solution:
         'Prenotazione online negli orari scelti, promemoria automatici ai clienti e un’agenda sempre aggiornata.',
@@ -190,6 +194,16 @@ export const vision = {
   strong: 'un unico obiettivo',
   body: 'Il nome viene da qui: come in un’orchestra, strumenti diversi suonano la stessa musica. Vogliamo rendere questa capacità accessibile alle piccole e medie imprese, trasformando sistemi complessi in soluzioni semplici da usare. Nel tempo costruiremo ecosistemi sempre più integrati e autonomi, con la supervisione e la responsabilità che restano alle persone.',
 };
+
+/** What happens after a request: shown on the contact page and in the closing call. */
+export const nextSteps = [
+  { title: 'Leggiamo la tua richiesta', text: 'La legge una persona, non un sistema automatico.' },
+  { title: 'Ti ricontattiamo', text: 'Per fissare un primo confronto gratuito, anche a distanza.' },
+  {
+    title: 'Ricevi una proposta scritta',
+    text: 'Solo se ha senso proseguire: perimetro, tempi e costi chiari.',
+  },
+];
 
 export const finalCta = {
   title: 'Il prossimo passo della tua impresa inizia da una conversazione.',

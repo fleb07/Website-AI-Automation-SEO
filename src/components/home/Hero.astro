@@ -102,7 +102,7 @@ const lanes = Array.from({ length: 15 }, (_, i) => {
   .hero {
     position: relative;
     display: flex;
-    min-height: calc(100svh - var(--header-h));
+    min-height: 100svh;
     padding-block: clamp(32px, 5.5vh, 64px) clamp(20px, 3vh, 32px);
     overflow: hidden;
   }
@@ -138,17 +138,13 @@ const lanes = Array.from({ length: 15 }, (_, i) => {
     max-width: 36rem;
   }
   .hero__actions {
-    grid-column: 7 / span 6;
+    grid-column: 8 / span 5;
     display: grid;
     gap: var(--space-3);
-    justify-items: end;
-    text-align: right;
-  }
-  .hero__actions .btn-row {
-    justify-content: flex-end;
+    justify-items: start;
   }
   .hero__micro {
-    color: var(--faint);
+    color: var(--muted);
     font-size: var(--fs-small);
     max-width: 30rem;
   }
@@ -156,7 +152,6 @@ const lanes = Array.from({ length: 15 }, (_, i) => {
     position: relative;
     flex: 1 1 auto;
     min-height: 220px;
-    margin-inline: calc(var(--gutter) * -0.5);
   }
   .hero__still,
   .hero__canvas {
@@ -217,7 +212,7 @@ const lanes = Array.from({ length: 15 }, (_, i) => {
 
   /* Entrance: once, on load, from an already-visible start */
   @media (prefers-reduced-motion: no-preference) {
-    .enter {
+    :global(html.m-enter) .enter {
       animation: enter 900ms var(--ease-out) both;
     }
     .enter-2 {

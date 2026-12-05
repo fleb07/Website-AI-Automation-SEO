@@ -36,8 +36,10 @@ const wa = site.contacts.whatsapp;
     </div>
 
     <div class="site-footer__grid">
-      <div class="site-footer__col">
-        <h2 class="site-footer__title">Sito</h2>
+      <nav class="site-footer__col" aria-label="Sito">
+        <p class="site-footer__title" aria-hidden="true">
+          Sito
+        </p>
         <ul role="list">
           {footerNav.sito.map((l) => (
             <li>
@@ -45,9 +47,11 @@ const wa = site.contacts.whatsapp;
             </li>
           ))}
         </ul>
-      </div>
-      <div class="site-footer__col">
-        <h2 class="site-footer__title">Servizi</h2>
+      </nav>
+      <nav class="site-footer__col" aria-label="Servizi">
+        <p class="site-footer__title" aria-hidden="true">
+          Servizi
+        </p>
         <ul role="list">
           {footerNav.servizi.map((l) => (
             <li>
@@ -55,9 +59,9 @@ const wa = site.contacts.whatsapp;
             </li>
           ))}
         </ul>
-      </div>
+      </nav>
       <div class="site-footer__col">
-        <h2 class="site-footer__title">Contatti</h2>
+        <p class="site-footer__title">Contatti</p>
         <ul role="list">
           <li>
             <a href="/contatti" data-track="cta_footer">
@@ -89,8 +93,10 @@ const wa = site.contacts.whatsapp;
           <li class="site-footer__area">Perugia, Bastia Umbra, Umbria e tutta Italia</li>
         </ul>
       </div>
-      <div class="site-footer__col">
-        <h2 class="site-footer__title">Informazioni legali</h2>
+      <nav class="site-footer__col" aria-label="Informazioni legali">
+        <p class="site-footer__title" aria-hidden="true">
+          Informazioni legali
+        </p>
         <ul role="list">
           {footerNav.legale.map((l) => (
             <li>
@@ -100,7 +106,7 @@ const wa = site.contacts.whatsapp;
         </ul>
         {has.social() && (
           <>
-            <h2 class="site-footer__title site-footer__title--spaced">Profili</h2>
+            <p class="site-footer__title site-footer__title--spaced">Profili</p>
             <ul role="list">
               {site.social.map((s) => (
                 <li>
@@ -113,7 +119,7 @@ const wa = site.contacts.whatsapp;
             </ul>
           </>
         )}
-      </div>
+      </nav>
     </div>
 
     <div class="site-footer__bottom">
@@ -128,6 +134,8 @@ const wa = site.contacts.whatsapp;
 <style>
   .site-footer {
     position: relative;
+    display: flex;
+    flex-direction: column;
     padding-block: clamp(72px, 8vw, 112px) 40px;
     border-top: 1px solid var(--p-line);
     background: var(--p-bg);
@@ -140,7 +148,6 @@ const wa = site.contacts.whatsapp;
     row-gap: var(--space-3);
     align-items: center;
     padding-bottom: clamp(48px, 6vw, 80px);
-    border-bottom: 1px solid var(--p-line);
   }
   :global(.site-footer__mark) {
     grid-row: span 2;
@@ -219,6 +226,21 @@ const wa = site.contacts.whatsapp;
     }
     :global(.site-footer__mark) {
       grid-row: auto;
+    }
+  }
+  /* One screen on desktop, like every section; the legal line sits at its foot */
+  .site-footer > .wrap {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+  .site-footer__bottom {
+    margin-top: auto;
+  }
+  @media (min-width: 1024px) and (min-height: 700px) {
+    .site-footer {
+      min-height: 100svh;
+      padding-bottom: 72px;
     }
   }
 </style>

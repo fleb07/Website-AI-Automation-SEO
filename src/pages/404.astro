@@ -59,7 +59,7 @@ import { services } from '@/data/services';
   .nf {
     display: flex;
     align-items: center;
-    min-height: calc(100svh - var(--header-h));
+    min-height: 100svh;
     padding-block: clamp(48px, 7vw, 96px);
     overflow: hidden;
   }
@@ -118,7 +118,7 @@ import { services } from '@/data/services';
     transform: translateX(4px);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .enter {
+    :global(html.m-enter) .enter {
       animation: enter 800ms var(--ease-out) both;
     }
     .enter-2 {

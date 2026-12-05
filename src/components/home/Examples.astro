@@ -4,6 +4,7 @@
  * these are not clients and not results.
  */
 import Icon from '@/components/Icon.astro';
+import type { IconName } from '@/lib/icons';
 import { examples } from '@/data/content';
 import { serviceById } from '@/data/services';
 ---
@@ -21,6 +22,9 @@ import { serviceById } from '@/data/services';
       {examples.items.map((item) => (
         <li class="card examples__card">
           <div class="examples__top">
+            <span class="examples__icon" aria-hidden="true">
+              <Icon name={item.icon as IconName} size={22} />
+            </span>
             <span class="tag">{examples.label}</span>
             <h3 class="examples__who">{item.who}</h3>
           </div>
@@ -66,10 +70,18 @@ import { serviceById } from '@/data/services';
   }
   .examples__top {
     display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
     gap: var(--space-3);
   }
+  .examples__top .tag {
+    justify-self: end;
+  }
+  .examples__top .examples__who {
+    grid-column: 1 / -1;
+  }
   .examples__who {
-    font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+    font-size: var(--fs-h3);
     letter-spacing: -0.02em;
   }
   .examples__dl {
@@ -132,5 +144,15 @@ import { serviceById } from '@/data/services';
     .examples__grid {
       grid-template-columns: 1fr;
     }
+  }
+  .examples__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: color-mix(in oklab, var(--accent) 10%, var(--surface));
+    color: var(--accent);
   }
 </style>

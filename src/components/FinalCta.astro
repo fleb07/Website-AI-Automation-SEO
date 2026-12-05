@@ -6,7 +6,7 @@
 import Icon from '@/components/Icon.astro';
 import wordmark from '@/brand/wordmark.json';
 import { cta } from '@/data/navigation';
-import { finalCta } from '@/data/content';
+import { finalCta, nextSteps } from '@/data/content';
 
 interface Props {
   title?: string;
@@ -31,11 +31,23 @@ const {
         <p class="lead">{text}</p>
       </div>
       <div class="close__action">
-        <a class="btn btn--primary btn--lg" href={cta.nav.href} data-track={track}>
+        <a class="btn btn--primary" href={cta.nav.href} data-track={track}>
           {button}
           <Icon name="arrow-right" class="icon-arrow" />
         </a>
         <p class="close__micro">{cta.microcopy}</p>
+        <ol class="close__steps" role="list" aria-label="Che cosa succede dopo">
+          {nextSteps.map((n, i) => (
+            <li>
+              <span class="close__step-n mono" aria-hidden="true">
+                {i + 1}
+              </span>
+              <span>
+                <strong>{n.title}.</strong> {n.text}
+              </span>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
 
@@ -53,6 +65,8 @@ const {
 
 <style>
   .close {
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
     padding-bottom: clamp(20px, 2.5vw, 40px);
   }
@@ -61,13 +75,13 @@ const {
     flex-direction: column;
     justify-content: space-between;
     gap: clamp(40px, 5vw, 72px);
-    min-height: 100%;
+    flex: 1 0 auto;
   }
   .close__head {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: var(--gap);
-    align-items: end;
+    align-items: start;
   }
   .close__copy {
     grid-column: 1 / span 7;
@@ -80,16 +94,44 @@ const {
     letter-spacing: -0.045em;
   }
   .close__action {
-    grid-column: 9 / span 4;
+    grid-column: 8 / span 5;
     display: grid;
     gap: var(--space-3);
-    justify-items: end;
-    text-align: right;
+    justify-items: start;
   }
   .close__micro {
-    color: var(--faint);
+    color: var(--muted);
     font-size: var(--fs-small);
     max-width: 22rem;
+  }
+  .close__steps {
+    display: grid;
+    gap: var(--space-3);
+    margin: var(--space-4) 0 0;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+  .close__steps li {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: var(--space-3);
+    color: var(--muted);
+    font-size: var(--fs-small);
+    line-height: 1.55;
+  }
+  .close__steps strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .close__step-n {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    color: var(--accent-2);
+    font-size: 0.75rem;
   }
   .close__word {
     width: 100%;

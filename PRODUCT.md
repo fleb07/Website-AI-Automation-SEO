@@ -29,6 +29,7 @@ A technology partner, not a "web agency" (that word is never the brand's name). 
 ## Operating Context
 
 Three sellable pillars at launch:
+
 - **Orqestra Web**: business websites, restyling, landing pages, maintenance. Preferred model: annual subscription including site and maintenance (internal hypothesis around 800 €/year, NOT published).
 - **Orqestra SEO**: keyword analysis, technical/on-page/local SEO, Google Business Profile, content strategy, monitoring. Basic SEO is included in a site; continuous SEO is sold separately.
 - **Orqestra Automation**: lead handling, communications, appointments, AI assistants, admin automation, integrations, designed after process analysis with human supervision on critical steps.

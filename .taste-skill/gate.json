@@ -1,0 +1,1084 @@
+{
+ "start": "2026-12-05T22:11:29.869Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-05T23:17:09.551Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 69,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-05T23:27:43.949Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 30,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-05T23:33:35.731Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 21,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "dist/client/index.html",
+  "dir": "/home/user/Website-AI-Automation-SEO",
+  "kind": "software",
+  "start": "2026-12-05T22:11:29.869Z",
+  "by": "start.mjs",
+  "url": null,
+  "root": "dist/client",
+  "category": "siti web, SEO e automazioni AI per PMI",
+  "primary": "Richiedi una consulenza gratuita"
+ },
+ "manual": true,
+ "roundKey": "be06fa5c4fead668:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "be06fa5c4fead668",
+ "page": "dist/client/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "no-visual",
+    "where": "main#contenuto > section.section.problems \"La tecnologia dovrebbe semplificare il t\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "main#contenuto > section.section.problems \"La tecnologia dovrebbe semplificare il t\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "main#contenuto > section.section.system \"Non semplicemente un sito. Un sistema pe\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "main#contenuto > section.section.system \"Non semplicemente un sito. Un sistema pe\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "main#contenuto > section.section.examples \"Soluzioni concrete, per imprese come la \"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "main#contenuto > section.section.examples \"Soluzioni concrete, per imprese come la \""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "main#contenuto > section.section.principles \"Perché scegliere Orqestra.\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "main#contenuto > section.section.principles \"Perché scegliere Orqestra.\""
+    ]
+   },
+   {
+    "check": "copy-headline",
+    "where": "h1#hero-title \"Orchestriamo la tecnologia. Trasformiamo\"",
+    "msg": "\"Orchestriamo la tecnologia. Trasformiamo il tuo business.\" does not name what is sold (siti web, seo e automazioni ai per pmi, siti, web, from flags); only the line under it does",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headline"
+    ],
+    "wheres": [
+     "h1#hero-title \"Orchestriamo la tecnologia. Trasformiamo\""
+    ]
+   },
+   {
+    "check": "copy-fact",
+    "where": "h1#hero-title \"Orchestriamo la tecnologia. Trasformiamo\"",
+    "msg": "the first screen holds no number, price, date, place, platform or genre",
+    "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-fact"
+    ],
+    "wheres": [
+     "h1#hero-title \"Orchestriamo la tecnologia. Trasformiamo\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "h2#problemi-title \"La tecnologia dovrebbe semplificare il t\"",
+    "msg": "\"La tecnologia dovrebbe semplificare il tuo lavoro. Non compl\" names no product, part, place or section (26 headings like it; at most one brand line per page) (and 25 more like it: \"Il tuo sito non rapprese\", \"I tuoi clienti fanno fat\", \"Dedichi troppo tempo ad \", \"Ricevi richieste che non\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "h2#problemi-title \"La tecnologia dovrebbe semplificare il t\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "div.wrap > div.section-head.section-head--split > div.section-head__aside > p.muted \"Per noi il sito non è un oggetto isolato\"",
+    "msg": "left edge at 840.5px, 22.5px off a common edge of its section at 863px (4 elements, like span.flow__node)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "div.wrap > div.section-head.section-head--split > div.section-head__aside > p.muted \"Per noi il sito non è un oggetto isolato\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "div.wrap > ul.principles__grid > li.principles__item:nth-of-type(1) > h3.principles__title \"Approccio AI-first\"",
+    "msg": "left edge at 97px, 17px off the page margin at 80px (52 elements, like p.principles__text); 2 more in this section off the grid too (h3.principles__title at 97px, h3.principles__title at 97px)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "div.wrap > ul.principles__grid > li.principles__item:nth-of-type(1) > h3.principles__title \"Approccio AI-first\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.wrap > ol.problems__list > li.problems__row:nth-of-type(1) > a.problems__link \"Siti web\"",
+    "msg": "Tab stop 11, a \"Siti web\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.wrap > ol.problems__list > li.problems__row:nth-of-type(1) > a.problems__link \"Siti web\""
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "main#contenuto > section.section.close \"Il prossimo passo della tua impresa iniz\"",
+    "msg": "the content fills 36.8% of the section's height (331 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "main#contenuto > section.section.close \"Il prossimo passo della tua impresa iniz\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "a.skip-link \"Vai al contenuto\"",
+    "msg": "a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "a.skip-link \"Vai al contenuto\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "header.site-header \"Servizi 01Siti webSiti professionali che\"",
+    "msg": "a <header> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "header.site-header \"Servizi 01Siti webSiti professionali che\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "footer.site-footer \"Many intelligences. One direction.Orches\"",
+    "msg": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 1 more like it: \"Orchestriamo la tecnolog\") (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "footer.site-footer \"Many intelligences. One direction.Orches\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "section.section.problems section.section.problems \"La tecnologia dovrebbe semplific\"",
+    "msg": "framed, 82px of #servizi section.section.pillars \"Tre servizi che lavorano insieme\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "section.section.problems section.section.problems \"La tecnologia dovrebbe semplific\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "#servizi section.section.pillars \"Tre servizi che lavorano insieme\"",
+    "msg": "2042px, 2.42 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "#servizi section.section.pillars \"Tre servizi che lavorano insieme\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#metodo section.section.ground-inverse \"Un metodo chiaro, in cinque pass\"",
+    "msg": "framed, 55px of section.section.examples section.section.examples \"Soluzioni concrete, per imprese \" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#metodo section.section.ground-inverse \"Un metodo chiaro, in cinque pass\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "section.section.examples section.section.examples \"Soluzioni concrete, per imprese \"",
+    "msg": "2148px, 2.55 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "section.section.examples section.section.examples \"Soluzioni concrete, per imprese \""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "section.section.portfolio section.section.portfolio \"Progetti in costruzione, mostrat\"",
+    "msg": "framed, 82px of section.section.principles section.section.principles \"Perché scegliere Orqestra.Non ab\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "section.section.portfolio section.section.portfolio \"Progetti in costruzione, mostrat\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#faq section.section.faq \"Domande frequenti.Le risposte al\"",
+    "msg": "framed, 112px of section.section.close section.section.close \"Il prossimo passo della tua impr\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#faq section.section.faq \"Domande frequenti.Le risposte al\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "section.section.close section.section.close \"Il prossimo passo della tua impr\"",
+    "msg": "framed, 153px of #faq section.section.faq \"Domande frequenti.Le risposte al\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "section.section.close section.section.close \"Il prossimo passo della tua impr\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "flush",
+    "where": "section#metodo > div.mo-io__stage > div.mo-io__cover",
+    "msg": "its first line sits 17px under the top edge of section#metodo, where the ground changes",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.sv__card > div.sv__info > div.sv__actions > span:nth-of-type(1) \"Chiama\"",
+    "msg": "sits across the edge of a panel behind it (and 2 more like it: \"Indicazioni\", \"Sito web\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "main#contenuto > section.section.vision > div.wrap.vision__grid > p.mo-wh__text.vision__statement \"Strumenti, informazioni, persone e intel\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "main#contenuto > section.section.portfolio \"Progetti in costruzione, mostrati per qu\"",
+    "msg": "pictures, effects and mocks cover 24% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-only",
+    "where": "section#faq \"Domande frequenti.\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-styles",
+    "where": "(the page)",
+    "msg": "4 button styles on the page: soft, fill #9692ff, outline #9692ff x3 (\"Parliamo del tuo progetto\"); soft, outline #383e4d x2 (\"Scopri le nostre soluzioni\"); soft, outline #c3c7d2 x1 (\"Inizia dal primo passo\"); pill, outline #383e4d x5 (\"Siti web\") (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "same-action",
+    "where": "div.wrap > ol.problems__list > li.problems__row:nth-of-type(1) > a.problems__link \"Siti web\"",
+    "msg": "\"Siti web\" is a button in one place and a text link in another: one action in two looks",
+    "fix": "show one action one way: the same button wherever it repeats, or a text link everywhere",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "same-action",
+    "where": "div.wrap > ol.problems__list > li.problems__row:nth-of-type(2) > a.problems__link \"SEO e visibilità\"",
+    "msg": "\"SEO e visibilità\" is a button in one place and a text link in another: one action in two looks",
+    "fix": "show one action one way: the same button wherever it repeats, or a text link everywhere",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "same-action",
+    "where": "div.wrap > ol.problems__list > li.problems__row:nth-of-type(3) > a.problems__link \"Automazioni e AI\"",
+    "msg": "\"Automazioni e AI\" is a button in one place and a text link in another: one action in two looks",
+    "fix": "show one action one way: the same button wherever it repeats, or a text link everywhere",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.wrap > ol.method__steps > li.method__step:nth-of-type(1) > h3.method__title \"Ascoltiamo e analizziamo\"",
+    "msg": "the card title \"Ascoltiamo e analizziamo\" names no product, part, place or section (9 card titles like it) (and 8 more like it: \"Progettiamo la soluzione\", \"Realizziamo e testiamo\", \"Pubblichiamo, dopo il tu\", \"Miglioriamo nel tempo\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "header.site-header > div.wrap.site-header__inner > a.btn.btn--primary \"Parliamo del tuo progetto\"",
+    "msg": "\"Parliamo del tuo progetto\" does not start with a verb (book, buy, try, start, get, see...) (and 4 more like it: \"Richiedi una consulenza \", \"Scopri le nostre soluzio\", \"Inizia dal primo passo\", \"Vedi il progetto\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "header.site-header > div.wrap.site-header__inner > a.btn.btn--primary \"Parliamo del tuo progetto\"",
+    "msg": "3 labels for one target /contatti: \"Parliamo del tuo progetto\", \"Richiedi una consulenza gratuita\", \"Inizia dal primo passo\"",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Richiedi una consulenza gratuita\" does not read word for word the same in the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "h2#close-title \"Il prossimo passo della tua impresa iniz\"",
+    "msg": "h2 headings in 2 sizes, 52px (\"La tecnologia dovrebbe s\") to 64px (x1.23)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "div.wrap > ul.principles__grid > li.principles__item:nth-of-type(2) > p.principles__text \"Ti proponiamo ciò che serve alla tua imp\"",
+    "msg": "two common left edges of one section 17px apart: 515px (3 elements, like this one) and 532px (3)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "div.wrap > ul.principles__grid > li.principles__item:nth-of-type(3) > p.principles__text \"Linguaggio semplice, soluzioni proporzio\"",
+    "msg": "two common left edges of one section 17px apart: 950px (3 elements, like this one) and 967px (3)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "h2#visione-title \"Many intelligences. One direction.\"",
+    "msg": "the section's heading starts at 126px, 46px off the page margin (80px), and no other section starts there (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "body-size",
+    "where": "div.wrap.hero__wrap > div.hero__head > div.hero__actions.enter > p.hero__micro \"Un primo confronto per capire le esigenz\"",
+    "msg": "24 of 42 paragraphs of running text are set under 16px (15px)",
+    "fix": "set running text at 16px or more",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#contenuto > section.hero / main#contenuto > section.section.problems",
+    "msg": "134px between these sections, -43% against the median 235px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#faq / main#contenuto > section.section.close",
+    "msg": "328px between these sections, +40% against the median 235px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#contenuto > section.section.close / footer.site-footer",
+    "msg": "142px between these sections, -40% against the median 235px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#contenuto > section.section.system / section#metodo",
+    "msg": "uneven space at the edge of a band: 268px outside its edge, 17px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#metodo / main#contenuto > section.section.examples",
+    "msg": "uneven space at the edge of a band: 107px outside its edge, 193px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div#nav-servizi > a.link-draw.nav-panel__all \"Panoramica dei servizi\"",
+    "msg": "\"Panoramica dei servizi\" goes to /servizi, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#faq \"Domande frequenti.\"",
+    "msg": "8 sections over 90 words a screen outside the UI mocks (\"Domande frequenti.\" 579, \"Soluzioni concrete, per \" 222, \"La tecnologia dovrebbe s\" 169); 165 words a screen across the page (1818 words in 11 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "h2#visione-title > span \"Many intelligences. One direction.\"",
+    "msg": "1 text block starts on a left line at x 126, 46px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "li.card.examples__card:nth-of-type(1) > ul.examples__services > li:nth-of-type(1) > a.examples__service \"Siti web\"",
+    "msg": "a 92x36px tap target (and 1 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "main#contenuto > section.hero \"Orchestriamo la tecnologia. Trasformiamo\"",
+    "msg": "pictures, effects and mocks cover 24% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-styles",
+    "where": "section.hero > div.wrap.hero__wrap > div.hero__stage.enter > button.hero__pause \"Metti in pausa l’animazione\"",
+    "msg": "on the phone 3 buttons run the full width of their column, but 3 keep their own width, like \"Metti in pausa l’animazione\" is 44px of 390px: one action in two sizes",
+    "fix": "give every button the same width rule on the phone: all full width, or all at their own width",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "main#contenuto > section.section.principles \"Perché scegliere Orqestra.\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "grounds",
+    "where": "section#metodo \"Un metodo chiaro, in cinque passaggi. Sa\"",
+    "msg": "4 flat grounds across the page (#0b0d12 section x11, #12151d band x7, #f2f3f7 section, #ffffff band x5): three at most (the base, a surface, an inverse)",
+    "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-two-fragment",
+    "msg": "two-fragment headings \"X. Y.\": 2, budget 1",
+    "fix": "spend it once where it lands hardest; give the other headings a plain label, a claim or the thing they name (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x2: \"Non semplicemente un ...\", \"Many intelligences. O...\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 167,
+   "layout": 13
+  }
+ },
+ "open": [
+  {
+   "check": "no-visual",
+   "where": "main#contenuto > section.section.problems \"La tecnologia dovrebbe semplificare il t\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "main#contenuto > section.section.problems \"La tecnologia dovrebbe semplificare il t\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "main#contenuto > section.section.system \"Non semplicemente un sito. Un sistema pe\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "main#contenuto > section.section.system \"Non semplicemente un sito. Un sistema pe\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "main#contenuto > section.section.examples \"Soluzioni concrete, per imprese come la \"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "main#contenuto > section.section.examples \"Soluzioni concrete, per imprese come la \""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "main#contenuto > section.section.principles \"Perché scegliere Orqestra.\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "main#contenuto > section.section.principles \"Perché scegliere Orqestra.\""
+   ]
+  },
+  {
+   "check": "copy-headline",
+   "where": "h1#hero-title \"Orchestriamo la tecnologia. Trasformiamo\"",
+   "msg": "\"Orchestriamo la tecnologia. Trasformiamo il tuo business.\" does not name what is sold (siti web, seo e automazioni ai per pmi, siti, web, from flags); only the line under it does",
+   "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headline"
+   ],
+   "wheres": [
+    "h1#hero-title \"Orchestriamo la tecnologia. Trasformiamo\""
+   ]
+  },
+  {
+   "check": "copy-fact",
+   "where": "h1#hero-title \"Orchestriamo la tecnologia. Trasformiamo\"",
+   "msg": "the first screen holds no number, price, date, place, platform or genre",
+   "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-fact"
+   ],
+   "wheres": [
+    "h1#hero-title \"Orchestriamo la tecnologia. Trasformiamo\""
+   ]
+  },
+  {
+   "check": "copy-headings",
+   "where": "h2#problemi-title \"La tecnologia dovrebbe semplificare il t\"",
+   "msg": "\"La tecnologia dovrebbe semplificare il tuo lavoro. Non compl\" names no product, part, place or section (26 headings like it; at most one brand line per page) (and 25 more like it: \"Il tuo sito non rapprese\", \"I tuoi clienti fanno fat\", \"Dedichi troppo tempo ad \", \"Ricevi richieste che non\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "h2#problemi-title \"La tecnologia dovrebbe semplificare il t\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "div.wrap > div.section-head.section-head--split > div.section-head__aside > p.muted \"Per noi il sito non è un oggetto isolato\"",
+   "msg": "left edge at 840.5px, 22.5px off a common edge of its section at 863px (4 elements, like span.flow__node)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div.wrap > div.section-head.section-head--split > div.section-head__aside > p.muted \"Per noi il sito non è un oggetto isolato\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "div.wrap > ul.principles__grid > li.principles__item:nth-of-type(1) > h3.principles__title \"Approccio AI-first\"",
+   "msg": "left edge at 97px, 17px off the page margin at 80px (52 elements, like p.principles__text); 2 more in this section off the grid too (h3.principles__title at 97px, h3.principles__title at 97px)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div.wrap > ul.principles__grid > li.principles__item:nth-of-type(1) > h3.principles__title \"Approccio AI-first\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.wrap > ol.problems__list > li.problems__row:nth-of-type(1) > a.problems__link \"Siti web\"",
+   "msg": "Tab stop 11, a \"Siti web\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.wrap > ol.problems__list > li.problems__row:nth-of-type(1) > a.problems__link \"Siti web\""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "main#contenuto > section.section.close \"Il prossimo passo della tua impresa iniz\"",
+   "msg": "the content fills 36.8% of the section's height (331 of 900px): 55% or more (40% WARN) (SR-3)",
+   "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "main#contenuto > section.section.close \"Il prossimo passo della tua impresa iniz\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "a.skip-link \"Vai al contenuto\"",
+   "msg": "a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "a.skip-link \"Vai al contenuto\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "header.site-header \"Servizi 01Siti webSiti professionali che\"",
+   "msg": "a <header> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "header.site-header \"Servizi 01Siti webSiti professionali che\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "footer.site-footer \"Many intelligences. One direction.Orches\"",
+   "msg": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 1 more like it: \"Orchestriamo la tecnolog\") (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "footer.site-footer \"Many intelligences. One direction.Orches\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "section.section.problems section.section.problems \"La tecnologia dovrebbe semplific\"",
+   "msg": "framed, 82px of #servizi section.section.pillars \"Tre servizi che lavorano insieme\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "section.section.problems section.section.problems \"La tecnologia dovrebbe semplific\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "#servizi section.section.pillars \"Tre servizi che lavorano insieme\"",
+   "msg": "2042px, 2.42 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "#servizi section.section.pillars \"Tre servizi che lavorano insieme\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#metodo section.section.ground-inverse \"Un metodo chiaro, in cinque pass\"",
+   "msg": "framed, 55px of section.section.examples section.section.examples \"Soluzioni concrete, per imprese \" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#metodo section.section.ground-inverse \"Un metodo chiaro, in cinque pass\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "section.section.examples section.section.examples \"Soluzioni concrete, per imprese \"",
+   "msg": "2148px, 2.55 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "section.section.examples section.section.examples \"Soluzioni concrete, per imprese \""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "section.section.portfolio section.section.portfolio \"Progetti in costruzione, mostrat\"",
+   "msg": "framed, 82px of section.section.principles section.section.principles \"Perché scegliere Orqestra.Non ab\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "section.section.portfolio section.section.portfolio \"Progetti in costruzione, mostrat\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#faq section.section.faq \"Domande frequenti.Le risposte al\"",
+   "msg": "framed, 112px of section.section.close section.section.close \"Il prossimo passo della tua impr\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#faq section.section.faq \"Domande frequenti.Le risposte al\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "section.section.close section.section.close \"Il prossimo passo della tua impr\"",
+   "msg": "framed, 153px of #faq section.section.faq \"Domande frequenti.Le risposte al\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "section.section.close section.section.close \"Il prossimo passo della tua impr\""
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 32,
+ "at": "2026-12-05T23:33:35.731Z",
+ "openTold": true
+}

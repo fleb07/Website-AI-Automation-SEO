@@ -74,7 +74,7 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex');
   .done {
     display: flex;
     align-items: center;
-    min-height: calc(100svh - var(--header-h) - 120px);
+    min-height: calc(100svh - 120px);
     padding-block: clamp(56px, 8vw, 120px);
   }
   .done__wrap {
@@ -110,7 +110,7 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex');
     margin-top: var(--space-3);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .enter {
+    :global(html.m-enter) .enter {
       animation: enter 800ms var(--ease-out) both;
     }
     .enter-2 {

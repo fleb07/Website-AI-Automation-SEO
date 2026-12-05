@@ -26,3 +26,5 @@ shots/
 # logs / os
 npm-debug.log*
 .DS_Store
+reports/e2e-results.json
+.taste-skill/gate/

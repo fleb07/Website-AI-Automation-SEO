@@ -21,6 +21,10 @@ import compass from 'lucide-static/icons/compass.svg?raw';
 import circleCheck from 'lucide-static/icons/circle-check.svg?raw';
 import triangleAlert from 'lucide-static/icons/triangle-alert.svg?raw';
 import loaderCircle from 'lucide-static/icons/loader-circle.svg?raw';
+import wrench from 'lucide-static/icons/wrench.svg?raw';
+import store from 'lucide-static/icons/store.svg?raw';
+import inbox from 'lucide-static/icons/inbox.svg?raw';
+import calendarClock from 'lucide-static/icons/calendar-clock.svg?raw';
 
 export const icons = {
   'arrow-right': arrowRight,
@@ -45,6 +49,10 @@ export const icons = {
   'circle-check': circleCheck,
   'triangle-alert': triangleAlert,
   'loader-circle': loaderCircle,
+  wrench: wrench,
+  store: store,
+  inbox: inbox,
+  'calendar-clock': calendarClock,
 } as const;
 
 export type IconName = keyof typeof icons;

@@ -1,0 +1,376 @@
+{
+  "when": "2026-12-05T23:12:15.923Z",
+  "base": "http://127.0.0.1:4410",
+  "runs": 1,
+  "target": 95,
+  "rows": [
+    {
+      "form": "mobile",
+      "path": "/",
+      "performance": 95,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 1091.6395,
+      "cls": 0,
+      "tbt": 259.1802500000001,
+      "fcp": 1091.6395,
+      "bytes": 111640,
+      "failed": [
+        "total-blocking-time",
+        "max-potential-fid",
+        "mainthread-work-breakdown",
+        "unminified-javascript",
+        "cache-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "mobile",
+      "path": "/servizi",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 904.3461,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 904.3461,
+      "bytes": 92767,
+      "failed": [
+        "unminified-javascript",
+        "cache-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "mobile",
+      "path": "/servizi/siti-web",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 904.7139,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 904.7139,
+      "bytes": 94896,
+      "failed": [
+        "unminified-javascript",
+        "cache-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "mobile",
+      "path": "/servizi/seo",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 902.1243999999999,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 902.1243999999999,
+      "bytes": 94308,
+      "failed": [
+        "unminified-javascript",
+        "cache-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "mobile",
+      "path": "/servizi/automazioni-ai",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 904.423,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 904.423,
+      "bytes": 94612,
+      "failed": [
+        "unminified-javascript",
+        "cache-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "mobile",
+      "path": "/chi-siamo",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 756.5628999999999,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 756.5628999999999,
+      "bytes": 65339,
+      "failed": [
+        "unminified-javascript",
+        "cache-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "mobile",
+      "path": "/progetti",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 752.3366000000001,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 752.3366000000001,
+      "bytes": 77521,
+      "failed": [
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "mobile",
+      "path": "/contatti",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 906.2995000000001,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 906.2995000000001,
+      "bytes": 58707,
+      "failed": [
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "mobile",
+      "path": "/privacy-policy",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 755.094,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 755.094,
+      "bytes": 53368,
+      "failed": [
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "mobile",
+      "path": "/cookie-policy",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 756.1762000000001,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 756.1762000000001,
+      "bytes": 51819,
+      "failed": [
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "desktop",
+      "path": "/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 287.2831,
+      "cls": 0,
+      "tbt": 29,
+      "fcp": 287.2831,
+      "bytes": 111640,
+      "failed": [
+        "unminified-javascript",
+        "cache-insight",
+        "forced-reflow-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "desktop",
+      "path": "/servizi",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 245.12560000000002,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 245.12560000000002,
+      "bytes": 92767,
+      "failed": [
+        "unminified-javascript",
+        "cache-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "desktop",
+      "path": "/servizi/siti-web",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 242.66719999999998,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 242.66719999999998,
+      "bytes": 94896,
+      "failed": [
+        "unminified-javascript",
+        "cache-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "desktop",
+      "path": "/servizi/seo",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 242.5387,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 242.5387,
+      "bytes": 94308,
+      "failed": [
+        "unminified-javascript",
+        "cache-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "desktop",
+      "path": "/servizi/automazioni-ai",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 246.11559999999997,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 246.11559999999997,
+      "bytes": 94612,
+      "failed": [
+        "unminified-javascript",
+        "cache-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "desktop",
+      "path": "/chi-siamo",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 206.8847,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 206.8847,
+      "bytes": 65339,
+      "failed": [
+        "unminified-javascript",
+        "cache-insight",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "desktop",
+      "path": "/progetti",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 204.41969999999998,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 204.41969999999998,
+      "bytes": 77521,
+      "failed": [
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "desktop",
+      "path": "/contatti",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 241.675,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 241.675,
+      "bytes": 58707,
+      "failed": [
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "desktop",
+      "path": "/privacy-policy",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 201.79989999999998,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 201.79989999999998,
+      "bytes": 53368,
+      "failed": [
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "form": "desktop",
+      "path": "/cookie-policy",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 201.7486,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 201.7486,
+      "bytes": 51819,
+      "failed": [
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    }
+  ]
+}

@@ -58,7 +58,13 @@ export function markGeometry(variant = 'full') {
  * SVG markup for the mark.
  * @param {{ variant?: 'full'|'small', ink?: string, accent?: string, tile?: string|null, title?: string|null }} [opts]
  */
-export function markSvg({ variant = 'full', ink = '#F5F7FA', accent = '#9692FF', tile = null, title = 'Orqestra' } = {}) {
+export function markSvg({
+  variant = 'full',
+  ink = '#F5F7FA',
+  accent = '#9692FF',
+  tile = null,
+  title = 'Orqestra',
+} = {}) {
   const g = markGeometry(variant);
   const [x, y, s] = g.viewBox.split(' ').map(Number);
   const tileRect = tile

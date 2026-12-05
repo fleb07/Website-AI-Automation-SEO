@@ -7,8 +7,9 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { mainNav, cta } from '@/data/navigation';
+import { pagePath } from '@/lib/seo';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = pagePath(Astro.url.pathname);
 const isCurrent = (href: string) => {
   if (href.includes('#')) return false;
   return href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
@@ -135,8 +136,8 @@ const isCurrent = (href: string) => {
 
 <style>
   .site-header {
-    position: sticky;
-    top: 0;
+    position: fixed;
+    inset: 0 0 auto;
     z-index: 100;
     height: var(--header-h);
     background: color-mix(in oklab, var(--p-bg) 88%, transparent);
@@ -414,6 +415,8 @@ const isCurrent = (href: string) => {
     if (!trigger || !panel) return;
     let timer: number | undefined;
     const set = (open: boolean) => {
+      // A pending hover-intent timer must not reopen a menu just closed by click or Escape
+      window.clearTimeout(timer);
       trigger.setAttribute('aria-expanded', String(open));
       panel.hidden = !open;
     };
