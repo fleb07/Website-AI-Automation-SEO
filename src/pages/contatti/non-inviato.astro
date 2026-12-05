@@ -1,0 +1,103 @@
+---
+/**
+ * Fallback for browsers without JavaScript: the endpoint redirects here
+ * when a request was not sent, with the reason and the fields to fix.
+ * (With JavaScript the form shows the same messages inline.)
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import { LABELS, type FieldName } from '@/lib/leads/validate.ts';
+
+export const prerender = false;
+
+const REASONS: Record<string, string> = {
+  invalid: 'Alcuni campi del modulo vanno corretti.',
+  rate: 'Hai inviato diverse richieste in poco tempo. Riprova tra qualche minuto.',
+  spam: 'Non siamo riusciti a verificare l’invio. Torna al modulo, attendi qualche secondo e riprova.',
+  unavailable:
+    'L’invio dal sito non è ancora attivo, quindi la richiesta non è stata inviata. Riprova più tardi.',
+  error: 'Non siamo riusciti a inviare la richiesta per un problema tecnico. Riprova tra qualche minuto.',
+  size: 'Il messaggio è troppo lungo. Accorcialo e riprova.',
+};
+
+const reason = Astro.url.searchParams.get('motivo') ?? '';
+const message = REASONS[reason] ?? 'La richiesta non è stata inviata.';
+const fields = (Astro.url.searchParams.get('campi') ?? '')
+  .split(',')
+  .filter((f): f is FieldName => f in LABELS)
+  .map((f) => LABELS[f]);
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex');
+---
+
+<BaseLayout title="Richiesta non inviata" description="La richiesta di contatto non è stata inviata." noindex>
+  <section class="ns" aria-labelledby="page-title">
+    <div class="wrap ns__wrap">
+      <span class="ns__icon" aria-hidden="true">
+        <Icon name="triangle-alert" size={28} />
+      </span>
+      <h1 id="page-title">La richiesta non è stata inviata.</h1>
+      <p class="ns__lead" role="alert">
+        {message}
+      </p>
+      {fields.length > 0 && (
+        <div class="ns__fields">
+          <p>Controlla questi campi:</p>
+          <ul>
+            {fields.map((f) => (
+              <li>{f}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <p class="muted">
+        Torna indietro con il browser per ritrovare il modulo con i dati che avevi inserito.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contatti">
+          Torna al modulo <Icon name="arrow-right" class="icon-arrow" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ns {
+    padding-block: clamp(56px, 8vw, 120px);
+  }
+  .ns__wrap {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+    max-width: 48rem;
+  }
+  .ns__icon {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 1px solid var(--error);
+    color: var(--error);
+  }
+  .ns h1 {
+    font-size: clamp(2.25rem, 1.2rem + 3vw, 3.5rem);
+    letter-spacing: -0.045em;
+  }
+  .ns__lead {
+    font-size: var(--fs-lead);
+    color: var(--ink);
+  }
+  .ns__fields {
+    padding: var(--space-5);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    color: var(--muted);
+  }
+  .ns__fields ul {
+    margin: 8px 0 0;
+    padding-left: 1.2em;
+    color: var(--ink);
+  }
+</style>

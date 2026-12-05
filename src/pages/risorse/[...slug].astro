@@ -1,0 +1,134 @@
+---
+/**
+ * /risorse (index) and /risorse/<slug> (article). Built only when at least one
+ * article has `draft: false`: until then neither the index nor any article exists.
+ */
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import FinalCta from '@/components/FinalCta.astro';
+import { breadcrumbLd, type Crumb } from '@/lib/seo';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('risorse', (e) => !e.data.draft)).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+  );
+  if (posts.length === 0) return [];
+  return [
+    { params: { slug: undefined }, props: { posts, post: null } },
+    ...posts.map((post) => ({ params: { slug: post.id }, props: { posts, post } })),
+  ];
+}
+
+const { posts, post } = Astro.props as {
+  posts: CollectionEntry<'risorse'>[];
+  post: CollectionEntry<'risorse'> | null;
+};
+const fmt = (d: Date) => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+const crumbs: Crumb[] = [
+  { name: 'Home', path: '/' },
+  { name: 'Risorse', path: '/risorse' },
+  ...(post ? [{ name: post.data.title, path: `/risorse/${post.id}` }] : []),
+];
+const Content = post ? (await render(post)).Content : null;
+const articleLd = post
+  ? {
+      '@type': 'Article',
+      headline: post.data.title,
+      description: post.data.description,
+      datePublished: post.data.date.toISOString(),
+      ...(post.data.updated ? { dateModified: post.data.updated.toISOString() } : {}),
+      inLanguage: 'it-IT',
+      publisher: { '@id': new URL('/#organization', Astro.site).toString() },
+      mainEntityOfPage: new URL(`/risorse/${post.id}`, Astro.site).toString(),
+    }
+  : null;
+---
+
+<BaseLayout
+  title={post ? post.data.title : 'Risorse: guide su siti web, SEO e automazioni'}
+  description={
+    post
+      ? post.data.description
+      : 'Guide pratiche per piccole e medie imprese su siti web, visibilità online e automazioni.'
+  }
+  schema={[breadcrumbLd(crumbs, Astro.site!), ...(articleLd ? [articleLd] : [])]}
+>
+  {post && Content ? (
+    <>
+      <PageHero crumbs={crumbs} title={post.data.title} lead={post.data.description} compact />
+      <section class="section article">
+        <div class="wrap prose">
+          <p class="article__date">
+            Pubblicato il <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
+          </p>
+          <Content />
+        </div>
+      </section>
+    </>
+  ) : (
+    <>
+      <PageHero
+        crumbs={crumbs}
+        title="Risorse per la tua impresa."
+        lead="Guide pratiche, scritte in modo semplice, su siti web, visibilità online e automazioni."
+        compact
+      />
+      <section class="section">
+        <div class="wrap">
+          <ul class="posts" role="list">
+            {posts.map((p) => (
+              <li>
+                <a class="card card--link posts__item" href={`/risorse/${p.id}`}>
+                  <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+                  <span class="posts__title">{p.data.title}</span>
+                  <span class="posts__desc">{p.data.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
+  )}
+  <FinalCta />
+</BaseLayout>
+
+<style>
+  .article .prose {
+    color: var(--muted);
+  }
+  .article__date {
+    color: var(--faint);
+    font-size: var(--fs-small);
+  }
+  .posts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+    margin: 0;
+  }
+  .posts__item {
+    gap: var(--space-3);
+    height: 100%;
+    padding: var(--space-6);
+  }
+  .posts__item time {
+    color: var(--faint);
+    font-size: var(--fs-small);
+  }
+  .posts__title {
+    color: var(--ink);
+    font-size: var(--fs-h3);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .posts__desc {
+    color: var(--muted);
+  }
+  @media (max-width: 899px) {
+    .posts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

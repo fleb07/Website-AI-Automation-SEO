@@ -1,0 +1,146 @@
+---
+/** Custom 404: says what happened and offers the ways forward. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import { services } from '@/data/services';
+---
+
+<BaseLayout
+  title="Pagina non trovata"
+  description="La pagina che cerchi non esiste o è stata spostata."
+  noindex
+>
+  <section class="nf" aria-labelledby="page-title" data-enter>
+    <div class="wrap nf__grid">
+      <div class="nf__text">
+        <p class="nf__code mono enter enter-1">Errore 404</p>
+        <h1 id="page-title" class="enter enter-1">
+          Questa pagina non esiste, o non esiste più.
+        </h1>
+        <p class="nf__lead enter enter-2">
+          Forse il collegamento è sbagliato o la pagina è stata spostata. Da qui puoi ritrovare la strada.
+        </p>
+        <div class="btn-row enter enter-3">
+          <a class="btn btn--primary" href="/">
+            Torna alla home <Icon name="arrow-right" class="icon-arrow" />
+          </a>
+          <a class="btn btn--secondary" href="/contatti">
+            Contattaci
+          </a>
+        </div>
+      </div>
+      <nav class="nf__links enter enter-3" aria-label="Pagine utili">
+        <p class="nf__links-title">Pagine utili</p>
+        <ul role="list">
+          {services.map((s) => (
+            <li>
+              <a href={s.href}>
+                {s.name} <Icon name="arrow-right" size={16} />
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="/chi-siamo">
+              Chi siamo <Icon name="arrow-right" size={16} />
+            </a>
+          </li>
+          <li>
+            <a href="/progetti">
+              Progetti <Icon name="arrow-right" size={16} />
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    display: flex;
+    align-items: center;
+    min-height: calc(100svh - var(--header-h));
+    padding-block: clamp(48px, 7vw, 96px);
+    overflow: hidden;
+  }
+  .nf__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: end;
+  }
+  .nf__text {
+    grid-column: 1 / span 7;
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+  .nf__code {
+    color: var(--accent-2);
+  }
+  .nf h1 {
+    font-size: clamp(2.375rem, 1.2rem + 3.6vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+  }
+  .nf__lead {
+    color: var(--muted);
+    font-size: var(--fs-lead);
+    max-width: 34rem;
+  }
+  .nf__links {
+    grid-column: 9 / span 4;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .nf__links-title {
+    color: var(--faint);
+    font-size: var(--fs-small);
+  }
+  .nf__links ul {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .nf__links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 52px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nf__links a :global(svg) {
+    color: var(--accent);
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .nf__links a:hover :global(svg) {
+    transform: translateX(4px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .enter {
+      animation: enter 800ms var(--ease-out) both;
+    }
+    .enter-2 {
+      animation-delay: 90ms;
+    }
+    .enter-3 {
+      animation-delay: 180ms;
+    }
+    @keyframes enter {
+      from {
+        opacity: 0.01;
+        transform: translateY(12px);
+      }
+    }
+  }
+  @media (max-width: 1023px) {
+    .nf__text,
+    .nf__links {
+      grid-column: 1 / -1;
+    }
+    .nf__links {
+      margin-top: var(--space-6);
+    }
+  }
+</style>

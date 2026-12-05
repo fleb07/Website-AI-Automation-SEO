@@ -1,0 +1,111 @@
+---
+/**
+ * Annual-plan pricing. Renders nothing until features.pricing is true AND at
+ * least one plan exists in src/config/site.ts (pricing.plans). The internal
+ * price hypothesis is deliberately not in the code: prices are published only
+ * after the founder approves them (docs/MISSING-INFO.md).
+ */
+import Icon from '@/components/Icon.astro';
+import { features, pricing } from '@/config/site';
+import { cta } from '@/data/navigation';
+
+const plans = features.pricing ? pricing.plans : [];
+const money = (n: number) =>
+  new Intl.NumberFormat('it-IT', {
+    style: 'currency',
+    currency: pricing.currency,
+    maximumFractionDigits: 0,
+  }).format(n);
+---
+
+{plans.length > 0 && (
+  <section class="section pricing" aria-labelledby="prezzi-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="prezzi-title">Un canone annuale, tutto scritto.</h2>
+        <div class="section-head__aside">
+          <p class="muted">{pricing.note}</p>
+        </div>
+      </div>
+      <ul class="pricing__grid" role="list">
+        {plans.map((p) => (
+          <li class="card pricing__plan">
+            <h3>{p.name}</h3>
+            <p class="pricing__price">
+              {money(p.priceYear)}
+              <span>/anno {p.vatIncluded ? 'IVA inclusa' : '+ IVA'}</span>
+            </p>
+            <ul role="list" class="pricing__list">
+              {p.includes.map((i) => (
+                <li>
+                  <Icon name="check" size={18} /> {i}
+                </li>
+              ))}
+            </ul>
+            {p.excludes.length > 0 && (
+              <>
+                <p class="pricing__ex-title">Non incluso</p>
+                <ul role="list" class="pricing__list pricing__list--ex">
+                  {p.excludes.map((i) => (
+                    <li>
+                      <Icon name="minus" size={18} /> {i}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <a class="btn btn--primary" href={cta.primary.href} data-track="cta_service">
+              Richiedi un preventivo
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .pricing__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--gap);
+    margin: 0;
+  }
+  .pricing__plan {
+    gap: var(--space-4);
+    padding: var(--space-6);
+  }
+  .pricing__price {
+    color: var(--ink);
+    font-size: 2.25rem;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .pricing__price span {
+    color: var(--muted);
+    font-size: var(--fs-small);
+    letter-spacing: 0;
+  }
+  .pricing__list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    color: var(--muted);
+  }
+  .pricing__list li {
+    display: flex;
+    gap: 10px;
+  }
+  .pricing__list :global(svg) {
+    flex: none;
+    margin-top: 4px;
+    color: var(--accent);
+  }
+  .pricing__list--ex :global(svg) {
+    color: var(--faint);
+  }
+  .pricing__ex-title {
+    color: var(--faint);
+    font-size: var(--fs-small);
+  }
+</style>

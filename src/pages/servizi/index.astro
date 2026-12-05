@@ -1,0 +1,267 @@
+---
+/**
+ * Services overview: the three pillars, each on its own screen with its live
+ * visual, then the "start small, connect later" statement and the close.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import FinalCta from '@/components/FinalCta.astro';
+import WebVisual from '@/components/visuals/WebVisual.astro';
+import SeoVisual from '@/components/visuals/SeoVisual.astro';
+import AutomationVisual from '@/components/visuals/AutomationVisual.astro';
+import { services, labs } from '@/data/services';
+import { cta } from '@/data/navigation';
+import { breadcrumbLd, serviceLd, type Crumb } from '@/lib/seo';
+
+const crumbs: Crumb[] = [
+  { name: 'Home', path: '/' },
+  { name: 'Servizi', path: '/servizi' },
+];
+const statement =
+  'Non devi acquistare tutto. Puoi iniziare dal sito e aggiungere il resto quando ha senso: ogni parte è progettata per collegarsi alle altre.';
+const strong = 'ogni parte è progettata per collegarsi alle altre';
+const [before, after] = statement.split(strong);
+---
+
+<BaseLayout
+  title="Servizi: siti web, SEO e automazioni AI per PMI"
+  description="Realizzazione di siti web, SEO e visibilità locale, automazioni e intelligenza artificiale per piccole e medie imprese. Puoi scegliere un servizio o combinarli. Prima consulenza gratuita."
+  schema={[breadcrumbLd(crumbs, Astro.site!), ...services.map((s) => serviceLd(s, Astro.site!))]}
+  moments={['word-highlight']}
+>
+  <PageHero
+    crumbs={crumbs}
+    title="Servizi digitali per far crescere la tua impresa."
+    lead="Un sito che porta richieste, la visibilità per farti trovare, automazioni che ti restituiscono tempo. Puoi sceglierne uno o combinarli: ogni servizio risolve un problema preciso."
+  >
+    <a class="btn btn--primary" href={cta.primary.href} data-track="cta_service">
+      {cta.primary.label}
+      <Icon name="arrow-right" class="icon-arrow" />
+    </a>
+    <nav slot="visual" class="svc-index" aria-label="I servizi in questa pagina">
+      <ol role="list">
+        {services.map((s) => (
+          <li>
+            <a href={`#${s.slug}`}>
+              <span class="mono">{s.index}</span>
+              <span class="svc-index__name">{s.name}</span>
+              <Icon name="arrow-right" size={18} />
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </PageHero>
+
+  {services.map((s, i) => (
+    <section
+      id={s.slug}
+      class:list={['section', 'svc-row', { 'svc-row--flip': i % 2 === 1 }]}
+      aria-labelledby={`${s.slug}-title`}
+    >
+      <div class="wrap svc-row__grid">
+        <div class="svc-row__text">
+          <p class="svc-row__brand">
+            <span class="mono">{s.index}</span> {s.brand}
+          </p>
+          <h2 id={`${s.slug}-title`}>{s.name}</h2>
+          <p class="lead">{s.pillar}</p>
+          <ul class="svc-row__list" role="list">
+            {s.offers.map((o) => (
+              <li>
+                <Icon name="check" size={18} />
+                <span>
+                  <strong>{o.title}.</strong> {o.text}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <a class="btn btn--secondary" href={s.href}>
+            Scopri {s.name.toLowerCase()}
+            <Icon name="arrow-right" class="icon-arrow" />
+          </a>
+        </div>
+        <div class="svc-row__visual">
+          {s.id === 'web' && <WebVisual />}
+          {s.id === 'seo' && <SeoVisual />}
+          {s.id === 'automation' && <AutomationVisual />}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section svc-together" aria-labelledby="insieme-title" data-moment="word-highlight">
+    <div class="wrap svc-together__wrap">
+      <h2 id="insieme-title" class="svc-together__title">
+        Un sistema, un passo alla volta
+      </h2>
+      <p class="mo-wh__text svc-together__text">
+        {before}
+        <strong>{strong}</strong>
+        {after}
+      </p>
+      <div class="svc-together__labs">
+        <p class="svc-together__labs-head">
+          <span>{labs.name}</span>
+          <span class="tag">{labs.status}</span>
+        </p>
+        <p class="muted">{labs.text}</p>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta />
+</BaseLayout>
+
+<style>
+  .svc-index ol {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .svc-index a {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 76px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .svc-index .mono {
+    color: var(--faint);
+  }
+  .svc-index__name {
+    font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+  .svc-index a :global(svg) {
+    color: var(--accent);
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .svc-index a:hover :global(svg) {
+    transform: translateX(4px);
+  }
+
+  .svc-row__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: center;
+    min-height: 100%;
+  }
+  .svc-row__text {
+    grid-column: 1 / span 5;
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+  .svc-row__visual {
+    grid-column: 7 / span 6;
+    display: grid;
+    place-items: center;
+    min-height: clamp(300px, 36vw, 500px);
+    padding: clamp(20px, 3vw, 44px);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background:
+      radial-gradient(
+        120% 90% at 50% 0%,
+        color-mix(in oklab, var(--p-surface) 70%, transparent),
+        transparent 70%
+      ),
+      var(--p-bg-2);
+  }
+  .svc-row--flip .svc-row__text {
+    grid-column: 8 / span 5;
+    grid-row: 1;
+  }
+  .svc-row--flip .svc-row__visual {
+    grid-column: 1 / span 6;
+    grid-row: 1;
+  }
+  .svc-row__brand {
+    display: inline-flex;
+    gap: 10px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .svc-row__brand .mono {
+    color: var(--faint);
+  }
+  .svc-row__list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+  }
+  .svc-row__list li {
+    display: flex;
+    gap: 12px;
+    color: var(--muted);
+    font-size: var(--fs-small);
+    line-height: 1.55;
+  }
+  .svc-row__list strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .svc-row__list :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--accent);
+  }
+
+  .svc-together__wrap {
+    display: grid;
+    gap: clamp(28px, 4vw, 48px);
+  }
+  .svc-together__title {
+    color: var(--muted);
+    font-size: var(--fs-lead);
+    letter-spacing: -0.01em;
+  }
+  .svc-together__text {
+    max-width: 24ch;
+    font-size: clamp(2rem, 1.1rem + 3vw, 3.625rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .svc-together__text strong {
+    font-weight: inherit;
+  }
+  .svc-together__labs {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 40rem;
+    padding: var(--space-5);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--r-lg);
+  }
+  .svc-together__labs-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  @media (max-width: 1023px) {
+    .svc-row__text,
+    .svc-row__visual,
+    .svc-row--flip .svc-row__text,
+    .svc-row--flip .svc-row__visual {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+    .svc-row__visual {
+      order: -1;
+      min-height: 280px;
+    }
+  }
+</style>

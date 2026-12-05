@@ -1,0 +1,97 @@
+---
+/**
+ * Direct channels: email, phone, WhatsApp, booking. Each one renders only when
+ * its value exists in src/config/site.ts and its feature flag is on. Today none
+ * is configured, so this renders nothing (docs/MISSING-INFO.md).
+ */
+import Icon from '@/components/Icon.astro';
+import { site, features, has } from '@/config/site';
+
+const c = site.contacts;
+const waText = encodeURIComponent('Ciao, vorrei informazioni sui servizi di Orqestra.');
+const items = [
+  has.email() &&
+    c.email && { href: `mailto:${c.email}`, icon: 'mail', label: c.email, track: 'email_click', ext: false },
+  has.phone() &&
+    c.phone && {
+      href: `tel:${c.phone.replace(/\s+/g, '')}`,
+      icon: 'phone',
+      label: c.phone,
+      track: 'phone_click',
+      ext: false,
+    },
+  features.whatsapp &&
+    has.whatsapp() &&
+    c.whatsapp && {
+      href: `https://wa.me/${c.whatsapp}?text=${waText}`,
+      icon: 'message-circle',
+      label: 'Scrivici su WhatsApp',
+      track: 'whatsapp_click',
+      ext: true,
+    },
+  features.booking &&
+    has.booking() &&
+    c.bookingUrl && {
+      href: c.bookingUrl,
+      icon: 'compass',
+      label: 'Prenota una chiamata',
+      track: 'booking_click',
+      ext: true,
+    },
+].filter(Boolean) as Array<{
+  href: string;
+  icon: 'mail' | 'phone' | 'message-circle' | 'compass';
+  label: string;
+  track: string;
+  ext: boolean;
+}>;
+---
+
+{items.length > 0 && (
+  <div class="channels">
+    <h2 class="channels__title">Preferisci scriverci direttamente?</h2>
+    <ul role="list">
+      {items.map((i) => (
+        <li>
+          <a href={i.href} data-track={i.track} {...(i.ext ? { target: '_blank', rel: 'noopener' } : {})}>
+            <Icon name={i.icon} size={18} />
+            <span>{i.label}</span>
+            {i.ext && <span class="visually-hidden"> (si apre in una nuova scheda)</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+
+<style>
+  .channels {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .channels__title {
+    font-size: var(--fs-small);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .channels ul {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+  }
+  .channels a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .channels a :global(svg) {
+    color: var(--accent);
+  }
+  .channels a:hover span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

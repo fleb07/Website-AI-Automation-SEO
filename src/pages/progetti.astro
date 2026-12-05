@@ -1,0 +1,322 @@
+---
+/**
+ * Projects. Only what exists: one fictional demo project, in development.
+ * When real work ships, add it in src/data/portfolio.ts with the client's
+ * consent and only measured results (see the comment there).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import DemoWireframe from '@/components/DemoWireframe.astro';
+import FinalCta from '@/components/FinalCta.astro';
+import { projects, statusLabel } from '@/data/portfolio';
+import { serviceById } from '@/data/services';
+import { breadcrumbLd, type Crumb } from '@/lib/seo';
+
+const crumbs: Crumb[] = [
+  { name: 'Home', path: '/' },
+  { name: 'Progetti', path: '/progetti' },
+];
+
+const rules = [
+  {
+    title: 'Progetti dimostrativi dichiarati',
+    text: 'Un progetto creato per mostrare il nostro lavoro è etichettato come dimostrativo, con un’impresa fittizia. Non lo spacciamo per un cliente.',
+  },
+  {
+    title: 'Solo risultati misurati',
+    text: 'Pubblichiamo un risultato solo se l’abbiamo misurato, indicando quando e come. Niente percentuali inventate.',
+  },
+  {
+    title: 'Clienti con il loro consenso',
+    text: 'I lavori per i clienti compariranno qui solo con la loro autorizzazione scritta, e con le informazioni che vorranno condividere.',
+  },
+];
+---
+
+<BaseLayout
+  title="Progetti e casi studio"
+  description="I progetti di Orqestra: siti web, SEO e automazioni per piccole e medie imprese. Progetti dimostrativi dichiarati come tali e, presto, lavori per i clienti con il loro consenso."
+  schema={[breadcrumbLd(crumbs, Astro.site!)]}
+>
+  <PageHero
+    crumbs={crumbs}
+    title="Progetti, mostrati per quello che sono."
+    lead="Orqestra è una realtà nuova. Qui trovi i progetti dimostrativi che stiamo realizzando per mostrarti come lavoriamo; i progetti dei clienti arriveranno con il loro consenso."
+    compact
+  />
+
+  {projects.map((p) => (
+    <>
+      <section class="section project" aria-labelledby={`p-${p.slug}`}>
+        <div class="wrap project__grid">
+          <div class="project__text">
+            <div class="project__tags">
+              <span class="tag tag--accent">
+                <span class="tag__dot" />
+                {statusLabel[p.status]}
+              </span>
+              <span class="tag">{p.kind}</span>
+            </div>
+            <h2 id={`p-${p.slug}`}>{p.title}</h2>
+            <p class="lead">{p.summary}</p>
+            {p.fictional && (
+              <p class="project__note">
+                <Icon name="triangle-alert" size={18} />
+                <span>
+                  L’impresa è fittizia: il progetto serve a mostrare un caso tipico, non è un lavoro per un
+                  cliente.
+                </span>
+              </p>
+            )}
+            <dl class="project__facts">
+              <div>
+                <dt>Settore</dt>
+                <dd>{p.sector}</dd>
+              </div>
+              <div>
+                <dt>Area</dt>
+                <dd>{p.area}</dd>
+              </div>
+              <div>
+                <dt>Servizi</dt>
+                <dd>
+                  {p.services.map((id, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      <a class="text-link" href={serviceById(id).href}>
+                        {serviceById(id).name}
+                      </a>
+                    </>
+                  ))}
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="project__visual">
+            {p.preview ? (
+              <img
+                src={p.preview}
+                alt={`Anteprima del progetto ${p.title}`}
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <DemoWireframe />
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section class="section project-plan" aria-labelledby={`piano-${p.slug}`}>
+        <div class="wrap">
+          <div class="section-head section-head--split">
+            <h2 id={`piano-${p.slug}`}>
+              {p.measured.length ? 'Obiettivi e risultati.' : 'Che cosa deve ottenere il sito.'}
+            </h2>
+            <div class="section-head__aside">
+              <p class="muted">
+                {p.status === 'in-sviluppo'
+                  ? 'Il progetto è in sviluppo: qui trovi gli obiettivi e le funzionalità previste, non risultati. Li pubblicheremo solo dopo averli misurati.'
+                  : 'Obiettivi, funzionalità e risultati misurati, con data e metodo.'}
+              </p>
+            </div>
+          </div>
+          <div class="project__cols">
+            <div>
+              <h3>Obiettivi</h3>
+              <ul role="list">
+                {p.goals.map((g) => (
+                  <li>
+                    <Icon name="check" size={20} />
+                    <span>{g}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>{p.status === 'in-sviluppo' ? 'Funzionalità previste' : 'Funzionalità'}</h3>
+              <ul role="list">
+                {p.features.map((f) => (
+                  <li>
+                    <Icon name="check" size={20} />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {p.measured.length > 0 && (
+              <div>
+                <h3>Risultati misurati</h3>
+                <ul role="list">
+                  {p.measured.map((m) => (
+                    <li>
+                      <Icon name="check" size={20} />
+                      <span>{m}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+          {p.demoUrl && (
+            <p class="project__demo">
+              <a class="btn btn--secondary" href={p.demoUrl} rel="noopener" target="_blank">
+                Apri la demo <Icon name="arrow-up-right" size={18} />
+                <span class="visually-hidden"> (si apre in una nuova scheda)</span>
+              </a>
+            </p>
+          )}
+        </div>
+      </section>
+    </>
+  ))}
+
+  <section class="section project-rules" aria-labelledby="regole-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="regole-title">Come presentiamo il nostro lavoro.</h2>
+        <div class="section-head__aside">
+          <p class="muted">Tre regole che valgono per ogni progetto che vedrai in questa pagina.</p>
+        </div>
+      </div>
+      <ul class="project-rules__grid" role="list">
+        {rules.map((r) => (
+          <li class="project-rules__item">
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <FinalCta
+    title="Il prossimo progetto potrebbe essere il tuo."
+    text="Raccontaci la tua attività: ti diremo con franchezza che cosa ha senso fare, in che ordine e con quale impegno."
+  />
+</BaseLayout>
+
+<style>
+  .project__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    row-gap: clamp(40px, 5vw, 64px);
+    align-items: center;
+  }
+  .project__text {
+    grid-column: 1 / span 5;
+    display: grid;
+    gap: var(--space-5);
+  }
+  .project__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .project__note {
+    display: flex;
+    gap: 10px;
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--bg-2);
+    color: var(--muted);
+    font-size: var(--fs-small);
+  }
+  .project__note :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--accent);
+  }
+  .project__facts {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .project__facts > div {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-block: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--fs-small);
+  }
+  .project__facts dt {
+    color: var(--faint);
+  }
+  .project__facts dd {
+    margin: 0;
+  }
+  .project__visual {
+    grid-column: 7 / span 6;
+  }
+  .project__visual img {
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+  }
+  .project__cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--gap);
+  }
+  .project__cols h3 {
+    margin-bottom: var(--space-4);
+    color: var(--muted);
+    font-size: var(--fs-lead);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .project__cols ul {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .project__cols li {
+    display: flex;
+    gap: 14px;
+    padding-block: clamp(16px, 1.6vw, 22px);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
+  .project__cols li :global(svg) {
+    flex: none;
+    margin-top: 3px;
+    color: var(--accent);
+  }
+  .project__demo {
+    margin-top: clamp(32px, 3.5vw, 48px);
+  }
+
+  .project-rules__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+    margin: 0;
+  }
+  .project-rules__item {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line-strong);
+  }
+  .project-rules__item p {
+    color: var(--muted);
+  }
+
+  @media (max-width: 1023px) {
+    .project__text,
+    .project__visual {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 767px) {
+    .project-rules__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

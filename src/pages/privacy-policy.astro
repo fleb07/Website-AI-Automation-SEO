@@ -1,0 +1,147 @@
+---
+/**
+ * Privacy notice (art. 13 GDPR). Structure and content reflect what the site
+ * really does today: a contact form, technical server logs, no cookies, no
+ * analytics. Retention periods, processors and the controller's data are
+ * marked to complete; a privacy consultant should review before launch.
+ */
+import LegalLayout from '@/layouts/LegalLayout.astro';
+import Todo from '@/components/Todo.astro';
+import { site } from '@/config/site';
+
+const l = site.legal;
+const contact = site.contacts.email;
+---
+
+<LegalLayout
+  title="Privacy policy"
+  path="/privacy-policy"
+  description="Informativa sul trattamento dei dati personali del sito di Orqestra: quali dati raccogliamo con il modulo di contatto, perché, per quanto tempo e quali sono i tuoi diritti."
+  lead="Quali dati personali tratta questo sito, perché, per quanto tempo e come puoi esercitare i tuoi diritti. In breve: solo i dati che ci invii con il modulo e i dati tecnici indispensabili al funzionamento del sito."
+>
+  <h2>1. Titolare del trattamento</h2>
+  <p>
+    Il titolare del trattamento è{' '}
+    <strong>
+      <Todo value={l.companyName} label="ragione sociale" />
+    </strong>
+    , <Todo value={l.legalForm} label="forma giuridica" />, con sede legale in{' '}
+    <Todo value={l.registeredOffice} label="indirizzo della sede legale" />, partita IVA{' '}
+    <Todo value={l.vatNumber} label="partita IVA" />.
+  </p>
+  <p>
+    Per qualsiasi domanda sul trattamento dei tuoi dati puoi scrivere a{' '}
+    <Todo value={contact} label="email di contatto" />
+    {l.pec && <> o alla PEC {l.pec}</>}.
+  </p>
+
+  <h2>2. Quali dati trattiamo</h2>
+  <h3>Dati che ci invii con il modulo di contatto</h3>
+  <p>
+    Nome e cognome, nome dell’azienda, indirizzo email, numero di telefono e indirizzo del sito web (questi
+    ultimi due facoltativi), il servizio che ti interessa, la descrizione che scrivi e la tua eventuale scelta
+    di ricevere comunicazioni commerciali. Ti chiediamo di non inserire nella descrizione dati non necessari,
+    in particolare dati relativi alla salute o altre categorie particolari di dati.
+  </p>
+  <h3>Dati tecnici di navigazione</h3>
+  <p>
+    Per funzionare e per proteggersi da abusi, il server che ospita il sito registra alcuni dati tecnici:
+    indirizzo IP, data e ora della richiesta, pagina richiesta, tipo di browser e sistema operativo. Per
+    limitare gli invii automatici del modulo, l’indirizzo IP viene usato anche per contare gli invii in un
+    breve intervallo di tempo; questo conteggio resta nella memoria del server e non viene salvato.
+  </p>
+  <h3>Cookie e strumenti di analisi</h3>
+  <p>
+    Il sito non usa cookie né strumenti di analisi delle visite o di profilazione. I dettagli sono nella{' '}
+    <a href="/cookie-policy">cookie policy</a>.
+  </p>
+
+  <h2>3. Perché li trattiamo e su quale base giuridica</h2>
+  <ul>
+    <li>
+      <strong>Rispondere alla tua richiesta</strong> e, se lo chiedi, preparare una proposta: il trattamento è
+      necessario per dare seguito a misure precontrattuali adottate su tua richiesta (art. 6, par. 1, lett. b
+      del Regolamento UE 2016/679, “GDPR”).
+    </li>
+    <li>
+      <strong>Inviarti comunicazioni commerciali</strong> su servizi e novità di Orqestra, solo se hai
+      spuntato l’apposita casella: la base giuridica è il tuo consenso (art. 6, par. 1, lett. a GDPR), che
+      puoi revocare in qualsiasi momento senza conseguenze sulla tua richiesta.
+    </li>
+    <li>
+      <strong>Proteggere il sito e il modulo</strong> da usi impropri, spam e attacchi informatici: la base
+      giuridica è il legittimo interesse del titolare alla sicurezza dei propri sistemi (art. 6, par. 1, lett.
+      f GDPR).
+    </li>
+    <li>
+      <strong>Adempiere a obblighi di legge</strong> e, se necessario, difendere i propri diritti: art. 6,
+      par. 1, lett. c ed f GDPR.
+    </li>
+  </ul>
+
+  <h2>4. Che cosa succede se non fornisci i dati</h2>
+  <p>
+    I campi indicati come obbligatori servono per poterti rispondere: senza di essi non possiamo gestire la
+    richiesta. Il telefono, il sito web e il consenso alle comunicazioni commerciali sono facoltativi.
+  </p>
+
+  <h2>5. Come trattiamo i dati</h2>
+  <p>
+    I dati sono trattati con strumenti informatici, da persone autorizzate e con misure di sicurezza adeguate:
+    connessione cifrata (HTTPS), accessi limitati e protetti, controlli contro l’invio automatico del modulo.
+    Non prendiamo decisioni basate unicamente su trattamenti automatizzati che producano effetti giuridici nei
+    tuoi confronti.
+  </p>
+
+  <h2>6. A chi comunichiamo i dati</h2>
+  <p>
+    I dati non sono diffusi né venduti. Possono essere trattati, per conto del titolare e come responsabili
+    del trattamento nominati ai sensi dell’art. 28 GDPR, dai fornitori dei servizi tecnici necessari: hosting
+    del sito, invio e ricezione della posta elettronica, eventuale gestione delle richieste. Elenco dei
+    fornitori: <Todo label="elenco dei responsabili del trattamento (hosting, email, CRM)" />.
+  </p>
+
+  <h2>7. Trasferimenti fuori dall’Unione europea</h2>
+  <p>
+    Se un fornitore tratta i dati fuori dallo Spazio economico europeo, il trasferimento avviene solo sulla
+    base di una decisione di adeguatezza della Commissione europea o di clausole contrattuali standard
+    approvate dalla Commissione. Fornitori e garanzie applicate:{' '}
+    <Todo label="verifica dei trasferimenti extra UE" />.
+  </p>
+
+  <h2>8. Per quanto tempo conserviamo i dati</h2>
+  <ul>
+    <li>
+      Richieste di contatto a cui non segue un incarico: per{' '}
+      <Todo label="periodo di conservazione delle richieste" />
+      dall’ultimo contatto, poi vengono cancellate.
+    </li>
+    <li>Richieste a cui segue un incarico: per la durata del rapporto e per i tempi previsti dalla legge.</li>
+    <li>Dati per le comunicazioni commerciali: fino alla revoca del consenso.</li>
+    <li>
+      Dati tecnici di navigazione: per <Todo label="periodo di conservazione dei log del server" />.
+    </li>
+  </ul>
+
+  <h2>9. I tuoi diritti</h2>
+  <p>
+    Puoi chiedere in qualsiasi momento di accedere ai tuoi dati, di correggerli o cancellarli, di limitarne il
+    trattamento, di riceverli in un formato leggibile (portabilità) e di opporti ai trattamenti basati sul
+    legittimo interesse (artt. 15-22 GDPR). Puoi revocare il consenso alle comunicazioni commerciali quando
+    vuoi: la revoca non rende illecito il trattamento svolto prima.
+  </p>
+  <p>
+    Per esercitare i tuoi diritti scrivi a <Todo value={contact} label="email di contatto" />. Se ritieni che
+    il trattamento violi la normativa, puoi proporre reclamo al Garante per la protezione dei dati personali (
+    <a href="https://www.garanteprivacy.it" rel="noopener" target="_blank">
+      garanteprivacy.it<span class="visually-hidden"> (si apre in una nuova scheda)</span>
+    </a>
+    ).
+  </p>
+
+  <h2>10. Modifiche a questa informativa</h2>
+  <p>
+    Aggiorneremo questa informativa se cambiano i trattamenti, ad esempio se attiveremo strumenti di analisi o
+    nuovi canali di contatto. La data dell’ultimo aggiornamento è indicata in questa pagina.
+  </p>
+</LegalLayout>

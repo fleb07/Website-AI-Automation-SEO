@@ -1,0 +1,149 @@
+---
+/**
+ * Inner-page hero. Breadcrumbs, the h1 and the lead, actions in the default
+ * slot, and an optional visual (slot "visual") on the right. Enters once on load.
+ * `compact` is for legal and utility pages that should not take a full screen.
+ */
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import type { Crumb } from '@/lib/seo';
+
+interface Props {
+  crumbs?: Crumb[];
+  title: string;
+  lead?: string;
+  compact?: boolean;
+}
+
+const { crumbs, title, lead, compact = false } = Astro.props;
+const hasVisual = Astro.slots.has('visual');
+const hasActions = Astro.slots.has('default');
+---
+
+<section
+  class:list={['page-hero', { 'page-hero--compact': compact, 'page-hero--split': hasVisual }]}
+  aria-labelledby="page-title"
+  data-enter
+>
+  <div class="wrap page-hero__wrap">
+    <div class="page-hero__text">
+      {crumbs && (
+        <div class="enter enter-1">
+          <Breadcrumbs crumbs={crumbs} />
+        </div>
+      )}
+      <h1 id="page-title" class="page-hero__title enter enter-1">
+        {title}
+      </h1>
+      {lead && <p class="page-hero__lead enter enter-2">{lead}</p>}
+      {hasActions && (
+        <div class="page-hero__actions enter enter-3">
+          <slot />
+        </div>
+      )}
+    </div>
+    {hasVisual && (
+      <div class="page-hero__visual enter enter-4">
+        <slot name="visual" />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: calc(100svh - var(--header-h));
+    padding-block: clamp(40px, 6vh, 80px);
+  }
+  .page-hero--compact {
+    min-height: 0;
+    padding-block: clamp(56px, 8vw, 104px) clamp(32px, 4vw, 56px);
+  }
+  .page-hero__wrap {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: center;
+  }
+  .page-hero__text {
+    grid-column: 1 / span 9;
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+  .page-hero--split .page-hero__text {
+    grid-column: 1 / span 6;
+  }
+  .page-hero__title {
+    font-size: clamp(2.375rem, 1.2rem + 3.6vw, 4.25rem);
+    line-height: 1.03;
+    letter-spacing: -0.045em;
+    max-width: 18ch;
+  }
+  .page-hero--compact .page-hero__title {
+    max-width: 22ch;
+  }
+  .page-hero__lead {
+    max-width: 38rem;
+    color: var(--muted);
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+  }
+  .page-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-2);
+  }
+  .page-hero__visual {
+    grid-column: 8 / span 5;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .enter {
+      animation: enter 900ms var(--ease-out) both;
+    }
+    .enter-2 {
+      animation-delay: 90ms;
+    }
+    .enter-3 {
+      animation-delay: 180ms;
+    }
+    .enter-4 {
+      animation-delay: 260ms;
+      animation-duration: 1200ms;
+    }
+    @keyframes enter {
+      from {
+        opacity: 0.01;
+        transform: translateY(14px);
+      }
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .page-hero {
+      min-height: 0;
+      padding-block: clamp(40px, 8vw, 72px) clamp(48px, 8vw, 80px);
+    }
+    .page-hero__text,
+    .page-hero--split .page-hero__text,
+    .page-hero__visual {
+      grid-column: 1 / -1;
+    }
+    .page-hero__visual {
+      margin-top: var(--space-6);
+    }
+  }
+  @media (max-width: 599px) {
+    .page-hero__actions {
+      width: 100%;
+    }
+    .page-hero__actions :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

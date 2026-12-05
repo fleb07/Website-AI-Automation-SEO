@@ -1,0 +1,129 @@
+---
+/**
+ * Confirmation page (server-rendered). It confirms only a request the
+ * endpoint really delivered: the link carries a short-lived signed token.
+ * Without a valid token it shows a neutral page, never a fake confirmation.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import { verifyToken } from '@/lib/leads/security.ts';
+import { signingSecret } from '@/lib/leads/server.ts';
+
+export const prerender = false;
+
+const valid = verifyToken(Astro.url.searchParams.get('t'), signingSecret());
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex');
+---
+
+<BaseLayout
+  title={valid ? 'Richiesta ricevuta' : 'Nessuna richiesta da confermare'}
+  description="Conferma di ricezione della richiesta di contatto."
+  noindex
+>
+  <section class="done" aria-labelledby="page-title" data-enter>
+    <div class="wrap done__wrap">
+      {valid ? (
+        <>
+          <span class="done__icon enter enter-1" aria-hidden="true">
+            <Icon name="circle-check" size={32} />
+          </span>
+          <h1 id="page-title" class="enter enter-1">
+            Grazie, abbiamo ricevuto la tua richiesta.
+          </h1>
+          <p class="done__lead enter enter-2">
+            La leggeremo con attenzione e ti ricontatteremo all’indirizzo email che hai indicato per fissare
+            un primo confronto gratuito.
+          </p>
+          <p class="done__note enter enter-2">
+            Se non trovi la nostra risposta, controlla anche la cartella dello spam.
+          </p>
+        </>
+      ) : (
+        <>
+          <h1 id="page-title" class="enter enter-1">
+            Nessuna richiesta da confermare.
+          </h1>
+          <p class="done__lead enter enter-2">
+            Questa pagina conferma l’invio del modulo di contatto, ma il collegamento non è valido o è
+            scaduto. Se vuoi scriverci, usa il modulo.
+          </p>
+        </>
+      )}
+      <div class="btn-row enter enter-3">
+        {valid ? (
+          <>
+            <a class="btn btn--secondary" href="/servizi">
+              Esplora i servizi
+            </a>
+            <a class="btn btn--secondary" href="/">
+              Torna alla home
+            </a>
+          </>
+        ) : (
+          <a class="btn btn--primary" href="/contatti">
+            Vai al modulo di contatto <Icon name="arrow-right" class="icon-arrow" />
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .done {
+    display: flex;
+    align-items: center;
+    min-height: calc(100svh - var(--header-h) - 120px);
+    padding-block: clamp(56px, 8vw, 120px);
+  }
+  .done__wrap {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+    max-width: 52rem;
+  }
+  .done__icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+  }
+  .done h1 {
+    font-size: clamp(2.25rem, 1.2rem + 3vw, 3.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+  }
+  .done__lead {
+    color: var(--muted);
+    font-size: var(--fs-lead);
+    max-width: 40rem;
+  }
+  .done__note {
+    color: var(--faint);
+    font-size: var(--fs-small);
+  }
+  .done .btn-row {
+    margin-top: var(--space-3);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .enter {
+      animation: enter 800ms var(--ease-out) both;
+    }
+    .enter-2 {
+      animation-delay: 90ms;
+    }
+    .enter-3 {
+      animation-delay: 180ms;
+    }
+    @keyframes enter {
+      from {
+        opacity: 0.01;
+        transform: translateY(12px);
+      }
+    }
+  }
+</style>

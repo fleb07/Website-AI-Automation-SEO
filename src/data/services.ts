@@ -18,6 +18,8 @@ export interface Service {
   slug: string;
   href: string;
   pillar: string;
+  /** The phrase of `pillar` lit in the accent by the statement moment. */
+  pillarStrong: string;
   seo: { title: string; description: string };
   h1: string;
   lead: string;
@@ -38,6 +40,7 @@ export const services: Service[] = [
     href: '/servizi/siti-web',
     pillar:
       'Una presenza digitale progettata per rappresentare la tua impresa e trasformare i visitatori in potenziali clienti.',
+    pillarStrong: 'potenziali clienti',
     seo: {
       title: 'Realizzazione siti web professionali per aziende e PMI',
       description:
@@ -120,6 +123,7 @@ export const services: Service[] = [
     href: '/servizi/seo',
     pillar:
       'Strategie per migliorare la visibilità online e intercettare persone che cercano i tuoi servizi.',
+    pillarStrong: 'cercano i tuoi servizi',
     seo: {
       title: 'SEO e visibilità locale per aziende: Perugia, Umbria e Italia',
       description:
@@ -198,6 +202,7 @@ export const services: Service[] = [
     href: '/servizi/automazioni-ai',
     pillar:
       'Soluzioni intelligenti per semplificare i processi, ridurre le attività ripetitive e valorizzare il tempo.',
+    pillarStrong: 'valorizzare il tempo',
     seo: {
       title: 'Automazioni e intelligenza artificiale per PMI',
       description:

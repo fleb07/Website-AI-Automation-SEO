@@ -1,0 +1,68 @@
+---
+/**
+ * Niche, campaign and local pages (content collection "landing"). One
+ * focused page: hero with the main action, the entry's body, the service's
+ * FAQ and the close. Only entries with `draft: false` are ever built.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import Faq from '@/components/Faq.astro';
+import FinalCta from '@/components/FinalCta.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { serviceById } from '@/data/services';
+import { faqsFor } from '@/data/faq';
+import { cta } from '@/data/navigation';
+import { breadcrumbLd, faqLd, serviceLd, type Crumb } from '@/lib/seo';
+
+interface Props {
+  entry: CollectionEntry<'landing'>;
+  path: string;
+}
+
+const { entry, path } = Astro.props;
+const d = entry.data;
+const service = serviceById(d.service);
+const faqs = faqsFor(d.service);
+const { Content } = await render(entry);
+const crumbs: Crumb[] = [
+  { name: 'Home', path: '/' },
+  { name: service.name, path: service.href },
+  { name: d.h1, path },
+];
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  noindex={d.noindex}
+  schema={[
+    breadcrumbLd(crumbs, Astro.site!),
+    serviceLd(service, Astro.site!),
+    ...(faqs.length ? [faqLd(faqs)] : []),
+  ]}
+>
+  <PageHero crumbs={crumbs} title={d.h1} lead={d.lead}>
+    <a
+      class="btn btn--primary"
+      href={`${cta.primary.href}?servizio=${service.slug}`}
+      data-track="cta_service"
+    >
+      {cta.primary.label}
+      <Icon name="arrow-right" class="icon-arrow" />
+    </a>
+  </PageHero>
+  <section class="section landing-body">
+    <div class="wrap prose">
+      <Content />
+    </div>
+  </section>
+  {faqs.length > 0 && <Faq items={faqs} id="faq-landing" />}
+  <FinalCta />
+</BaseLayout>
+
+<style>
+  .landing-body .prose {
+    color: var(--muted);
+  }
+</style>

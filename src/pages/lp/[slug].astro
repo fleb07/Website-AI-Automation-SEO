@@ -1,0 +1,14 @@
+---
+/** /lp/<slug>: "campagna" entries of the landing collection, published ones only. */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import LandingLayout from '@/layouts/LandingLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('landing', (e) => e.data.kind === 'campagna' && !e.data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: CollectionEntry<'landing'> };
+---
+
+<LandingLayout entry={entry} path={`/lp/${entry.id}`} />

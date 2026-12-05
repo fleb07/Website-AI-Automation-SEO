@@ -1,0 +1,57 @@
+---
+/**
+ * Cookie policy. True today: the site sets no cookies and loads no third-party
+ * resources (fonts and icons are self-hosted), so no consent banner is needed.
+ * The e2e suite checks that no cookie is set. If analytics or embeds are added,
+ * update this page and add a consent mechanism before they load.
+ */
+import LegalLayout from '@/layouts/LegalLayout.astro';
+import Todo from '@/components/Todo.astro';
+import { site } from '@/config/site';
+---
+
+<LegalLayout
+  title="Cookie policy"
+  path="/cookie-policy"
+  description="Il sito di Orqestra non usa cookie, né tecnici né di profilazione, e non carica strumenti di analisi o contenuti di terze parti."
+  lead="In breve: questo sito non usa cookie e non carica strumenti di analisi o contenuti di terze parti. Per questo non ti chiediamo alcun consenso quando lo visiti."
+>
+  <h2>1. Che cosa sono i cookie</h2>
+  <p>
+    I cookie sono piccoli file di testo che un sito può salvare nel tuo browser per ricordare informazioni, ad
+    esempio le tue preferenze, o per tracciare la navigazione. Tecnologie simili, come il local storage,
+    funzionano in modo analogo.
+  </p>
+
+  <h2>2. Cookie usati da questo sito</h2>
+  <p>
+    <strong>Nessuno.</strong> Il sito non installa cookie tecnici, analitici o di profilazione, e non salva
+    informazioni nel tuo browser. Caratteri tipografici e icone sono ospitati sul nostro server: visitando il
+    sito non ti colleghi a servizi di terze parti come Google Fonts, mappe o social network.
+  </p>
+
+  <h2>3. Strumenti di analisi</h2>
+  <p>
+    Oggi non usiamo strumenti di analisi delle visite. Se in futuro decideremo di misurare in forma aggregata
+    come viene usato il sito, sceglieremo strumenti rispettosi della privacy, aggiorneremo questa pagina e, se
+    necessario, ti chiederemo il consenso prima di attivarli.
+  </p>
+
+  <h2>4. Collegamenti esterni</h2>
+  <p>
+    Alcune pagine possono contenere collegamenti a siti esterni. Se li apri, valgono le informative e le
+    cookie policy di quei siti.
+  </p>
+
+  <h2>5. Come gestire i cookie nel browser</h2>
+  <p>
+    Puoi sempre vedere e cancellare i cookie dalle impostazioni del tuo browser. Le istruzioni sono nelle
+    guide di Chrome, Firefox, Safari ed Edge.
+  </p>
+
+  <h2>6. Contatti</h2>
+  <p>
+    Per domande su questa pagina scrivi a <Todo value={site.contacts.email} label="email di contatto" />. Le
+    informazioni complete sul trattamento dei dati sono nella <a href="/privacy-policy">privacy policy</a>.
+  </p>
+</LegalLayout>

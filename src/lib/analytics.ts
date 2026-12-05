@@ -7,6 +7,7 @@ export type TrackProps = Record<string, string | number | boolean | undefined>;
 
 export const EVENTS = {
   cta_hero: 'Click CTA principale (hero)',
+  cta_hero_secondary: 'Click CTA secondaria (hero)',
   cta_nav: 'Click CTA nella navigazione',
   cta_nav_mobile: 'Click CTA nel menu mobile',
   cta_final: 'Click CTA finale',

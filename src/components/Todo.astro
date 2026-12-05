@@ -1,0 +1,13 @@
+---
+/**
+ * A value that must be filled before launch. Renders the value when present,
+ * otherwise a visible marked placeholder that `npm run check:launch` detects.
+ */
+interface Props {
+  value?: string | null;
+  label: string;
+}
+const { value, label } = Astro.props;
+---
+
+{value ? <>{value}</> : <span data-todo={label}>[{label} da completare]</span>}

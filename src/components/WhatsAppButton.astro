@@ -1,0 +1,68 @@
+---
+/**
+ * Floating WhatsApp contact for phones and desktops. Renders only when
+ * features.whatsapp is on AND site.contacts.whatsapp holds a real number
+ * (international format, digits only, e.g. 39333...). Off today.
+ */
+import Icon from '@/components/Icon.astro';
+import { site, has } from '@/config/site';
+
+const number = site.contacts.whatsapp;
+const text = encodeURIComponent('Ciao, vorrei informazioni sui servizi di Orqestra.');
+---
+
+{has.whatsapp() && number && (
+  <a
+    class="wa"
+    href={`https://wa.me/${number}?text=${text}`}
+    target="_blank"
+    rel="noopener"
+    data-track="whatsapp_click"
+  >
+    <Icon name="message-circle" size={22} />
+    <span class="wa__label">Scrivici su WhatsApp</span>
+    <span class="visually-hidden"> (si apre in una nuova scheda)</span>
+  </a>
+)}
+
+<style>
+  .wa {
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: var(--shadow-2);
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .wa:hover {
+    transform: translateY(-2px);
+  }
+  .wa :global(svg) {
+    color: var(--accent);
+  }
+  @media (max-width: 599px) {
+    .wa {
+      width: 52px;
+      padding: 0;
+      justify-content: center;
+    }
+    .wa__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+</style>

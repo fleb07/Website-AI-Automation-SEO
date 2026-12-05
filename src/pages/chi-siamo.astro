@@ -1,0 +1,248 @@
+---
+/**
+ * About. Orqestra is new: no invented history, team, numbers or clients.
+ * Founder name, photo and story are in docs/MISSING-INFO.md (add them here
+ * only once provided). The principles section is shared with the homepage.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import Logo from '@/components/Logo.astro';
+import Principles from '@/components/home/Principles.astro';
+import FinalCta from '@/components/FinalCta.astro';
+import { vision } from '@/data/content';
+import { labs } from '@/data/services';
+import { cta } from '@/data/navigation';
+import { breadcrumbLd, type Crumb } from '@/lib/seo';
+
+const crumbs: Crumb[] = [
+  { name: 'Home', path: '/' },
+  { name: 'Chi siamo', path: '/chi-siamo' },
+];
+const [before, after] = vision.statement.split(vision.strong);
+
+const ai = [
+  {
+    title: 'Uno strumento di lavoro, ogni giorno',
+    text: 'Usiamo l’intelligenza artificiale per analizzare, scrivere bozze, verificare e sviluppare più rapidamente. Il tempo risparmiato lo dedichiamo al tuo progetto.',
+  },
+  {
+    title: 'Le decisioni restano alle persone',
+    text: 'Ogni risultato prodotto con l’AI viene controllato da una persona. Prezzi, impegni e scelte importanti non sono mai delegati a una macchina.',
+  },
+  {
+    title: 'Solo dove porta un vantaggio',
+    text: 'Non mettiamo l’intelligenza artificiale ovunque. Ti proponiamo di usarla quando ti fa risparmiare tempo o lavorare meglio, e te lo spieghiamo.',
+  },
+  {
+    title: 'Dati trattati con attenzione',
+    text: 'Prima di usare un servizio di AI con i tuoi dati ti diciamo quale, cosa tratta e dove. Procediamo solo con il tuo consenso.',
+  },
+];
+---
+
+<BaseLayout
+  title="Chi siamo: partner tecnologico AI-first per PMI"
+  description="Orqestra è un partner tecnologico AI-first per piccole e medie imprese: siti web, SEO e automazioni progettati con un metodo chiaro. Perugia, Bastia Umbra, Umbria e tutta Italia."
+  schema={[breadcrumbLd(crumbs, Astro.site!)]}
+  moments={['word-highlight']}
+>
+  <PageHero
+    crumbs={crumbs}
+    title="Un partner tecnologico per le piccole e medie imprese."
+    lead="Orqestra nasce per portare alle PMI strumenti digitali ben fatti e l’intelligenza artificiale usata con criterio: siti che portano richieste, visibilità che si costruisce nel tempo, automazioni che restituiscono ore di lavoro."
+  >
+    <a class="btn btn--primary" href={cta.primary.href} data-track="cta_service">
+      {cta.primary.label}
+      <Icon name="arrow-right" class="icon-arrow" />
+    </a>
+    <div slot="visual" class="about-mark" aria-hidden="true">
+      <Logo variant="mark" decorative class="about-mark__svg" />
+    </div>
+  </PageHero>
+
+  <section class="section about-name" aria-labelledby="nome-title" data-moment="word-highlight">
+    <div class="wrap about-name__wrap">
+      <h2 id="nome-title" class="about-name__title">
+        Perché “Orqestra”
+      </h2>
+      <p class="mo-wh__text about-name__text">
+        {before}
+        <strong>{vision.strong}</strong>
+        {after}
+      </p>
+      <div class="about-name__cols">
+        <p>{vision.body}</p>
+        <p>
+          Siamo una realtà nuova e preferiamo dirtelo subito: non abbiamo una lunga lista di clienti da
+          mostrarti. Abbiamo un metodo scritto, impegni chiari e progetti dimostrativi presentati per quello
+          che sono. Il resto lo costruiamo insieme, un progetto alla volta.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-ai" aria-labelledby="ai-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="ai-title">Che cosa significa “AI-first” per noi.</h2>
+        <div class="section-head__aside">
+          <p class="muted">
+            L’intelligenza artificiale è parte del nostro modo di lavorare. Ecco come la usiamo, e come non la
+            usiamo.
+          </p>
+        </div>
+      </div>
+      <ul class="about-ai__grid" role="list">
+        {ai.map((item) => (
+          <li class="card about-ai__item">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Principles />
+
+  <section class="section ground-inverse about-where" aria-labelledby="dove-title">
+    <div class="wrap about-where__grid">
+      <div class="about-where__text">
+        <h2 id="dove-title">Dove lavoriamo.</h2>
+        <p class="lead">
+          Seguiamo con particolare attenzione le imprese di Perugia, Bastia Umbra e dell’Umbria, e lavoriamo
+          con imprese di tutta Italia: confronti, revisioni e consegne si possono fare anche a distanza.
+        </p>
+      </div>
+      <div class="about-where__labs">
+        <p class="about-where__labs-head">
+          <span>{labs.name}</span>
+          <span class="tag">{labs.status}</span>
+        </p>
+        <p>{labs.text}</p>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta />
+</BaseLayout>
+
+<style>
+  .about-mark {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    max-width: 440px;
+    margin-left: auto;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--p-surface) 80%, transparent),
+      transparent
+    );
+  }
+  .about-mark :global(.about-mark__svg) {
+    width: 58%;
+    color: var(--ink);
+  }
+
+  .about-name__wrap {
+    display: grid;
+    gap: clamp(28px, 4vw, 48px);
+  }
+  .about-name__title {
+    color: var(--muted);
+    font-size: var(--fs-lead);
+    letter-spacing: -0.01em;
+  }
+  .about-name__text {
+    max-width: 22ch;
+    font-size: clamp(2rem, 1.1rem + 3vw, 3.625rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .about-name__text strong {
+    font-weight: inherit;
+  }
+  .about-name__cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap) calc(var(--gap) * 2);
+    padding-top: clamp(24px, 3vw, 40px);
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+
+  .about-ai__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+    margin: 0;
+  }
+  .about-ai__item {
+    gap: var(--space-4);
+    padding: clamp(22px, 2.4vw, 32px);
+  }
+  .about-ai__item h3 {
+    font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
+  }
+  .about-ai__item p {
+    color: var(--muted);
+    font-size: var(--fs-small);
+    line-height: 1.6;
+  }
+
+  .about-where__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: end;
+  }
+  .about-where__text {
+    grid-column: 1 / span 6;
+    display: grid;
+    gap: var(--space-5);
+  }
+  .about-where__labs {
+    grid-column: 8 / span 5;
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--r-lg);
+    color: var(--muted);
+  }
+  .about-where__labs-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  @media (max-width: 1023px) {
+    .about-ai__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .about-where__text,
+    .about-where__labs {
+      grid-column: 1 / -1;
+    }
+    .about-mark {
+      max-width: 280px;
+      margin-inline: auto;
+    }
+  }
+  @media (max-width: 679px) {
+    .about-ai__grid,
+    .about-name__cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

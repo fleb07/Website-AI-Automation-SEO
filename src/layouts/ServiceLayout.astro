@@ -1,0 +1,420 @@
+---
+/**
+ * Service page (Siti web, SEO, Automazioni e AI). One template, three data
+ * records in src/data/services.ts. Sections: hero with the service's own
+ * visual, statement (word-highlight) with "fa per te se", offers, what is
+ * included, notes on the light band, the other services, FAQ, close.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import Faq from '@/components/Faq.astro';
+import FinalCta from '@/components/FinalCta.astro';
+import PricingTable from '@/components/PricingTable.astro';
+import WebVisual from '@/components/visuals/WebVisual.astro';
+import SeoVisual from '@/components/visuals/SeoVisual.astro';
+import AutomationVisual from '@/components/visuals/AutomationVisual.astro';
+import { services, type Service } from '@/data/services';
+import { faqsFor } from '@/data/faq';
+import { cta } from '@/data/navigation';
+import { breadcrumbLd, faqLd, serviceLd, type Crumb } from '@/lib/seo';
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+const crumbs: Crumb[] = [
+  { name: 'Home', path: '/' },
+  { name: 'Servizi', path: '/servizi' },
+  { name: service.name, path: service.href },
+];
+const faqs = faqsFor(service.id);
+const others = services.filter((s) => s.id !== service.id);
+const [before, after] = service.pillar.split(service.pillarStrong);
+const offersTitle: Record<Service['id'], string> = {
+  web: 'Che cosa realizziamo.',
+  seo: 'Due livelli di lavoro.',
+  automation: 'Dove le automazioni aiutano di più.',
+};
+const featuresTitle: Record<Service['id'], string> = {
+  web: 'Che cosa trovi in ogni sito.',
+  seo: 'Le attività che svolgiamo.',
+  automation: 'Che cosa possiamo automatizzare.',
+};
+---
+
+<BaseLayout
+  title={service.seo.title}
+  description={service.seo.description}
+  schema={[
+    serviceLd(service, Astro.site!),
+    breadcrumbLd(crumbs, Astro.site!),
+    ...(faqs.length ? [faqLd(faqs)] : []),
+  ]}
+  moments={['word-highlight']}
+>
+  <PageHero crumbs={crumbs} title={service.h1} lead={service.lead}>
+    <a
+      class="btn btn--primary"
+      href={`${cta.primary.href}?servizio=${service.slug}`}
+      data-track="cta_service"
+    >
+      {cta.primary.label}
+      <Icon name="arrow-right" class="icon-arrow" />
+    </a>
+    <a class="text-link link-draw svc-hero__link" href="#cosa-include">
+      Che cosa include
+    </a>
+    <div slot="visual" class="svc-visual">
+      {service.id === 'web' && <WebVisual />}
+      {service.id === 'seo' && <SeoVisual />}
+      {service.id === 'automation' && <AutomationVisual />}
+    </div>
+  </PageHero>
+
+  <section class="section svc-statement" aria-labelledby="per-chi-title" data-moment="word-highlight">
+    <div class="wrap svc-statement__wrap">
+      <p class="svc-statement__brand">
+        <span class="mono">{service.index}</span>
+        {service.brand}
+      </p>
+      <p class="mo-wh__text svc-statement__text">
+        {before}
+        <strong>{service.pillarStrong}</strong>
+        {after}
+      </p>
+      <div class="svc-for">
+        <h2 id="per-chi-title" class="svc-for__title">
+          Fa per te se
+        </h2>
+        <ul class="svc-for__list" role="list">
+          {service.forWhom.map((f) => (
+            <li>
+              <Icon name="check" size={18} />
+              <span>{f}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="cosa-include" class="section svc-what" aria-labelledby="offerte-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="offerte-title">{offersTitle[service.id]}</h2>
+      </div>
+      <ul class:list={['svc-offers__grid', `svc-offers__grid--${service.offers.length}`]} role="list">
+        {service.offers.map((o) => (
+          <li class="card svc-offer">
+            <h3>{o.title}</h3>
+            <p>{o.text}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="svc-features__title">{featuresTitle[service.id]}</h3>
+      <ul class="svc-features__grid" role="list">
+        {service.features.map((f) => (
+          <li class="svc-feature">
+            <h4>{f.title}</h4>
+            <p>{f.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section ground-inverse svc-notes" aria-labelledby="sapere-title">
+    <div class="wrap svc-notes__grid">
+      <div class="svc-notes__head">
+        <h2 id="sapere-title">Da sapere prima di iniziare.</h2>
+        <p class="muted">Ti diciamo subito come stanno le cose, così decidi con tutte le informazioni.</p>
+      </div>
+      <ul class="svc-notes__list" role="list">
+        {service.notes.map((n) => (
+          <li class="svc-note">
+            <h3>{n.title}</h3>
+            <p>{n.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section svc-others" aria-labelledby="altri-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="altri-title">Funziona meglio insieme.</h2>
+        <div class="section-head__aside">
+          <p class="muted">
+            Puoi partire da un solo servizio. Quando ha senso, gli altri si collegano a ciò che hai già,
+            seguendo lo stesso metodo.
+          </p>
+          <a class="text-link link-draw" href="/#metodo">
+            Scopri il nostro metodo
+          </a>
+        </div>
+      </div>
+      <ul class="svc-others__grid" role="list">
+        {others.map((o) => (
+          <li>
+            <a class="card card--link svc-other" href={o.href}>
+              <span class="mono svc-other__index">{o.index}</span>
+              <span class="svc-other__name">{o.name}</span>
+              <span class="svc-other__text">{o.pillar}</span>
+              <span class="svc-other__more">
+                Scopri {o.name.toLowerCase()} <Icon name="arrow-right" size={16} />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {service.id === 'web' && <PricingTable />}
+
+  {faqs.length > 0 && <Faq items={faqs} id={`faq-${service.slug}`} />}
+
+  <FinalCta />
+</BaseLayout>
+
+<style>
+  .svc-hero__link {
+    font-weight: 500;
+  }
+  .svc-visual {
+    display: grid;
+    place-items: center;
+    min-height: clamp(280px, 34vw, 440px);
+    padding: clamp(20px, 3vw, 40px);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background:
+      radial-gradient(
+        120% 90% at 50% 0%,
+        color-mix(in oklab, var(--p-surface) 70%, transparent),
+        transparent 70%
+      ),
+      var(--p-bg-2);
+  }
+
+  /* Statement + who it is for */
+  .svc-statement__wrap {
+    display: grid;
+    gap: clamp(28px, 4vw, 56px);
+  }
+  .svc-statement__brand {
+    display: inline-flex;
+    gap: 12px;
+    align-items: baseline;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .svc-statement__brand .mono {
+    color: var(--faint);
+  }
+  .svc-statement__text {
+    max-width: 24ch;
+    font-size: clamp(2rem, 1.1rem + 3vw, 3.625rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .svc-statement__text strong {
+    font-weight: inherit;
+  }
+  .svc-for {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    padding-top: clamp(24px, 3vw, 40px);
+    border-top: 1px solid var(--line);
+  }
+  .svc-for__title {
+    grid-column: 1 / span 3;
+    font-size: var(--fs-h3);
+  }
+  .svc-for__list {
+    grid-column: 4 / span 9;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4) var(--gap);
+    margin: 0;
+  }
+  .svc-for__list li {
+    display: flex;
+    gap: 12px;
+    color: var(--muted);
+  }
+  .svc-for__list :global(svg) {
+    flex: none;
+    margin-top: 4px;
+    color: var(--accent);
+  }
+
+  /* Offers */
+  .svc-offers__grid {
+    display: grid;
+    gap: var(--gap);
+    margin: 0;
+  }
+  .svc-offers__grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .svc-offers__grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svc-offer {
+    gap: var(--space-3);
+    padding: clamp(22px, 2.4vw, 32px);
+  }
+  .svc-offer h3 {
+    font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
+    letter-spacing: -0.03em;
+  }
+  .svc-offer p {
+    color: var(--muted);
+    max-width: 34rem;
+  }
+
+  /* What is included */
+  .svc-what .section-head {
+    max-width: none;
+    margin-bottom: clamp(28px, 3vw, 40px);
+  }
+  .svc-features__title {
+    margin: clamp(32px, 3.2vw, 44px) 0 var(--space-2);
+    color: var(--muted);
+    font-size: var(--fs-lead);
+    letter-spacing: -0.01em;
+  }
+  .svc-features__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 var(--gap);
+    margin: 0;
+  }
+  .svc-feature {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    padding-block: clamp(14px, 1.4vw, 20px) clamp(16px, 1.8vw, 24px);
+    border-top: 1px solid var(--line);
+  }
+  .svc-feature h4 {
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+  .svc-feature p {
+    color: var(--muted);
+    font-size: var(--fs-small);
+    line-height: 1.6;
+  }
+
+  /* Notes on the light band */
+  .svc-notes__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: start;
+  }
+  .svc-notes__head {
+    grid-column: 1 / span 5;
+    display: grid;
+    gap: var(--space-5);
+  }
+  .svc-notes__list {
+    grid-column: 7 / span 6;
+    display: grid;
+    gap: var(--gap);
+    margin: 0;
+  }
+  .svc-note {
+    display: grid;
+    gap: var(--space-3);
+    padding: clamp(22px, 2.4vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-1);
+  }
+  .svc-note h3 {
+    font-size: var(--fs-h3);
+  }
+  .svc-note p {
+    color: var(--muted);
+  }
+
+  /* Other services */
+  .svc-others__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+    margin: 0;
+  }
+  .svc-other {
+    height: 100%;
+    gap: var(--space-3);
+    padding: clamp(24px, 2.8vw, 40px);
+  }
+  .svc-other__index {
+    color: var(--faint);
+  }
+  .svc-other__name {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .svc-other__text {
+    color: var(--muted);
+    max-width: 32rem;
+  }
+  .svc-other__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: var(--space-4);
+    font-weight: 500;
+  }
+  .svc-other__more :global(svg) {
+    color: var(--accent);
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .svc-other:hover .svc-other__more :global(svg) {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 1023px) {
+    .svc-for__title,
+    .svc-for__list,
+    .svc-notes__head,
+    .svc-notes__list {
+      grid-column: 1 / -1;
+    }
+    .svc-features__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .svc-offers__grid--3 {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 767px) {
+    .svc-for__list,
+    .svc-offers__grid--2,
+    .svc-others__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 559px) {
+    .svc-features__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

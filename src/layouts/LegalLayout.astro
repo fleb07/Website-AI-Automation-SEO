@@ -1,0 +1,106 @@
+---
+/**
+ * Legal pages. While the company data in src/config/site.ts is missing, the
+ * page shows a visible draft notice and every missing value as a marked
+ * placeholder (data-todo). `npm run check:launch` fails while any remain.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { site, has } from '@/config/site';
+import { breadcrumbLd, type Crumb } from '@/lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  lead: string;
+}
+
+const { title, description, path, lead } = Astro.props;
+const crumbs: Crumb[] = [
+  { name: 'Home', path: '/' },
+  { name: title, path },
+];
+const draft = !has.legalIdentity() || !site.contacts.email;
+const updated = new Date(`${site.legalUpdated}T12:00:00Z`).toLocaleDateString('it-IT', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<BaseLayout title={title} description={description} schema={[breadcrumbLd(crumbs, Astro.site!)]}>
+  <PageHero crumbs={crumbs} title={title} lead={lead} compact />
+  <section class="legal" aria-label={title}>
+    <div class="wrap legal__grid">
+      <aside class="legal__meta">
+        <p>
+          Ultimo aggiornamento: <time datetime={site.legalUpdated}>{updated}</time>
+        </p>
+        {draft && (
+          <p class="legal__draft" data-todo="legal-draft">
+            Bozza: va completata con i dati del titolare e verificata da un consulente prima della
+            pubblicazione del sito.
+          </p>
+        )}
+      </aside>
+      <article class="prose legal__body">
+        <slot />
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal {
+    padding-bottom: clamp(72px, 8vw, 120px);
+  }
+  .legal__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: start;
+  }
+  .legal__meta {
+    grid-column: 1 / span 3;
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+    display: grid;
+    gap: var(--space-4);
+    color: var(--faint);
+    font-size: var(--fs-small);
+  }
+  .legal__draft {
+    padding: var(--space-4);
+    border: 1px dashed color-mix(in oklab, var(--accent) 60%, var(--line));
+    border-radius: var(--r-md);
+    color: var(--accent-2);
+  }
+  .legal__body {
+    grid-column: 5 / span 8;
+    color: var(--muted);
+  }
+  .legal__body :global(h2) {
+    color: var(--ink);
+  }
+  .legal__body :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .legal__body :global(strong) {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .legal__body :global([data-todo]) {
+    padding: 0 4px;
+    border-radius: 4px;
+    background: color-mix(in oklab, var(--accent) 18%, transparent);
+    color: var(--accent-2);
+  }
+  @media (max-width: 1023px) {
+    .legal__meta,
+    .legal__body {
+      grid-column: 1 / -1;
+      position: static;
+    }
+  }
+</style>

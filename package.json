@@ -17,7 +17,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "node --test tests/unit/",
+    "test": "node --test \"tests/unit/**/*.test.ts\"",
     "test:e2e": "playwright test --trace off",
     "test:all": "npm run test && npm run test:e2e",
     "check:launch": "node scripts/launch-check.mjs",
