@@ -1,0 +1,288 @@
+---
+/**
+ * "Componi il tuo progetto": the visitor picks goals and team size, the panel
+ * shows which services fit and links to /contatti with the main one preselected.
+ * Pattern from the reference configurators (.craft/FINDINGS.md). No prices, no
+ * promised timings. Without JavaScript the choices stay visible and the link
+ * goes to /contatti without a preset.
+ */
+import Icon from '@/components/Icon.astro';
+import { services } from '@/data/services';
+
+const goals = [
+  { id: 'sito-nuovo', label: 'Un sito nuovo', service: 'web' },
+  { id: 'sito-rifare', label: 'Rifare il sito che ho', service: 'web' },
+  { id: 'google', label: 'Farmi trovare su Google', service: 'seo' },
+  { id: 'zona', label: 'Clienti dalla mia zona', service: 'seo' },
+  { id: 'richieste', label: 'Richieste ordinate in automatico', service: 'automation' },
+  { id: 'assistente', label: 'Un assistente che risponde ai clienti', service: 'automation' },
+  { id: 'strumenti', label: 'Collegare email, gestionale e moduli', service: 'automation' },
+] as const;
+
+const sizes = ['Solo io', 'Da 2 a 10 persone', 'Più di 10 persone'];
+---
+
+<section class="section config" id="componi" aria-labelledby="componi-title" data-word="Progetto">
+  <div class="wrap config__wrap">
+    <div class="config__form">
+      <div class="section-head">
+        <h2 id="componi-title">Componi il tuo progetto.</h2>
+        <p class="lead">
+          Scegli che cosa vuoi ottenere: ti diciamo da quali servizi partire e arrivi al primo confronto con
+          le idee già in ordine.
+        </p>
+      </div>
+
+      <fieldset class="config__group" data-reveal>
+        <legend>Che cosa vuoi ottenere?</legend>
+        <div class="config__chips">
+          {goals.map((g) => (
+            <label class="chip">
+              <input type="checkbox" name="obiettivo" value={g.id} data-service={g.service} />
+              <span>{g.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset class="config__group" data-reveal>
+        <legend>Quante persone lavorano nella tua impresa?</legend>
+        <div class="config__chips">
+          {sizes.map((s, i) => (
+            <label class="chip">
+              <input type="radio" name="dimensione" value={s} checked={i === 1} />
+              <span>{s}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+
+    <aside class="glass config__panel" aria-labelledby="componi-riepilogo" data-reveal>
+      <h3 id="componi-riepilogo" class="config__panel-title">
+        Il tuo progetto
+      </h3>
+      <p class="config__empty muted" data-config-empty>
+        Scegli almeno un obiettivo a sinistra.
+      </p>
+      <ul class="config__services" role="list" aria-live="polite">
+        {services.map((s) => (
+          <li class="config__service" data-config-service={s.id} hidden>
+            <span class="config__service-name">{s.name}</span>
+            <span class="config__service-count" data-config-count />
+          </li>
+        ))}
+      </ul>
+      <dl class="config__facts">
+        <div>
+          <dt>Impresa</dt>
+          <dd data-config-size>{sizes[1]}</dd>
+        </div>
+        <div>
+          <dt>Primo confronto</dt>
+          <dd>Gratuito, senza impegno</dd>
+        </div>
+      </dl>
+      <a
+        class="btn btn--primary btn--lg config__cta"
+        href="/contatti"
+        data-config-cta
+        data-track="cta_configurator"
+      >
+        Parliamone
+        <Icon name="arrow-right" class="icon-arrow" />
+      </a>
+    </aside>
+  </div>
+</section>
+
+<script>
+  const SLUGS: Record<string, string> = { web: 'siti-web', seo: 'seo', automation: 'automazioni-ai' };
+  document.querySelectorAll<HTMLElement>('.config').forEach((root) => {
+    const update = () => {
+      const picked = [...root.querySelectorAll<HTMLInputElement>('input[name="obiettivo"]:checked')];
+      const counts = new Map<string, number>();
+      picked.forEach((i) => counts.set(i.dataset.service!, (counts.get(i.dataset.service!) ?? 0) + 1));
+      root.querySelectorAll<HTMLElement>('[data-config-service]').forEach((li) => {
+        const n = counts.get(li.dataset.configService!) ?? 0;
+        li.hidden = n === 0;
+        li.querySelector('[data-config-count]')!.textContent = n === 1 ? '1 obiettivo' : `${n} obiettivi`;
+      });
+      root.querySelector<HTMLElement>('[data-config-empty]')!.hidden = picked.length > 0;
+      const size = root.querySelector<HTMLInputElement>('input[name="dimensione"]:checked');
+      if (size) root.querySelector('[data-config-size]')!.textContent = size.value;
+      const main = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+      const cta = root.querySelector<HTMLAnchorElement>('[data-config-cta]')!;
+      cta.href = main ? `/contatti?servizio=${SLUGS[main]}` : '/contatti';
+    };
+    root.addEventListener('change', update);
+    update();
+  });
+</script>
+
+<style>
+  .config__wrap {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: start;
+  }
+  .config__form {
+    grid-column: 1 / span 7;
+    display: grid;
+    gap: clamp(24px, 3.4vh, 40px);
+  }
+  .config .section-head {
+    margin-bottom: 0;
+  }
+  .config__group {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+  .config__group legend {
+    padding: 0;
+    margin-bottom: var(--space-4);
+    font-weight: 500;
+  }
+  .config__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .chip {
+    position: relative;
+    display: inline-flex;
+  }
+  .chip input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-line);
+    background: color-mix(in oklab, var(--ink) 3%, transparent);
+    color: var(--muted);
+    transition:
+      background-color var(--dur-2) var(--ease-out),
+      border-color var(--dur-2) var(--ease-out),
+      color var(--dur-2) var(--ease-out),
+      translate var(--dur-2) var(--ease-out);
+  }
+  .chip span::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    transition:
+      background-color var(--dur-2) var(--ease-out),
+      box-shadow var(--dur-2) var(--ease-out);
+  }
+  .chip:hover span {
+    translate: 0 -2px;
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+  .chip input:checked + span {
+    color: var(--ink);
+    border-color: color-mix(in oklab, var(--accent) 70%, transparent);
+    background: color-mix(in oklab, var(--accent) 16%, transparent);
+  }
+  .chip input:checked + span::before {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .chip input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .config__panel {
+    grid-column: 9 / span 4;
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    display: grid;
+    gap: var(--space-5);
+    padding: clamp(24px, 2.4vw, 36px);
+  }
+  .config__panel-title {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .config__services {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+  }
+  .config__service {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: 12px 16px;
+    border-radius: var(--r-md);
+    background: color-mix(in oklab, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
+    animation: config-in 500ms var(--ease-expo);
+  }
+  .config__service[hidden] {
+    display: none;
+  }
+  .config__service-name {
+    font-weight: 500;
+  }
+  .config__service-count {
+    color: var(--accent-2);
+    font-size: var(--fs-xs);
+  }
+  @keyframes config-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .config__facts {
+    display: grid;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--glass-line);
+    font-size: var(--fs-small);
+  }
+  .config__facts div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .config__facts dt {
+    color: var(--muted);
+  }
+  .config__facts dd {
+    text-align: right;
+  }
+  .config__cta {
+    width: 100%;
+  }
+  @media (max-width: 1023px) {
+    .config__form,
+    .config__panel {
+      grid-column: 1 / -1;
+    }
+    .config__panel {
+      position: static;
+    }
+  }
+</style>

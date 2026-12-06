@@ -30,7 +30,7 @@ const lanes = Array.from({ length: 15 }, (_, i) => {
     <div class="hero__head">
       <h1 id="hero-title" class="hero__title enter enter-1">
         <span>Orchestriamo la tecnologia.</span>
-        <span>Trasformiamo il tuo business.</span>
+        <span class="hero__title-2">Trasformiamo il tuo business.</span>
       </h1>
       <p class="hero__lead enter enter-2">
         Siti web professionali, strategie SEO e automazioni intelligenti per aiutare la tua impresa a
@@ -83,6 +83,35 @@ const lanes = Array.from({ length: 15 }, (_, i) => {
         <circle cx={cx} cy={cy} r="7" fill="#9692FF"></circle>
       </svg>
       <canvas class="hero__canvas" data-stage-canvas aria-hidden="true"></canvas>
+      <!-- Live readout (Kestrelwind pattern): an example flow, lit step by step -->
+      <div class="hero__readout glass" aria-hidden="true">
+        <div class="hero__readout-head">
+          <span class="hero__readout-live">
+            <span class="hero__readout-dot"></span>Flusso di esempio
+          </span>
+          <span class="hero__readout-clock" data-clock>
+            Perugia
+          </span>
+        </div>
+        <ol class="hero__readout-steps">
+          <li>
+            <span>Nuova richiesta dal sito</span>
+            <span>00:00</span>
+          </li>
+          <li>
+            <span>Letta e classificata</span>
+            <span>00:04</span>
+          </li>
+          <li>
+            <span>Inserita nel gestionale</span>
+            <span>00:06</span>
+          </li>
+          <li>
+            <span>Risposta al cliente</span>
+            <span>00:41</span>
+          </li>
+        </ol>
+      </div>
       <button class="hero__pause" type="button" data-stage-toggle hidden aria-pressed="false">
         <span class="hero__pause-icon hero__pause-icon--pause">
           <Icon name="pause" size={16} />
@@ -120,15 +149,133 @@ const lanes = Array.from({ length: 15 }, (_, i) => {
   }
   .hero__title {
     grid-column: 1 / -1;
-    font-size: clamp(2.5rem, 0.9rem + 4.9vw, 5.125rem);
-    line-height: 1.02;
-    letter-spacing: -0.048em;
+    font-size: clamp(3.25rem, 0.9rem + 6.4vw, 7.25rem);
+    font-weight: 500;
+    line-height: 0.94;
+    letter-spacing: -0.02em;
   }
   .hero__title span {
     display: block;
   }
-  .hero__title span + span {
+  .hero__title-2 {
+    padding-bottom: 0.06em;
+    background: linear-gradient(
+      100deg,
+      var(--muted) 0%,
+      var(--accent-2) 38%,
+      var(--accent) 52%,
+      var(--muted) 78%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
     color: var(--muted);
+    -webkit-text-fill-color: transparent;
+    animation: hero-sheen 9s var(--ease-in-out) infinite alternate;
+  }
+  @keyframes hero-sheen {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0% 0;
+    }
+  }
+  .hero__readout {
+    position: absolute;
+    right: clamp(56px, 6vw, 96px);
+    top: 50%;
+    translate: 0 -50%;
+    z-index: 2;
+    width: min(340px, 42%);
+    padding: 18px 20px;
+    font-size: var(--fs-xs);
+  }
+  .hero__readout-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--glass-line);
+    color: var(--muted);
+  }
+  .hero__readout-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero__readout-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--p-success);
+    box-shadow: 0 0 10px var(--p-success);
+    animation: readout-pulse 2s ease-in-out infinite;
+  }
+  .hero__readout-clock {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .hero__readout-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 2px;
+  }
+  .hero__readout-steps li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    color: var(--faint);
+    animation: readout-step 8s var(--ease-out) infinite;
+  }
+  .hero__readout-steps li span:last-child {
+    font-family: var(--font-mono);
+  }
+  .hero__readout-steps li:nth-child(2) {
+    animation-delay: 1s;
+  }
+  .hero__readout-steps li:nth-child(3) {
+    animation-delay: 2s;
+  }
+  .hero__readout-steps li:nth-child(4) {
+    animation-delay: 3s;
+  }
+  @keyframes readout-step {
+    0%,
+    4% {
+      color: var(--faint);
+    }
+    10%,
+    80% {
+      color: var(--ink);
+    }
+    92%,
+    100% {
+      color: var(--faint);
+    }
+  }
+  @keyframes readout-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @media (max-width: 767px) {
+    .hero__readout {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__readout-steps li {
+      animation: none;
+      color: var(--ink);
+    }
+    .hero__title-2 {
+      animation: none;
+    }
   }
   .hero__lead {
     grid-column: 1 / span 5;
@@ -228,7 +375,8 @@ const lanes = Array.from({ length: 15 }, (_, i) => {
     @keyframes enter {
       from {
         opacity: 0.01;
-        transform: translateY(14px);
+        transform: translateY(28px);
+        filter: blur(10px);
       }
     }
   }
@@ -279,6 +427,20 @@ const lanes = Array.from({ length: 15 }, (_, i) => {
   const toggle = stage?.querySelector<HTMLButtonElement>('[data-stage-toggle]');
   const label = stage?.querySelector<HTMLElement>('[data-stage-label]');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Local time in Perugia on the readout
+  const clock = document.querySelector<HTMLElement>('[data-clock]');
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat('it-IT', {
+      timeZone: 'Europe/Rome',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
+    const tick = () => (clock.textContent = `Perugia ${fmt.format(new Date())}`);
+    tick();
+    setInterval(tick, 1000);
+  }
 
   if (stage && canvas && toggle && label && !reduced.matches) {
     let handle: StageHandle | null = null;

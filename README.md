@@ -47,6 +47,9 @@ dice onestamente che l’invio non è attivo e non mostra mai un falso successo.
 - **Dati aziendali, contatti, social, interruttori** (prezzi, WhatsApp, analytics): `src/config/site.ts`.
   Un campo vuoto viene nascosto ovunque: non inventare valori.
 - **Testi**: `src/data/` (servizi, FAQ, contenuti della home, navigazione, progetti).
+- **Contenuti fittizi di anteprima** (testimonianze, clienti, numeri, casi studio, team):
+  `src/data/demo.ts`, accesi da `features.demoContent`. Vanno sostituiti prima del lancio.
+- **Animazioni e sfondo**: `src/styles/premium.css` e `src/scripts/motion.ts`.
 - **Pagine future** (guide, pagine di nicchia, campagne, pagine locali): `src/content/`, tutte in bozza.
 - **Stile**: token in `src/styles/global.css`, regole in [docs/BRAND.md](docs/BRAND.md).
 - **Variabili d’ambiente**: copia `.env.example` in `.env` (mai su git).

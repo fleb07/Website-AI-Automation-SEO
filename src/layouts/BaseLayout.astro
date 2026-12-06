@@ -1,6 +1,8 @@
 ---
 import '@/styles/global.css';
+import '@/styles/premium.css';
 import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import serifLatin from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import WhatsAppButton from '@/components/WhatsAppButton.astro';
@@ -58,6 +60,15 @@ const ld = graph(organizationLd(Astro.site!), websiteLd(Astro.site!), ...schema)
     <script is:inline>
       document.documentElement.classList.add('m-enter');
       setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+      // Reveals hide content only when motion is welcome; if the motion script
+      // never starts, everything is shown again after 3 s.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('js-motion');
+        setTimeout(() => {
+          if (!document.documentElement.classList.contains('motion-ready'))
+            document.documentElement.classList.remove('js-motion');
+        }, 3000);
+      }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
@@ -72,6 +83,7 @@ const ld = graph(organizationLd(Astro.site!), websiteLd(Astro.site!), ...schema)
     <meta name="format-detection" content="telephone=no" />
 
     <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
@@ -107,6 +119,18 @@ const ld = graph(organizationLd(Astro.site!), websiteLd(Astro.site!), ...schema)
     <slot name="head" />
   </head>
   <body class={bodyClass}>
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient__field">
+        <div class="ambient__orb ambient__orb--a"></div>
+        <div class="ambient__orb ambient__orb--b"></div>
+        <div class="ambient__orb ambient__orb--c"></div>
+      </div>
+      <div class="ambient__grid"></div>
+    </div>
+    <div class="fx-layer fx-layer--grain" aria-hidden="true">
+      <div class="grain"></div>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
     <a class="skip-link" href="#contenuto">
       Vai al contenuto
     </a>
@@ -120,6 +144,7 @@ const ld = graph(organizationLd(Astro.site!), websiteLd(Astro.site!), ...schema)
     {moments.length > 0 && <script type="module" src="/assets/moments/moments.js" is:inline />}
     <script>
       import '@/scripts/site';
+      import '@/scripts/motion';
     </script>
   </body>
 </html>

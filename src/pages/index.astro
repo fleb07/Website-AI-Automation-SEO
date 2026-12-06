@@ -14,6 +14,9 @@ import Portfolio from '@/components/home/Portfolio.astro';
 import Principles from '@/components/home/Principles.astro';
 import Vision from '@/components/home/Vision.astro';
 import Faq from '@/components/Faq.astro';
+import Proof from '@/components/demo/Proof.astro';
+import CaseStudies from '@/components/demo/CaseStudies.astro';
+import Configurator from '@/components/Configurator.astro';
 import FinalCta from '@/components/FinalCta.astro';
 import { faqs } from '@/data/faq';
 import { faqLd } from '@/lib/seo';
@@ -28,12 +31,15 @@ import { faqLd } from '@/lib/seo';
   <Hero />
   <Problems />
   <Pillars />
+  <Proof />
   <System />
   <Method />
   <Examples />
+  <CaseStudies />
   <Portfolio />
   <Principles />
   <Vision />
+  <Configurator />
   <Faq items={faqs} layout="columns" />
   <FinalCta />
 </BaseLayout>

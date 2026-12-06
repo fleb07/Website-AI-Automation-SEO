@@ -1,6 +1,6 @@
 # Report dei test e delle prestazioni
 
-Ultima esecuzione: 5 dicembre 2026, build di produzione servita da `server.mjs` in locale
+Ultima esecuzione: 6 dicembre 2026 (dopo il redesign premium), build di produzione servita da `server.mjs` in locale
 (Chromium headless). Per rieseguire tutto vedi i comandi in fondo.
 
 ## Riepilogo
@@ -10,7 +10,7 @@ Ultima esecuzione: 5 dicembre 2026, build di produzione servita da `server.mjs` 
 | Test unitari (`npm test`)        | 20 superati, 0 falliti                                                           |
 | Test end-to-end (Playwright)     | 101 superati, 0 falliti, 27 saltati per scelta (sotto)                           |
 | Accessibilità (axe, WCAG 2.2 AA) | 0 violazioni su 12 pagine, desktop e telefono, più lo stato di errore del modulo |
-| Lighthouse (20 misure)           | Performance 98–100, Accessibilità 100, Best practice 100, SEO 100                |
+| Lighthouse (20 misure)           | Performance 95–100, Accessibilità 100, Best practice 100, SEO 100                |
 | Tipi (`astro check`)             | 0 errori, 0 avvisi                                                               |
 | ESLint, Prettier                 | Puliti                                                                           |
 | `npm audit --omit=dev`           | 0 vulnerabilità                                                                  |
@@ -36,16 +36,23 @@ Dettaglio per pagina in `reports/lighthouse/REPORT.md` (i report HTML si rigener
 
 | Dispositivo | Performance | LCP         | CLS | TBT      |
 | ----------- | ----------- | ----------- | --- | -------- |
-| Telefono    | 98–100      | 0,75–1,09 s | 0   | 0–176 ms |
-| Desktop     | 100         | 0,20–0,28 s | 0   | 0–26 ms  |
+| Telefono    | 95–100      | 0,76–1,09 s | 0   | 0–238 ms |
+| Desktop     | 100         | 0,20–0,28 s | 0   | 0–25 ms  |
 
-Il valore più basso è la home su telefono (98): la scena WebGL dell’hero occupa il thread principale
-per qualche decina di millisecondi dopo il caricamento. Avvisi informativi residui: la libreria
+Il valore più basso è la home su telefono (95–98 a seconda della misura): la scena WebGL dell’hero e
+l’avvio delle animazioni occupano il thread principale dopo il caricamento. Le animazioni partono
+quando il browser è libero e lo scorrimento fluido gira solo con mouse o trackpad. Avvisi informativi residui: la libreria
 "moments" non è minificata (è un file di terzi tenuto identico all’originale) e i file in `/assets/`
 hanno una cache di un giorno.
 
 Queste sono misure di laboratorio. I Core Web Vitals reali arriveranno dai visitatori (Search
 Console, CrUX) dopo il lancio.
+
+## Animazioni e accessibilità
+
+La suite axe gira con movimento ridotto. Dopo il redesign è stata ripetuta anche **con le animazioni
+attive** (home, `/servizi/seo`, `/chi-siamo`, `/progetti`, pagina scorsa fino in fondo): 0 violazioni,
+nessun elemento rimasto nascosto.
 
 ## Revisione visiva
 

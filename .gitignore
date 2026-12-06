@@ -28,3 +28,6 @@ npm-debug.log*
 .DS_Store
 reports/e2e-results.json
 .taste-skill/gate/
+
+# Reference-site screenshots (third-party pages, not ours to publish)
+.craft/shots/

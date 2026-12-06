@@ -77,10 +77,10 @@ const hasActions = Astro.slots.has('default');
     grid-column: 1 / span 6;
   }
   .page-hero__title {
-    font-size: clamp(2.375rem, 1.2rem + 3.6vw, 4.25rem);
-    line-height: 1.03;
-    letter-spacing: -0.045em;
-    max-width: 18ch;
+    font-size: clamp(3rem, 1.3rem + 4.6vw, 6rem);
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+    max-width: 16ch;
   }
   .page-hero--compact .page-hero__title {
     max-width: 22ch;
@@ -102,9 +102,64 @@ const hasActions = Astro.slots.has('default');
     grid-column: 8 / span 5;
   }
 
+  /* Orbit: a slow ring of light behind the hero (decorative) */
+  .page-hero {
+    overflow: clip;
+  }
+  .page-hero::before,
+  .page-hero::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -14vw;
+    width: min(64vw, 900px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+  .page-hero::before {
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      color-mix(in oklab, var(--p-accent) 70%, transparent) 40deg,
+      transparent 110deg,
+      color-mix(in oklab, var(--p-orchid) 55%, transparent) 210deg,
+      transparent 280deg
+    );
+    -webkit-mask: radial-gradient(closest-side, transparent 78%, #000 79%, #000 80%, transparent 81%);
+    mask: radial-gradient(closest-side, transparent 78%, #000 79%, #000 80%, transparent 81%);
+    opacity: 0.8;
+    animation: orbit 28s linear infinite;
+  }
+  .page-hero::after {
+    width: min(44vw, 620px);
+    right: calc(-14vw + min(10vw, 140px));
+    border: 1px solid color-mix(in oklab, var(--p-ink) 8%, transparent);
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--p-iris) 22%, transparent),
+      transparent
+    );
+  }
+  .page-hero--compact::before,
+  .page-hero--compact::after {
+    opacity: 0.35;
+  }
+  @keyframes orbit {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .page-hero::before {
+      animation: none;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     :global(html.m-enter) .enter {
-      animation: enter 900ms var(--ease-out) both;
+      animation: enter 1100ms var(--ease-expo) both;
     }
     .enter-2 {
       animation-delay: 90ms;
@@ -119,7 +174,8 @@ const hasActions = Astro.slots.has('default');
     @keyframes enter {
       from {
         opacity: 0.01;
-        transform: translateY(14px);
+        transform: translateY(28px);
+        filter: blur(8px);
       }
     }
   }

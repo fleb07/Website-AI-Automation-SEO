@@ -92,7 +92,7 @@ const isCurrent = (href: string) => {
     </button>
   </div>
 
-  <dialog class="mobile-menu" id="menu-mobile" aria-label="Menu" data-mobile-menu>
+  <dialog class="mobile-menu" id="menu-mobile" aria-label="Menu" data-mobile-menu data-lenis-prevent>
     <div class="mobile-menu__top wrap">
       <a class="site-header__brand" href="/" aria-label="Orqestra, vai alla home">
         <Logo class="site-header__logo" title="Orqestra" />
@@ -140,15 +140,20 @@ const isCurrent = (href: string) => {
     inset: 0 0 auto;
     z-index: 100;
     height: var(--header-h);
-    background: color-mix(in oklab, var(--p-bg) 88%, transparent);
+    background: linear-gradient(to bottom, color-mix(in oklab, var(--p-bg) 70%, transparent), transparent);
     border-bottom: 1px solid transparent;
+    view-transition-name: site-header;
     transition:
-      border-color var(--dur-2) var(--ease-out),
-      background-color var(--dur-2) var(--ease-out);
+      border-color var(--dur-3) var(--ease-out),
+      background-color var(--dur-3) var(--ease-out),
+      backdrop-filter var(--dur-3) var(--ease-out);
   }
+  /* Liquid glass once the page moves (Atelier Veil pattern, .craft/FINDINGS.md) */
   .site-header[data-scrolled] {
-    border-bottom-color: var(--p-line);
-    background: color-mix(in oklab, var(--p-bg) 96%, transparent);
+    border-bottom-color: color-mix(in oklab, var(--p-ink) 9%, transparent);
+    background: color-mix(in oklab, var(--p-bg) 62%, transparent);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
   }
   .site-header__inner {
     height: 100%;

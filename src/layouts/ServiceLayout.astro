@@ -10,6 +10,7 @@ import PageHero from '@/components/PageHero.astro';
 import Icon from '@/components/Icon.astro';
 import Faq from '@/components/Faq.astro';
 import FinalCta from '@/components/FinalCta.astro';
+import Proof from '@/components/demo/Proof.astro';
 import PricingTable from '@/components/PricingTable.astro';
 import WebVisual from '@/components/visuals/WebVisual.astro';
 import SeoVisual from '@/components/visuals/SeoVisual.astro';
@@ -100,7 +101,7 @@ const featuresTitle: Record<Service['id'], string> = {
     </div>
   </section>
 
-  <section id="cosa-include" class="section svc-what" aria-labelledby="offerte-title">
+  <section id="cosa-include" class="section svc-what" data-word="Servizio" aria-labelledby="offerte-title">
     <div class="wrap">
       <div class="section-head">
         <h2 id="offerte-title">{offersTitle[service.id]}</h2>
@@ -175,6 +176,8 @@ const featuresTitle: Record<Service['id'], string> = {
   </section>
 
   {service.id === 'web' && <PricingTable />}
+
+  <Proof title="Che cosa dicono le imprese che l’hanno scelto." service={service.id} />
 
   {faqs.length > 0 && <Faq items={faqs} id={`faq-${service.slug}`} />}
 

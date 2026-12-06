@@ -45,9 +45,9 @@ Palette del fondatore, rifinita per il contrasto. Nei componenti si usano i toke
 
 | Token          | Hex       | Ruolo                                | Contrasto su `--bg` |
 | -------------- | --------- | ------------------------------------ | ------------------- |
-| `--bg`         | `#0B0D12` | Fondo principale                     |                     |
-| `--bg-2`       | `#12151D` | Fondo alternato                      |                     |
-| `--surface`    | `#191D27` | Pannelli, campi                      |                     |
+| `--bg`         | `#07080C` | Fondo principale                     |                     |
+| `--bg-2`       | `#0D0F16` | Fondo alternato                      |                     |
+| `--surface`    | `#141722` | Pannelli, campi                      |                     |
 | `--line`       | `#272C38` | Bordi                                |                     |
 | `--ink`        | `#F5F7FA` | Testo principale                     | 18,1:1              |
 | `--muted`      | `#A0A7B5` | Testo secondario e corpo lungo       | 8,0:1               |
@@ -59,12 +59,18 @@ Palette del fondatore, rifinita per il contrasto. Nei componenti si usano i toke
 Banda chiara (una per pagina al massimo): fondo `#F2F3F7`, testo `#0B0D12` (17,5:1), secondario
 `#4A5161` (7,2:1), accento `#5A52DB` (5,2:1). Errore `#FF8A8A` (8,6:1), successo `#7EE2B8`.
 
+Dal redesign di dicembre 2026 (`src/styles/premium.css`) il fondo è più profondo e ci sono tre luci
+di sfondo: iris `#5B4FE0`, orchidea `#B48CFF`, bagliore `#7C74FF`. Si usano solo nello sfondo animato,
+negli aloni e nei gradienti dei bottoni, mai come colore del testo.
+
 ## Tipografia
 
-- **Geist** (variabile) per tutto il testo, **Geist Mono** per piccoli dati tecnici (indici, etichette
-  dei diagrammi). Serviti dal sito stesso, licenza SIL OFL 1.1.
-- Scala fluida: display `clamp(2.5rem … 4.6rem)`, h2 `clamp(2rem … 3.25rem)`, h3 `clamp(1.25rem …
-1.5rem)`, corpo 17 px, interlinea 1,6. Titoli in peso 500 con spaziatura stretta (−0,035 em).
+- **Cormorant Garamond** (variabile) per h1, h2, citazioni e cifre grandi: il tono "su misura".
+  **Geist** (variabile) per tutto il resto, **Geist Mono** per piccoli dati tecnici. Tutti serviti dal
+  sito stesso, licenza SIL OFL 1.1.
+- Scala fluida: display `clamp(3rem … 6.25rem)` (hero della home fino a 7,25 rem), h2 `clamp(2.5rem …
+4.25rem)`, h3 `clamp(1.25rem … 1.5rem)`, corpo 17 px, interlinea 1,6. Serif in peso 500, spaziatura
+  −0,012 em; h3 in Geist 500.
 - Niente maiuscolo spaziato per le etichette; frasi in maiuscolo/minuscolo normale.
 
 ## Layout
@@ -84,6 +90,18 @@ Banda chiara (una per pagina al massimo): fondo `#F2F3F7`, testo `#0B0D12` (17,5
   scorrimento) e `iris-opens` (un’apertura circolare). Libreria in `public/assets/moments/`.
 - Micro-interazioni: le schede con link salgono di 2 px, le sottolineature si disegnano, i bottoni
   rispondono al passaggio e alla pressione. Tutto rispetta `prefers-reduced-motion`.
+- **Livello premium** (`premium.css`, `src/scripts/motion.ts`), dallo studio dei siti di riferimento
+  in `.craft/FINDINGS.md`:
+  - sfondo animato fisso: tre luci che si muovono lente, griglia sottile, campo che ruota con lo
+    scorrimento; grana fotografica sopra tutto; barra di avanzamento della lettura;
+  - vetro: header sfocato dopo lo scorrimento, schede con luce che segue il puntatore;
+  - titoli che salgono parola per parola, blocchi che entrano in sequenza, cifre che contano;
+  - parola gigante in contorno dietro alcune sezioni, che scorre di lato;
+  - transizioni tra le pagine (View Transitions), scorrimento fluido con il mouse (Lenis), cursore ad
+    anello e bottoni principali "magnetici" sui dispositivi con puntatore;
+  - hero: titolo con riflesso, pannello "flusso di esempio" con ora di Perugia; pagine interne con
+    un’orbita di luce dietro il titolo.
+    Con movimento ridotto tutto è fermo e visibile; senza JavaScript niente resta nascosto.
 
 ## Accessibilità
 
