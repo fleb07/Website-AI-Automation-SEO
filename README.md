@@ -62,6 +62,7 @@ dice onestamente che l’invio non è attivo e non mostra mai un falso successo.
 | [DEPLOYMENT](docs/DEPLOYMENT.md)             | Opzioni di hosting e passi di pubblicazione    |
 | [INTEGRATIONS](docs/INTEGRATIONS.md)         | Email, n8n, CRM, WhatsApp, prenotazioni        |
 | [ANALYTICS](docs/ANALYTICS.md)               | Piano di misurazione (spento)                  |
+| [GUIDA-AVVIO](docs/GUIDA-AVVIO.md)           | Cosa preparare prima di avviare l’attività     |
 | [MISSING-INFO](docs/MISSING-INFO.md)         | Registro delle informazioni mancanti           |
 | [LAUNCH-CHECKLIST](docs/LAUNCH-CHECKLIST.md) | Lista di controllo per il lancio               |
 | [TESTING](docs/TESTING.md)                   | Report dei test e delle prestazioni            |

@@ -53,7 +53,9 @@ Pagine controllate a 375, 390, 768, 1024, 1440 e 1920 px. A 1440×900 ogni sezio
 esattamente una schermata. Il controllo automatico di design (taste-skill gate) ha chiuso con 21 punti
 aperti, quasi tutti scelte deliberate: il titolo dell’hero e i titoli di sezione sono il testo
 richiesto dal fondatore, alcune sezioni non hanno un’immagine perché sono elenchi di testo, e sul
-telefono due sezioni superano l’altezza di due schermate (schede impilate).
+telefono due sezioni superano l’altezza di due schermate (schede impilate). La segnalazione sul focus
+del primo link della sezione Problemi è stata verificata a mano: l’anello di focus è visibile, il
+controllo misurava durante lo scorrimento fluido della pagina.
 
 ## Comandi
 

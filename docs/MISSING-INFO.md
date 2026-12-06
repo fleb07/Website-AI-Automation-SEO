@@ -3,6 +3,7 @@
 Il sito non inventa nulla: ciò che manca è nascosto o segnato come "[… da completare]". Questa tabella
 dice cosa serve, chi lo decide, dove va inserito e cosa succede finché manca.
 `npm run check:launch` verifica in automatico i punti marcati **B** (bloccanti per il lancio).
+Per gli adempimenti dell’attività (partita IVA, contratti, AI Act) vedi `docs/GUIDA-AVVIO.md`.
 
 ## Identità legale e contatti
 
