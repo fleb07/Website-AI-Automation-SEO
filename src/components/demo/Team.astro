@@ -1,0 +1,99 @@
+---
+/**
+ * Team. FICTITIOUS content from src/data/demo.ts (data-demo, blocked by check:launch).
+ * Monograms stand in for portraits until real photographs exist.
+ */
+import { features } from '@/config/site';
+import { team } from '@/data/demo';
+---
+
+{features.demoContent && (
+  <section
+    class="section team"
+    aria-labelledby="team-title"
+    data-word="Persone"
+    data-demo={team.fictitious ? 'team' : undefined}
+  >
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="team-title">Le persone che seguono il tuo progetto.</h2>
+        <p class="lead">Un gruppo piccolo, un solo referente, competenze che si parlano.</p>
+      </div>
+      <ul class="team__list" role="list">
+        {team.items.map((m) => (
+          <li class="card team__card">
+            <span class="team__mono" aria-hidden="true">
+              {m.name
+                .split(' ')
+                .map((w) => w[0])
+                .join('')
+                .slice(0, 2)}
+            </span>
+            <h3 class="team__name">{m.name}</h3>
+            <p class="team__role">{m.role}</p>
+            <p class="muted team__bio">{m.bio}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .team__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+    margin: 0;
+    padding: 0;
+  }
+  .team__card {
+    padding: clamp(24px, 2.4vw, 36px);
+    gap: var(--space-3);
+  }
+  .team__mono {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: var(--space-3);
+    border-radius: var(--r-md);
+    border: 1px solid var(--glass-line);
+    background:
+      radial-gradient(
+        circle at 30% 20%,
+        color-mix(in oklab, var(--accent) 38%, transparent),
+        transparent 60%
+      ),
+      radial-gradient(
+        circle at 80% 90%,
+        color-mix(in oklab, var(--p-orchid) 22%, transparent),
+        transparent 55%
+      ),
+      var(--bg-2);
+    font-family: var(--font-serif);
+    font-size: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+    color: color-mix(in oklab, var(--ink) 85%, transparent);
+  }
+  .team__name {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  .team__role {
+    color: var(--accent-2);
+    font-size: var(--fs-small);
+  }
+  .team__bio {
+    font-size: var(--fs-small);
+  }
+  @media (max-width: 1023px) {
+    .team__list {
+      grid-template-columns: 1fr;
+    }
+    .team__mono {
+      aspect-ratio: 16 / 7;
+    }
+  }
+</style>

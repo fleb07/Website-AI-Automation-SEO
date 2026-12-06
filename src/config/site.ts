@@ -90,6 +90,15 @@ export const features = {
   analytics: false,
   /** Resources / blog section. Pages are generated only when published entries exist. */
   resources: true,
+  /**
+   * FICTITIOUS demo content (testimonials, clients, figures, case studies, team) from
+   * src/data/demo.ts, asked for by the founder to judge the design. Every block carries
+   * data-demo. Publishing invented reviews or clients is illegal (D.Lgs. 206/2005, art. 23,
+   * EU Directive 2019/2161): `npm run check:launch` blocks the launch while any block is
+   * still marked fictitious. false hides every block; real, consented data goes in
+   * src/data/demo.ts with `fictitious: false` on that dataset.
+   */
+  demoContent: true,
 } as const;
 
 /**

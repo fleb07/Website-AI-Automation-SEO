@@ -1,0 +1,137 @@
+---
+/**
+ * Case studies with measured results.
+ * FICTITIOUS content from src/data/demo.ts (data-demo, blocked by check:launch).
+ */
+import { features } from '@/config/site';
+import { caseStudies } from '@/data/demo';
+import { serviceById } from '@/data/services';
+
+interface Props {
+  title?: string;
+  lead?: string;
+}
+const {
+  title = 'Tre progetti, tre risultati misurati.',
+  lead = 'Ogni progetto parte da un problema concreto e si chiude con numeri che il cliente può verificare.',
+} = Astro.props;
+---
+
+{features.demoContent && (
+  <section
+    class="section cases"
+    aria-labelledby="casi-title"
+    data-word="Casi"
+    data-demo={caseStudies.fictitious ? 'casi-studio' : undefined}
+  >
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="casi-title">{title}</h2>
+        <div class="section-head__aside">
+          <p class="muted">{lead}</p>
+        </div>
+      </div>
+      <ol class="cases__list" role="list">
+        {caseStudies.items.map((c, i) => (
+          <li class="card cases__item">
+            <article aria-labelledby={`caso-${i}`}>
+              <div class="cases__meta">
+                <span class="tag tag--accent">
+                  <span class="tag__dot" />
+                  {serviceById(c.service).name}
+                </span>
+                <span class="cases__client">
+                  {c.client}, {c.place}
+                </span>
+              </div>
+              <h3 id={`caso-${i}`} class="cases__title">
+                {c.title}
+              </h3>
+              <p class="muted cases__summary">{c.summary}</p>
+              <dl class="cases__results">
+                {c.results.map((r) => (
+                  <div>
+                    <dt>{r.label}</dt>
+                    <dd>{r.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p class="cases__sector">{c.sector}</p>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}
+
+<style>
+  .cases__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+    margin: 0;
+    padding: 0;
+  }
+  .cases__item article {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    height: 100%;
+    padding: clamp(24px, 2.4vw, 36px);
+  }
+  .cases__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .cases__client {
+    color: var(--faint);
+    font-size: var(--fs-xs);
+  }
+  .cases__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.625rem, 1.3rem + 0.9vw, 2.125rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+  .cases__summary {
+    font-size: var(--fs-small);
+  }
+  .cases__results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    margin-top: auto;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--glass-line);
+  }
+  .cases__results div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+  }
+  .cases__results dd {
+    font-family: var(--font-serif);
+    font-size: clamp(2.25rem, 1.8rem + 1.2vw, 3rem);
+    line-height: 1;
+    color: var(--accent-2);
+    font-variant-numeric: lining-nums;
+  }
+  .cases__results dt {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+  .cases__sector {
+    color: var(--faint);
+    font-size: var(--fs-xs);
+  }
+  @media (max-width: 1023px) {
+    .cases__list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

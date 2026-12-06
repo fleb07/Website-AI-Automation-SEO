@@ -43,6 +43,24 @@ Per gli adempimenti dell’attività (partita IVA, contratti, AI Act) vedi `docs
 | 22  | Tempo di conservazione dei log del server          | idem                             | B   |
 | 23  | Revisione finale di privacy e cookie policy        | —                                | B   |
 
+## Contenuti fittizi da sostituire (bloccanti)
+
+Per l’anteprima del design il sito mostra dati **inventati** in `src/data/demo.ts`, accesi da
+`features.demoContent`. Pubblicare recensioni, clienti o risultati inventati è una pratica commerciale
+scorretta (Codice del consumo, art. 23; direttiva UE 2019/2161): `npm run check:launch` blocca il
+lancio finché ce n’è uno.
+
+| #   | Blocco                        | Dove compare          | Che cosa serve                          | B   |
+| --- | ----------------------------- | --------------------- | --------------------------------------- | --- |
+| 29  | Numeri (62+, 34, 4,9/5, 11 h) | Home, pagine servizio | Dati reali e verificabili               | B   |
+| 30  | Testimonianze (6)             | Home, pagine servizio | Citazioni vere con consenso scritto     | B   |
+| 31  | Nomi dei clienti (8)          | Home, pagine servizio | Clienti veri che accettano di comparire | B   |
+| 32  | Casi studio (3)               | Home, `/progetti`     | Progetti veri con risultati misurati    | B   |
+| 33  | Team (3 persone)              | `/chi-siamo`          | Nomi, ruoli e foto reali (o solo tu)    | B   |
+
+Per ogni blocco: sostituisci i dati e metti `fictitious: false`, oppure spegni tutto con
+`features.demoContent: false` (tornano i testi "siamo una realtà nuova").
+
 ## Contenuti e prove (mai inventati)
 
 | #   | Contenuto                                              | Quando                                                         |

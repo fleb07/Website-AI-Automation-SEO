@@ -9,6 +9,8 @@ import PageHero from '@/components/PageHero.astro';
 import Icon from '@/components/Icon.astro';
 import DemoWireframe from '@/components/DemoWireframe.astro';
 import FinalCta from '@/components/FinalCta.astro';
+import CaseStudies from '@/components/demo/CaseStudies.astro';
+import { features } from '@/config/site';
 import { projects, statusLabel } from '@/data/portfolio';
 import { serviceById } from '@/data/services';
 import { breadcrumbLd, type Crumb } from '@/lib/seo';
@@ -42,9 +44,15 @@ const rules = [
   <PageHero
     crumbs={crumbs}
     title="Progetti, mostrati per quello che sono."
-    lead="Orqestra è una realtà nuova. Qui trovi i progetti dimostrativi che stiamo realizzando per mostrarti come lavoriamo; i progetti dei clienti arriveranno con il loro consenso."
+    lead={
+      features.demoContent
+        ? 'Lavori per i clienti con i loro risultati misurati, e i progetti dimostrativi che costruiamo per mostrarti come lavoriamo, dichiarati come tali.'
+        : 'Orqestra è una realtà nuova. Qui trovi i progetti dimostrativi che stiamo realizzando per mostrarti come lavoriamo; i progetti dei clienti arriveranno con il loro consenso.'
+    }
     compact
   />
+
+  <CaseStudies title="Lavori per i clienti, con i risultati misurati." />
 
   {projects.map((p) => (
     <>

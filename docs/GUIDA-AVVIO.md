@@ -108,6 +108,12 @@ i log del server. Poi falla rivedere ⚖ e aggiorna la data in `site.legalUpdate
 
 ## 4. Contenuti da preparare
 
+> **Attenzione:** oggi il sito mostra testimonianze, clienti, numeri, casi studio e un team
+> **inventati**, per farti vedere l’aspetto finale. Stanno tutti in `src/data/demo.ts` e il controllo
+> pre-lancio blocca la pubblicazione finché ci sono. Vanno sostituiti con dati veri (con il consenso
+> scritto delle persone citate) o spenti con `features.demoContent: false`. Dettaglio in
+> `docs/MISSING-INFO.md`, righe 29–33.
+
 - **Progetto dimostrativo** (assistenza elettrodomestici vicino a Perugia): quando è pronto, aggiungi
   link, schermate e solo risultati misurati davvero in `src/data/portfolio.ts`.
 - **Primi clienti**: casi studio e testimonianze solo con consenso scritto.

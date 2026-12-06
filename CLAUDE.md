@@ -9,6 +9,10 @@ Contesto di prodotto in `PRODUCT.md`, struttura in `docs/ARCHITECTURE.md`.
    team, certificazioni, partnership, prezzi, indirizzi, telefoni, email, P.IVA, profili social: si
    pubblicano solo se il fondatore li fornisce. Tutti i dati aziendali stanno in `src/config/site.ts`;
    un campo `null` si nasconde da solo.
+   **Eccezione voluta dal fondatore:** i contenuti FITTIZI di anteprima (testimonianze, clienti,
+   numeri, casi studio, team) stanno solo in `src/data/demo.ts`, si accendono con
+   `features.demoContent`, ogni blocco porta `data-demo` e `npm run check:launch` blocca il lancio
+   finché ce n’è uno. Mai copiarli in JSON-LD, metadati o altri file.
 2. **I prezzi non si pubblicano** finché `features.pricing` è `false`. L’ipotesi interna di prezzo non
    va scritta in pagine, metadati, JSON-LD o commenti HTML.
 3. **Orqestra Labs** è solo una visione futura: mai presentato come servizio attivo.
@@ -31,6 +35,9 @@ Contesto di prodotto in `PRODUCT.md`, struttura in `docs/ARCHITECTURE.md`.
 - Gli URL non hanno slash finale; usa `pagePath()` di `src/lib/seo.ts` per confrontare percorsi.
 - I file in `public/assets/moments/` sono una libreria di terzi (MIT): non modificarli.
 - Ogni sezione della home è alta una schermata a 1440×900 (vedi `docs/BRAND.md`, Layout).
+- Movimento: `src/styles/premium.css` e `src/scripts/motion.ts`. Le animazioni nascondono contenuto
+  solo con `html.js-motion` (mai con movimento ridotto); i titoli `h2` in testo semplice si animano da
+  soli, i blocchi con `.card`, `[data-reveal]` o dentro `.reveal-group`.
 
 ## Prima di consegnare una modifica
 

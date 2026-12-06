@@ -7,6 +7,7 @@ import Icon from '@/components/Icon.astro';
 import DemoWireframe from '@/components/DemoWireframe.astro';
 import { projects, statusLabel } from '@/data/portfolio';
 import { serviceById } from '@/data/services';
+import { features } from '@/config/site';
 
 const p = projects[0]!;
 ---
@@ -14,11 +15,16 @@ const p = projects[0]!;
 <section class="section portfolio" aria-labelledby="progetti-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <h2 id="progetti-title">Progetti in costruzione, mostrati per quello che sono.</h2>
+      <h2 id="progetti-title">
+        {features.demoContent
+          ? 'In laboratorio: il prossimo progetto dimostrativo.'
+          : 'Progetti in costruzione, mostrati per quello che sono.'}
+      </h2>
       <div class="section-head__aside">
         <p class="muted">
-          Orqestra è una realtà nuova: qui trovi i progetti dimostrativi che stiamo realizzando, dichiarati
-          come tali. I lavori per i clienti arriveranno, con il loro consenso.
+          {features.demoContent
+            ? 'Accanto ai lavori per i clienti costruiamo progetti dimostrativi, dichiarati come tali, per mostrarti in anticipo come lavoriamo.'
+            : 'Orqestra è una realtà nuova: qui trovi i progetti dimostrativi che stiamo realizzando, dichiarati come tali. I lavori per i clienti arriveranno, con il loro consenso.'}
         </p>
       </div>
     </div>

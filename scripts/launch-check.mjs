@@ -82,6 +82,16 @@ if (features.analytics) {
   );
 }
 
+/* 4b. Fictitious demo content (src/data/demo.ts) */
+const demo = await import('../src/data/demo.ts');
+const fictitious = Object.entries(demo)
+  .filter(([, v]) => v && typeof v === 'object' && v.fictitious === true)
+  .map(([k]) => k);
+if (features.demoContent && fictitious.length)
+  blocking.push(
+    `Contenuti FITTIZI attivi (${fictitious.join(', ')}): recensioni, clienti e risultati inventati non si pubblicano. Sostituiscili con dati reali e consensi scritti in src/data/demo.ts, oppure metti features.demoContent a false.`,
+  );
+
 /* 5. Built pages */
 const dist = 'dist/client';
 if (!existsSync(join(dist, 'index.html'))) {
@@ -109,6 +119,23 @@ if (!existsSync(join(dist, 'index.html'))) {
       todos.set(m[1], set);
     }
   }
+  const demoPages = new Map();
+  for (const file of html) {
+    for (const m of readFileSync(file, 'utf8').matchAll(/data-demo="([^"]+)"/g)) {
+      const page =
+        '/' +
+        relative(dist, file)
+          .replace(/\.html$/, '')
+          .replace(/^index$/, '');
+      const set = demoPages.get(m[1]) ?? new Set();
+      set.add(page);
+      demoPages.set(m[1], set);
+    }
+  }
+  for (const [label, pages] of demoPages)
+    blocking.push(`Blocco fittizio "${label}" ancora nelle pagine: ${[...pages].join(', ')}.`);
+  if (!demoPages.size) ok.push('Nessun contenuto fittizio nelle pagine');
+
   for (const [label, pages] of todos)
     blocking.push(
       label === 'legal-draft'

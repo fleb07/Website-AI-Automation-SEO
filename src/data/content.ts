@@ -3,6 +3,7 @@
  * Every example is illustrative and labelled as such on the page.
  */
 import type { ServiceId } from './services';
+import { features } from '@/config/site';
 
 export const problems = {
   title: 'La tecnologia dovrebbe semplificare il tuo lavoro. Non complicarlo.',
@@ -145,8 +146,10 @@ export const examples = {
 
 export const principles = {
   title: 'Perché scegliere Orqestra.',
-  intro:
-    'Non abbiamo una storia lunga da raccontare: abbiamo impegni precisi, che puoi verificare dal primo incontro.',
+  // With the fictitious demo content on, the "we are new" line would contradict it.
+  intro: features.demoContent
+    ? 'Impegni precisi, che puoi verificare dal primo incontro, e risultati che misuriamo con te.'
+    : 'Non abbiamo una storia lunga da raccontare: abbiamo impegni precisi, che puoi verificare dal primo incontro.',
   items: [
     {
       title: 'Approccio AI-first',

@@ -10,6 +10,8 @@ import Icon from '@/components/Icon.astro';
 import Logo from '@/components/Logo.astro';
 import Principles from '@/components/home/Principles.astro';
 import FinalCta from '@/components/FinalCta.astro';
+import { features } from '@/config/site';
+import Team from '@/components/demo/Team.astro';
 import { vision } from '@/data/content';
 import { labs } from '@/data/services';
 import { cta } from '@/data/navigation';
@@ -73,11 +75,18 @@ const ai = [
       </p>
       <div class="about-name__cols">
         <p>{vision.body}</p>
-        <p>
-          Siamo una realtà nuova e preferiamo dirtelo subito: non abbiamo una lunga lista di clienti da
-          mostrarti. Abbiamo un metodo scritto, impegni chiari e progetti dimostrativi presentati per quello
-          che sono. Il resto lo costruiamo insieme, un progetto alla volta.
-        </p>
+        {features.demoContent ? (
+          <p>
+            Lavoriamo con poche imprese alla volta, con un metodo scritto e impegni chiari. Ogni progetto ha
+            un solo referente, dal primo confronto ai risultati misurati insieme.
+          </p>
+        ) : (
+          <p>
+            Siamo una realtà nuova e preferiamo dirtelo subito: non abbiamo una lunga lista di clienti da
+            mostrarti. Abbiamo un metodo scritto, impegni chiari e progetti dimostrativi presentati per quello
+            che sono. Il resto lo costruiamo insieme, un progetto alla volta.
+          </p>
+        )}
       </div>
     </div>
   </section>
@@ -124,6 +133,8 @@ const ai = [
       </div>
     </div>
   </section>
+
+  <Team />
 
   <FinalCta />
 </BaseLayout>
